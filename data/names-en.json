@@ -1,0 +1,490 @@
+{
+  "schemaVersion": 1,
+  "note": "只收錄國立聯合大學官網公布的英文名稱（2026-11-11 查核）。學校沒有公布八甲館舍的英文館名；basis=college 表示用該館所屬學院的官方英文名，網站會一併顯示棟別代碼。查不到或官方寫法互相衝突的（G1、G2、G3、I1、L1）不收，英文介面沿用中文。 units：系所、行政單位的官方英文名（單位文字須與名錄完全一致），英文介面的樓層清單使用；沒有官方英文名的單位不收、不自行翻譯。",
+  "names": [
+    {
+      "ref": "BJ-A1",
+      "nameEn": "College of Engineering and Science",
+      "basis": "college",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en",
+      "confidence": "official"
+    },
+    {
+      "ref": "BJ-A2",
+      "nameEn": "College of Engineering and Science",
+      "basis": "college",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en",
+      "confidence": "official"
+    },
+    {
+      "ref": "BJ-B1",
+      "nameEn": "College of Electrical Engineering and Computer Science",
+      "basis": "college",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en",
+      "confidence": "official"
+    },
+    {
+      "ref": "BJ-B2",
+      "nameEn": "College of Electrical Engineering and Computer Science",
+      "basis": "college",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en",
+      "confidence": "official"
+    },
+    {
+      "ref": "BJ-B3",
+      "nameEn": "College of Electrical Engineering and Computer Science",
+      "basis": "college",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en",
+      "confidence": "official"
+    },
+    {
+      "ref": "BJ-B4",
+      "nameEn": "College of Electrical Engineering and Computer Science",
+      "basis": "college",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en",
+      "confidence": "official"
+    },
+    {
+      "ref": "BJ-D1",
+      "nameEn": "College of Hakka Studies",
+      "basis": "college",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2251.php?Lang=en",
+      "confidence": "official"
+    },
+    {
+      "ref": "BJ-D2",
+      "nameEn": "College of Hakka Studies",
+      "basis": "college",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2251.php?Lang=en",
+      "confidence": "official"
+    },
+    {
+      "ref": "BJ-E1",
+      "nameEn": "College of Humanities and Social Sciences",
+      "basis": "college",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en",
+      "confidence": "official"
+    },
+    {
+      "ref": "BJ-E2",
+      "nameEn": "College of Humanities and Social Sciences",
+      "basis": "college",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en",
+      "confidence": "official"
+    },
+    {
+      "ref": "BJ-E3",
+      "nameEn": "College of Humanities and Social Sciences",
+      "basis": "college",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en",
+      "confidence": "official"
+    },
+    {
+      "ref": "BJ-Q1",
+      "nameEn": "Museum of Hakka Culture",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-M6",
+      "nameEn": "Dorm 6",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-M10",
+      "nameEn": "Dorm 10",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-M11",
+      "nameEn": "Dorm 11",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-HEALTH-1",
+      "nameEn": "Health Center",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en",
+      "confidence": "official"
+    },
+    {
+      "ref": "EP-H1",
+      "nameEn": "Industry Research, Innovation and Extension Building",
+      "basis": "place",
+      "source": "https://iaccec.nuu.edu.tw/",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-C1",
+      "nameEn": "Li-teh Building",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-F1",
+      "nameEn": "College of Design",
+      "basis": "college",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2253.php?Lang=en",
+      "confidence": "official"
+    },
+    {
+      "ref": "EP-F2",
+      "nameEn": "College of Design",
+      "basis": "college",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2253.php?Lang=en",
+      "confidence": "official"
+    },
+    {
+      "ref": "EP-F3",
+      "nameEn": "College of Design",
+      "basis": "college",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2253.php?Lang=en",
+      "confidence": "official"
+    }
+  ],
+  "units": [
+    {
+      "unit": "校長室（L1-701）",
+      "nameEn": "President Office (L1-701)",
+      "source": "https://www.nuu.edu.tw/p/412-1000-377.php?Lang=en"
+    },
+    {
+      "unit": "副校長室（L1-703）",
+      "nameEn": "Vice-President Office (L1-703)",
+      "source": "https://www.nuu.edu.tw/p/412-1000-377.php?Lang=en"
+    },
+    {
+      "unit": "秘書室（L1-711）",
+      "nameEn": "Secretariat Office (L1-711)",
+      "source": "https://secretary.nuu.edu.tw/?Lang=en"
+    },
+    {
+      "unit": "人事室",
+      "nameEn": "Personnel Office",
+      "source": "https://www.nuu.edu.tw/p/412-1000-377.php?Lang=en"
+    },
+    {
+      "unit": "主計室",
+      "nameEn": "Office of Accounting",
+      "source": "https://www.nuu.edu.tw/p/412-1000-377.php?Lang=en"
+    },
+    {
+      "unit": "研究發展處（研發企劃組、計畫管理組，L1-716）",
+      "nameEn": "Office of Research and Development (R&D Planning Division, Project Management Division, L1-716)",
+      "source": "http://rnd.nuu.edu.tw/p/406-1012-73286,r1906.php"
+    },
+    {
+      "unit": "產學與推廣教育中心（產學合作，L1-716）",
+      "nameEn": "Industry-Academia Collaboration and Continuing Education Center (industry collaboration, L1-716)",
+      "source": "https://iaccec.nuu.edu.tw/"
+    },
+    {
+      "unit": "產學與推廣教育中心（推廣教育，H1-502）",
+      "nameEn": "Industry-Academia Collaboration and Continuing Education Center (continuing education, H1-502)",
+      "source": "https://iaccec.nuu.edu.tw/"
+    },
+    {
+      "unit": "創新育成中心（H1-507）",
+      "nameEn": "Innovation and Incubation, Office of R&D (H1-507)",
+      "source": "https://inncuba101.nuu.edu.tw/"
+    },
+    {
+      "unit": "國際及兩岸事務組（H1-309）",
+      "nameEn": "International Affairs, Office of R&D (H1-309)",
+      "source": "https://oia.nuu.edu.tw/"
+    },
+    {
+      "unit": "校務研究室",
+      "nameEn": "Office of Institutional Research",
+      "source": "https://iro.nuu.edu.tw/"
+    },
+    {
+      "unit": "教務長室",
+      "nameEn": "Office of Academic Affairs",
+      "source": "https://aca.nuu.edu.tw/?Lang=en"
+    },
+    {
+      "unit": "註冊組",
+      "nameEn": "Registration Division",
+      "source": "https://aca.nuu.edu.tw/?Lang=en"
+    },
+    {
+      "unit": "課務組",
+      "nameEn": "Curriculum Division",
+      "source": "https://aca.nuu.edu.tw/?Lang=en"
+    },
+    {
+      "unit": "教學發展中心",
+      "nameEn": "Center for Instruction Development",
+      "source": "https://aca.nuu.edu.tw/?Lang=en"
+    },
+    {
+      "unit": "進修教育組",
+      "nameEn": "Continuing Education Section",
+      "source": "https://continuingedu.nuu.edu.tw/"
+    },
+    {
+      "unit": "學生事務長室",
+      "nameEn": "Office of Student Affairs",
+      "source": "https://stua01.nuu.edu.tw/p/412-1004-3650.php"
+    },
+    {
+      "unit": "生活輔導暨校園安全組",
+      "nameEn": "Student Guidance and Campus Safety",
+      "source": "https://stua01.nuu.edu.tw/p/412-1004-3650.php"
+    },
+    {
+      "unit": "課外活動指導組",
+      "nameEn": "Section of Extracurricular Activity Guidance",
+      "source": "https://stua01.nuu.edu.tw/p/412-1004-3650.php"
+    },
+    {
+      "unit": "課外活動指導組（獎助學金業務）",
+      "nameEn": "Section of Extracurricular Activity Guidance (scholarships)",
+      "source": "https://stua01.nuu.edu.tw/p/412-1004-3650.php"
+    },
+    {
+      "unit": "衛保組",
+      "nameEn": "Health Service Section",
+      "source": "https://stua01.nuu.edu.tw/p/412-1004-3650.php"
+    },
+    {
+      "unit": "健康中心",
+      "nameEn": "Health Center",
+      "source": "https://stua01.nuu.edu.tw/p/412-1004-3650.php"
+    },
+    {
+      "unit": "住宿服務中心",
+      "nameEn": "Student Housing Service Center",
+      "source": "https://stua01.nuu.edu.tw/p/412-1004-3650.php"
+    },
+    {
+      "unit": "原住民族學生資源中心",
+      "nameEn": "Indigenous Student Resource Center",
+      "source": "https://stua01.nuu.edu.tw/p/412-1004-3650.php"
+    },
+    {
+      "unit": "總務長室",
+      "nameEn": "Office of General Affairs",
+      "source": "https://ga.nuu.edu.tw/?Lang=en"
+    },
+    {
+      "unit": "事務組",
+      "nameEn": "Section of General Affairs and Purchasing",
+      "source": "https://ga.nuu.edu.tw/?Lang=en"
+    },
+    {
+      "unit": "營繕組",
+      "nameEn": "Section of Construction and Maintenance",
+      "source": "https://ga.nuu.edu.tw/?Lang=en"
+    },
+    {
+      "unit": "出納組",
+      "nameEn": "Section of Cashier",
+      "source": "https://ga.nuu.edu.tw/?Lang=en"
+    },
+    {
+      "unit": "文書組",
+      "nameEn": "Section of Documentation",
+      "source": "https://ga.nuu.edu.tw/?Lang=en"
+    },
+    {
+      "unit": "資產經營管理組",
+      "nameEn": "Section of Property Management",
+      "source": "https://ga.nuu.edu.tw/?Lang=en"
+    },
+    {
+      "unit": "資訊長室",
+      "nameEn": "Office of Information Technology",
+      "source": "https://www.nuu.edu.tw/p/412-1000-377.php?Lang=en"
+    },
+    {
+      "unit": "體育主任室",
+      "nameEn": "Office of Physical Education",
+      "source": "https://www.nuu.edu.tw/p/412-1000-377.php?Lang=en"
+    },
+    {
+      "unit": "環境保護暨安全衛生中心",
+      "nameEn": "Environmental Protection, Safety and Health Center",
+      "source": "https://epshcenter.nuu.edu.tw/"
+    },
+    {
+      "unit": "共同教育委員會辦公室",
+      "nameEn": "Commission for General Education",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2254.php?Lang=en"
+    },
+    {
+      "unit": "通識教育中心",
+      "nameEn": "Center for General Education",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2254.php?Lang=en"
+    },
+    {
+      "unit": "語文中心",
+      "nameEn": "Language Center",
+      "source": "https://lc.nuu.edu.tw/p/404-1083-27660.php"
+    },
+    {
+      "unit": "理工學院（院辦）",
+      "nameEn": "College of Engineering and Science",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2248.php?Lang=en"
+    },
+    {
+      "unit": "機械工程學系（系辦）",
+      "nameEn": "Department of Mechanical Engineering",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2248.php?Lang=en"
+    },
+    {
+      "unit": "土木與防災工程學系（系辦）",
+      "nameEn": "Department of Civil and Disaster Prevention Engineering",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2248.php?Lang=en"
+    },
+    {
+      "unit": "能源工程學系（系辦）",
+      "nameEn": "Department of Energy Engineering",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2248.php?Lang=en"
+    },
+    {
+      "unit": "化學工程學系（系辦）",
+      "nameEn": "Department of Chemical Engineering",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2248.php?Lang=en"
+    },
+    {
+      "unit": "材料科學工程學系（系辦）",
+      "nameEn": "Department of Materials Science and Engineering",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2248.php?Lang=en"
+    },
+    {
+      "unit": "環境與安全衛生工程學系（系辦）",
+      "nameEn": "Department of Safety, Health and Environmental Engineering",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2248.php?Lang=en"
+    },
+    {
+      "unit": "工程科技轉譯醫學國際學位學程",
+      "nameEn": "International Master Program of Translation Medicine",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2248.php?Lang=en"
+    },
+    {
+      "unit": "材料與化學工程博士學位學程",
+      "nameEn": "Ph.D. Program in Materials and Chemical Engineering",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2248.php?Lang=en"
+    },
+    {
+      "unit": "電機資訊學院（院辦）",
+      "nameEn": "College of Electrical Engineering and Computer Science",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2249.php?Lang=en"
+    },
+    {
+      "unit": "電機工程學系（系辦）",
+      "nameEn": "Department of Electrical Engineering",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2249.php?Lang=en"
+    },
+    {
+      "unit": "電子工程學系（系辦）",
+      "nameEn": "Department of Electronic Engineering",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2249.php?Lang=en"
+    },
+    {
+      "unit": "光電工程學系（系辦）",
+      "nameEn": "Department of Electro-Optical Engineering",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2249.php?Lang=en"
+    },
+    {
+      "unit": "資訊工程學系（系辦）",
+      "nameEn": "Department of Computer Science and Information Engineering",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2249.php?Lang=en"
+    },
+    {
+      "unit": "管理學院（院辦）",
+      "nameEn": "College of Management",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2250.php?Lang=en"
+    },
+    {
+      "unit": "經營管理學系（系辦）",
+      "nameEn": "Department of Business Management",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2250.php?Lang=en"
+    },
+    {
+      "unit": "財務金融學系（系辦）",
+      "nameEn": "Department of Finance",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2250.php?Lang=en"
+    },
+    {
+      "unit": "資訊管理學系（系辦）",
+      "nameEn": "Department of Information Management",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2250.php?Lang=en"
+    },
+    {
+      "unit": "客家研究學院（院辦）",
+      "nameEn": "College of Hakka Studies",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2251.php?Lang=en"
+    },
+    {
+      "unit": "文化觀光產業學系（系辦）",
+      "nameEn": "Department of Cultural Tourism",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2251.php?Lang=en"
+    },
+    {
+      "unit": "文化創意與數位行銷學系（系辦）",
+      "nameEn": "Department of Culture Creativity and Digital Marketing",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2251.php?Lang=en"
+    },
+    {
+      "unit": "客家語言與傳播研究所（所辦）",
+      "nameEn": "Institute of Hakka Language and Communication",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2251.php?Lang=en"
+    },
+    {
+      "unit": "人文與社會學院（院辦）",
+      "nameEn": "College of Humanities and Social Sciences",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2252.php?Lang=en"
+    },
+    {
+      "unit": "臺灣語文與傳播學系（系辦）",
+      "nameEn": "Department of Taiwan Languages and Communication",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2252.php?Lang=en"
+    },
+    {
+      "unit": "華語文學系（系辦）",
+      "nameEn": "Department of Chinese Language and Literature",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2252.php?Lang=en"
+    },
+    {
+      "unit": "華語文中心",
+      "nameEn": "Mandarin Teaching Center",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2252.php?Lang=en"
+    },
+    {
+      "unit": "設計學院（院辦）",
+      "nameEn": "College of Design",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2253.php?Lang=en"
+    },
+    {
+      "unit": "建築學系（系辦）",
+      "nameEn": "Department of Architecture",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2253.php?Lang=en"
+    },
+    {
+      "unit": "建築學系",
+      "nameEn": "Department of Architecture",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2253.php?Lang=en"
+    },
+    {
+      "unit": "工業設計學系（系辦）",
+      "nameEn": "Department of Industrial Design",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2253.php?Lang=en"
+    },
+    {
+      "unit": "原住民學士學位學程專班",
+      "nameEn": "Bachelor's Degree Program for Aboriginal Cultural and Creative Industry",
+      "source": "https://www.nuu.edu.tw/p/412-1000-2253.php?Lang=en"
+    }
+  ]
+}

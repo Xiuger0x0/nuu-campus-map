@@ -1,0 +1,27 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "app",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "--config",
+        "app/vite.config.ts"
+      ],
+      "port": 4517,
+      "url": "http://127.0.0.1:4517"
+    },
+    {
+      "name": "data-editor",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "--config",
+        "tools/editor/vite.config.mjs"
+      ],
+      "port": 5174,
+      "url": "http://127.0.0.1:5174"
+    }
+  ]
+}

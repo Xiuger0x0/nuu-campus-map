@@ -1,0 +1,36 @@
+{
+  "name": "nuu-campus-map",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.19.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "data:prepare": "node tools/prepare-data.mjs",
+    "data:validate": "node tools/validate-data.mjs",
+    "data:edit": "vite --config tools/editor/vite.config.mjs",
+    "dev": "node tools/prepare-data.mjs && vite --config app/vite.config.ts",
+    "build": "node tools/prepare-data.mjs && tsc --noEmit && vite build --config app/vite.config.ts",
+    "preview": "vite preview --config app/vite.config.ts",
+    "test": "tsx --test tests/*.test.mjs",
+    "check": "pnpm data:validate && pnpm test && pnpm build"
+  },
+  "dependencies": {
+    "fast-xml-parser": "5.11.1",
+    "proj4": "2.22.0",
+    "qrcode": "1.5.4",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.2",
+    "@types/qrcode": "1.5.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "tsx": "4.23.13",
+    "typescript": "7.0.2",
+    "vite": "8.2.2"
+  }
+}

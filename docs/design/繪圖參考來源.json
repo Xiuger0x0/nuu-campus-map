@@ -1,0 +1,248 @@
+{
+  "checkedOn": "2026-10-19",
+  "scope": "只讀公開資料搜尋；未登入、聯絡他人、下載校方照片包、改寫正式資料或取代 OSM bootstrap",
+  "sources": [
+    {
+      "id": "NUU-01",
+      "title": "八甲校區介紹",
+      "url": "https://www.nuu.edu.tw/p/403-1000-296-1.php?Lang=zh-tw",
+      "checkedOn": "2026-10-19",
+      "status": "已讀取頁面",
+      "purpose": "校區總覽及照片包入口；照片 ZIP 須校內 M365 登入，未下載",
+      "limits": "頁面未確認圖像拍攝日期",
+      "licenseStatus": "未據此取得公開重製或改作授權",
+      "copiedToPublicAssets": false
+    },
+    {
+      "id": "NUU-02",
+      "title": "八甲校區導覽與單位一覽",
+      "url": "https://www.nuu.edu.tw/p/426-1000-9.php?Lang=zh-tw",
+      "checkedOn": "2026-10-19",
+      "status": "已讀取頁面",
+      "purpose": "名稱、代碼、建物群相對關係；官方明示圖只供相對位置參考",
+      "limits": "非測量成果；未確認插畫繪製日期",
+      "licenseStatus": "未據此取得公開重製或改作授權",
+      "copiedToPublicAssets": false
+    },
+    {
+      "id": "NUU-03",
+      "title": "秘書室校園美景索引",
+      "url": "https://secretary.nuu.edu.tw/p/412-1003-7831.php?Lang=zh-tw",
+      "checkedOn": "2026-10-19",
+      "status": "已讀取索引",
+      "purpose": "建築、校門、湖泊、運動場與宿舍照片的官方入口",
+      "limits": "含兩校區，須篩選八甲；相簿頁不等於已逐張目視確認",
+      "licenseStatus": "未據此取得公開重製或改作授權",
+      "copiedToPublicAssets": false
+    },
+    {
+      "id": "NUU-04",
+      "title": "八甲校區全景相簿",
+      "url": "https://secretary.nuu.edu.tw/p/132-1003-1117.php?Lang=zh-tw",
+      "checkedOn": "2026-10-19",
+      "status": "Chrome 相簿及代表大圖成功開啟；可見 9 個照片連結，未逐張驗證",
+      "purpose": "已看第1張大圖：教學建築群、大片草地、道路路口與坡面；可作群落關係參考，尚未指定每棟 ref。",
+      "limits": "拍攝日期、精確 ref 及現況仍待核對；非正式幾何綁定證據",
+      "licenseStatus": "未據此取得公開重製或改作授權",
+      "copiedToPublicAssets": false
+    },
+    {
+      "id": "NUU-05",
+      "title": "理工學院外觀相簿",
+      "url": "https://secretary.nuu.edu.tw/p/132-1003-1097.php?Lang=zh-tw",
+      "checkedOn": "2026-10-19",
+      "status": "Chrome 相簿及代表大圖成功開啟；可見 35 個照片連結，未逐張驗證",
+      "purpose": "已看第1張大圖：灰粉／紅磚色立面、青綠色窗面、坡屋頂與小塔、道路與植栽關係；尚未指定 A1/A2 分區。",
+      "limits": "拍攝日期、精確 ref 及現況仍待核對；非正式幾何綁定證據",
+      "licenseStatus": "未據此取得公開重製或改作授權",
+      "copiedToPublicAssets": false
+    },
+    {
+      "id": "NUU-06",
+      "title": "國鼎圖書館／資訊大樓相簿",
+      "url": "https://secretary.nuu.edu.tw/p/132-1003-1094.php?Lang=zh-tw",
+      "checkedOn": "2026-10-19",
+      "status": "Chrome 相簿及代表大圖成功開啟；可見 13 個照片連結，未逐張驗證",
+      "purpose": "已看第1張大圖：圖資群包含高直立主體、曲面立面、橘色垂直構件與階梯平台；不能只用單一橢圓輪廓概括整群。",
+      "limits": "拍攝日期、精確 ref 及現況仍待核對；非正式幾何綁定證據",
+      "licenseStatus": "未據此取得公開重製或改作授權",
+      "copiedToPublicAssets": false
+    },
+    {
+      "id": "NUU-07",
+      "title": "大學湖相簿",
+      "url": "https://secretary.nuu.edu.tw/p/132-1003-1121.php?Lang=zh-tw",
+      "checkedOn": "2026-10-19",
+      "status": "Chrome 相簿及代表大圖成功開啟；可見 3 個照片連結，未逐張驗證",
+      "purpose": "已看第1張大圖：大學湖岸線、環湖道路、林帶與遠方白色覆頂場館；可核對相鄰關係，不推估水深與標高。",
+      "limits": "拍攝日期、精確 ref 及現況仍待核對；非正式幾何綁定證據",
+      "licenseStatus": "未據此取得公開重製或改作授權",
+      "copiedToPublicAssets": false
+    },
+    {
+      "id": "NUU-08",
+      "title": "兩校區美食區空拍介紹",
+      "url": "https://restaurant.nuu.edu.tw/p/412-1055-6504.php",
+      "checkedOn": "2026-10-19",
+      "status": "已讀取頁面，八甲大圖連結開啟失敗",
+      "purpose": "八甲空拍位置圖，可補餐飲區與道路周邊關係",
+      "limits": "含二坪山；大圖尚待取得、目視核對與日期確認",
+      "licenseStatus": "未據此取得公開重製或改作授權",
+      "copiedToPublicAssets": false
+    },
+    {
+      "id": "NUU-09",
+      "title": "新生專區大樓與教室代碼",
+      "url": "https://nss.nuu.edu.tw/p/412-1037-5747.php",
+      "checkedOn": "2026-10-19",
+      "status": "已讀取頁面",
+      "purpose": "補核對 D/E/G 前中後棟與 B1–B4 的文字代碼",
+      "limits": "不是幾何綁定證據；不由前後棟文字直接生成位置",
+      "licenseStatus": "未據此取得公開重製或改作授權",
+      "copiedToPublicAssets": false
+    },
+    {
+      "id": "NUU-10",
+      "title": "秘書室智慧財產權宣告",
+      "url": "https://secretary.nuu.edu.tw/p/412-1003-3934.php?Lang=zh-tw",
+      "checkedOn": "2026-10-19",
+      "status": "已讀取頁面",
+      "purpose": "記錄校方素材權利說明",
+      "limits": "未發現授予本專案公開重製／改作的明確授權",
+      "licenseStatus": "未據此取得公開重製或改作授權",
+      "copiedToPublicAssets": false
+    },
+    {
+      "id": "NLSC-01",
+      "title": "國土測繪圖資服務雲說明",
+      "url": "https://maps.nlsc.gov.tw/pro/sysinfo.jsp",
+      "checkedOn": "2026-10-19",
+      "status": "已讀取服務說明",
+      "purpose": "確認平台可提供正射影像與基礎圖層",
+      "limits": "尚未在八甲範圍選定實際影像圖層、拍攝年份或精度",
+      "licenseStatus": "未據此取得公開重製或改作授權",
+      "copiedToPublicAssets": false
+    },
+    {
+      "id": "NLSC-02",
+      "title": "國土測繪圖資服務雲圖台",
+      "url": "https://maps.nlsc.gov.tw/T09/mapshow.action",
+      "checkedOn": "2026-10-19",
+      "status": "已讀取圖台索引",
+      "purpose": "後續以八甲校區定位，確認道路、湖岸及建物占地",
+      "limits": "不是已取得八甲航照成果；本次未擷取八甲圖磚",
+      "licenseStatus": "未據此取得公開重製或改作授權",
+      "copiedToPublicAssets": false
+    },
+    {
+      "id": "NLSC-03",
+      "title": "開放資料服務與一般網路地圖服務區別",
+      "url": "https://www.nlsc.gov.tw/NLSC_Content.aspx?n=1742&s=129467",
+      "checkedOn": "2026-10-19",
+      "status": "已讀取官方公告",
+      "purpose": "提醒不同服務使用條款不相同",
+      "limits": "公告是歷史說明，實際使用前仍須核對當次資料集與條款",
+      "licenseStatus": "未據此取得公開重製或改作授權",
+      "copiedToPublicAssets": false
+    },
+    {
+      "id": "CHROME-14",
+      "title": "電機資訊學院",
+      "url": "https://secretary.nuu.edu.tw/p/132-1003-1098.php?Lang=zh-tw#&gid=1&pid=1",
+      "licenseStatus": "未據此取得公開重製或改作授權",
+      "copiedToPublicAssets": false,
+      "checkedOn": "2026-10-19",
+      "status": "Chrome 相簿及代表大圖成功開啟；可見 27 個照片連結，未逐張驗證",
+      "purpose": "已看第1張大圖：灰白量體、青綠垂直窗帶、外露樓梯連廊、後方弧形建築；未逐一指定 B1–B4。",
+      "limits": "拍攝日期、精確 ref 及現況仍待核對；非正式幾何綁定證據"
+    },
+    {
+      "id": "CHROME-15",
+      "title": "客家研究學院",
+      "url": "https://secretary.nuu.edu.tw/p/132-1003-1095.php?Lang=zh-tw",
+      "licenseStatus": "未據此取得公開重製或改作授權",
+      "copiedToPublicAssets": false,
+      "checkedOn": "2026-10-19",
+      "status": "Chrome 相簿及代表大圖成功開啟；可見 7 個照片連結，未逐張驗證",
+      "purpose": "已看第1張大圖：米灰色主體、綠色入口雨遮、長條開放廊道與外部階梯；不推定 D1/D2 邊界。",
+      "limits": "拍攝日期、精確 ref 及現況仍待核對；非正式幾何綁定證據"
+    },
+    {
+      "id": "CHROME-16",
+      "title": "人文與社會學院",
+      "url": "https://secretary.nuu.edu.tw/p/132-1003-1096.php?Lang=zh-tw",
+      "licenseStatus": "未據此取得公開重製或改作授權",
+      "copiedToPublicAssets": false,
+      "checkedOn": "2026-10-19",
+      "status": "Chrome 相簿及代表大圖成功開啟；可見 9 個照片連結，未逐張驗證",
+      "purpose": "已看第1張大圖：米灰色與紅磚色立面、長條建築與前方低矮弧形屋頂、外部階梯；屋頂可見深藍板面，不當作固定年代現況。",
+      "limits": "拍攝日期、精確 ref 及現況仍待核對；非正式幾何綁定證據"
+    },
+    {
+      "id": "CHROME-17",
+      "title": "共同教育委員會",
+      "url": "https://secretary.nuu.edu.tw/p/132-1003-1099.php?Lang=zh-tw",
+      "licenseStatus": "未據此取得公開重製或改作授權",
+      "copiedToPublicAssets": false,
+      "checkedOn": "2026-10-19",
+      "status": "Chrome 相簿及代表大圖成功開啟；可見 9 個照片連結，未逐張驗證",
+      "purpose": "已看第1張大圖：長條米灰色建物、深色長窗帶、外露階梯及連接框架；屋頂照片可見太陽能板。",
+      "limits": "拍攝日期、精確 ref 及現況仍待核對；非正式幾何綁定證據"
+    },
+    {
+      "id": "CHROME-18",
+      "title": "第十及第十一宿舍",
+      "url": "https://secretary.nuu.edu.tw/p/132-1003-1118.php?Lang=zh-tw",
+      "licenseStatus": "未據此取得公開重製或改作授權",
+      "copiedToPublicAssets": false,
+      "checkedOn": "2026-10-19",
+      "status": "Chrome 相簿及代表大圖成功開啟；可見 11 個照片連結，未逐張驗證",
+      "purpose": "已看第1張大圖：圓環、大片草地、灰色直立格柵大型建物、粉色宿舍與圓形低樓。與使用者插畫的宿舍表現有明顯差異；不能只依相簿標題指定每棟身分，需確認棟別與年代。",
+      "limits": "拍攝日期、精確 ref 及現況仍待核對；非正式幾何綁定證據"
+    },
+    {
+      "id": "CHROME-19",
+      "title": "校區出入口",
+      "url": "https://secretary.nuu.edu.tw/p/132-1003-1091.php?Lang=zh-tw",
+      "licenseStatus": "未據此取得公開重製或改作授權",
+      "copiedToPublicAssets": false,
+      "checkedOn": "2026-10-19",
+      "status": "Chrome 相簿及代表大圖成功開啟；可見 16 個照片連結，未逐張驗證",
+      "purpose": "已看八甲北大門(1)：高直立塔、弧形水平格框、混凝土與紅磚柱體、守衛亭；相簿前4張屬二坪山，不可混入八甲。",
+      "limits": "拍攝日期、精確 ref 及現況仍待核對；非正式幾何綁定證據"
+    },
+    {
+      "id": "CHROME-20",
+      "title": "八甲運動場館",
+      "url": "https://secretary.nuu.edu.tw/p/132-1003-1093.php?Lang=zh-tw",
+      "licenseStatus": "未據此取得公開重製或改作授權",
+      "copiedToPublicAssets": false,
+      "checkedOn": "2026-10-19",
+      "status": "Chrome 相簿及代表大圖成功開啟；可見 19 個照片連結，未逐張驗證",
+      "purpose": "已看第1張大圖：風雨球場內部鋼構與球場，不能據此判定外部屋頂形狀。 另看田徑場(1)：紅色橢圓跑道、草地、端部藍灰區、看台與周邊路線；仍不推定現況拍攝日期。",
+      "limits": "拍攝日期、精確 ref 及現況仍待核對；非正式幾何綁定證據"
+    },
+    {
+      "id": "CHROME-21",
+      "title": "第六宿舍與圓廳",
+      "url": "https://secretary.nuu.edu.tw/p/132-1003-1116.php?Lang=zh-tw",
+      "licenseStatus": "未據此取得公開重製或改作授權",
+      "copiedToPublicAssets": false,
+      "checkedOn": "2026-10-19",
+      "status": "Chrome 相簿及代表大圖成功開啟；可見 10 個照片連結，未逐張驗證",
+      "purpose": "已看第1張大圖：第六宿舍粉紅／紅磚立面、灰色坡屋頂與老虎窗、U 形中庭，可作強辨識特徵。",
+      "limits": "拍攝日期、精確 ref 及現況仍待核對；非正式幾何綁定證據"
+    },
+    {
+      "id": "CHROME-22",
+      "title": "藝術中心",
+      "url": "https://secretary.nuu.edu.tw/p/132-1003-1123.php?Lang=zh-tw",
+      "licenseStatus": "未據此取得公開重製或改作授權",
+      "copiedToPublicAssets": false,
+      "checkedOn": "2026-10-19",
+      "status": "Chrome 相簿及代表大圖成功開啟；可見 5 個照片連結，未逐張驗證",
+      "purpose": "已看第1張大圖：米黃色入口、直立玻璃窗、外部樓梯；照片同時見「藝術中心」與「客家文物館」字樣，可供名稱關係複核，尚不改 Q1 綁定。",
+      "limits": "拍攝日期、精確 ref 及現況仍待核對；非正式幾何綁定證據"
+    }
+  ]
+}

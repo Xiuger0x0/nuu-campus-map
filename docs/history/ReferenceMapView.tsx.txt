@@ -1,0 +1,46 @@
+import { useEffect, useState } from 'react';
+import type { ReferenceMap, SearchResult } from '../data/types';
+import { mapFocus } from '../data/mapSelection';
+import { useLanguage } from './i18n';
+
+export function ReferenceMapView({ map, results, selectedRef, onSelect }: { map: ReferenceMap | null; results: SearchResult[]; selectedRef: string | null; onSelect: (ref: string) => void }) {
+  const { t } = useLanguage();
+  const [zoom, setZoom] = useState(1);
+  const [offset, setOffset] = useState<[number, number]>([0, 0]);
+  useEffect(() => {
+    if (!map || !selectedRef) return;
+    const focus = mapFocus(map, selectedRef);
+    if (focus) { setOffset([focus[0] - (map.bounds[0] + map.bounds[2]) / 2, focus[1] - (map.bounds[1] + map.bounds[3]) / 2]); setZoom(2); }
+  }, [map, selectedRef]);
+  if (!map) return <div className="empty-state"><h3>{t('地圖暫時無法載入', 'Map unavailable')}</h3><p>{t('切回清單即可查詢所有建築與樓層資訊。', 'Use the list to find buildings and floors.')}</p></div>;
+  const [x0, z0, x1, z1] = map.bounds;
+  const width = (x1 - x0) * 1.1 / zoom, height = (z1 - z0) * 1.1 / zoom;
+  const cx = (x0 + x1) / 2 + offset[0], cz = (z0 + z1) / 2 + offset[1];
+  const move = (dx: number, dz: number) => setOffset(([x, z]) => [Math.max(-(x1-x0)/2, Math.min((x1-x0)/2, x+dx*width)), Math.max(-(z1-z0)/2, Math.min((z1-z0)/2, z+dz*height))]);
+  const refs = new Set(results.map(r => r.poi.ref));
+  const order = { boundary: 0, water: 1, leisure: 2, parking: 3, road: 4, building: 5 };
+  const visible = results.filter(r => mapFocus(map, r.poi.ref));
+  const activate = (event: React.KeyboardEvent<SVGElement>, ref: string) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onSelect(ref); } };
+  return <div className="map-section">
+    <div className="map-notice"><strong>{t('2D 校園地圖', '2D campus map')}</strong><span>{t('虛線代表暫定位置；未綁定地點請用清單查詢。此預覽不能作為導航。', 'Dashed outlines indicate provisional locations. Use the list for unbound places. Not for navigation.')}</span></div>
+    <div className="map-canvas">
+      <svg viewBox={[cx-width/2, cz-height/2, width, height].join(' ')} role="group" aria-label={t('八甲校區平面地圖', 'Bajia campus map')}>
+        {[...map.features].sort((a,b) => order[a.kind]-order[b.kind]).map(f => {
+          const points = f.points.map(p => p.join(',')).join(' ');
+          const linked = !!f.ref && refs.has(f.ref);
+          const className = ['map-' + f.kind, f.shape === 'line' ? 'map-line' : '', linked ? 'map-result' : '', f.ref === selectedRef ? 'map-selected' : ''].join(' ');
+          const label = results.find(r => r.poi.ref === f.ref)?.poi.name || f.name || t('未命名輪廓', 'Unnamed footprint');
+          return f.shape === 'line' ? <polyline key={f.id} points={points} className={className} vectorEffect="non-scaling-stroke"><title>{label}</title></polyline> :
+            <polygon key={f.id} points={points} className={className} vectorEffect="non-scaling-stroke" role={linked ? 'button' : undefined} tabIndex={linked ? 0 : undefined} aria-label={linked ? label + (f.refStatus === 'provisional' ? t('（暫定綁定）', ' (provisional)') : '') : undefined} onClick={linked ? () => onSelect(f.ref!) : undefined} onKeyDown={linked ? e => activate(e, f.ref!) : undefined} style={f.refStatus === 'provisional' ? { strokeDasharray: '5 3' } : undefined}><title>{label}</title></polygon>;
+        })}
+        {map.points.filter(p => refs.has(p.ref)).map(p => <circle key={p.ref + '/' + p.purpose} cx={p.point[0]} cy={p.point[1]} r={width / 85} className={'map-pin ' + p.status} vectorEffect="non-scaling-stroke" role="button" tabIndex={0} aria-label={(results.find(r => r.poi.ref === p.ref)?.poi.name ?? p.ref) + (p.status === 'provisional' ? t('（暫定座標）', ' (provisional)') : '')} onClick={() => onSelect(p.ref)} onKeyDown={e => activate(e, p.ref)} />)}
+      </svg>
+      <span className="north-marker" aria-label={t('地圖上方為北方', 'North is up')}>N<span>↑</span></span>
+      <div className="map-controls"><button aria-label={t('放大地圖', 'Zoom in')} disabled={zoom >= 4} onClick={() => setZoom(v => Math.min(4, v*1.5))}>＋</button><button aria-label={t('縮小地圖', 'Zoom out')} disabled={zoom <= 1} onClick={() => setZoom(v => Math.max(1, v/1.5))}>−</button><button aria-label={t('重設地圖', 'Reset map')} onClick={() => {setZoom(1); setOffset([0,0]);}}>⌂</button></div>
+      <div className="pan-controls" aria-label={t('平移地圖', 'Pan map')}>{([['←', -.2, 0, '向西', 'West'], ['↑', 0, -.2, '向北', 'North'], ['↓', 0, .2, '向南', 'South'], ['→', .2, 0, '向東', 'East']] as const).map(([mark, dx, dz, zh, en]) => <button key={mark} aria-label={t(zh, en)} onClick={() => move(dx, dz)}>{mark}</button>)}</div>
+      <a className="map-attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">{map.attribution}</a>
+    </div>
+    <div className="bound-places" aria-label={t('地圖中的搜尋結果', 'Mapped search results')}>{visible.map(r => <button key={r.poi.ref} aria-pressed={selectedRef === r.poi.ref} onClick={() => onSelect(r.poi.ref)}>{r.poi.name}{r.poi.kind === 'building_section' ? ' · ' + r.poi.sectionCode : ''}</button>)}</div>
+    <p className="map-data-note" role="status">{t('符合搜尋的 ' + results.length + ' 個地點中，' + visible.length + ' 個有地圖位置（含暫定）。其餘請切換清單；地圖仍有 ' + map.missingRefs + ' 個輪廓待綁定。', visible.length + ' of ' + results.length + ' matching places have map locations, including provisional ones. Use the list for others. ' + map.missingRefs + ' footprints remain unbound.')}{selectedRef && !mapFocus(map, selectedRef) && t('選取地點的位置待確認，未移動地圖。', 'Selected location is unconfirmed; map position is unchanged.')}</p>
+  </div>;
+}

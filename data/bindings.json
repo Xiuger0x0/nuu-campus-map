@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "note": "幾何綁定與座標疊加正本（ADR-003／ADR-026）。以 OSM way id ↔ ref:nuu 綁定輪廓與總樓層，並記服務點/入口座標；不修改凍結的 bootstrap/map.osm。每筆帶來源狀態 status：provisional＝本地暫定（地圖/3D 預覽採用，但 release/cutover 閘門不放行）、confirmed＝人工核實（計入 cutover，需填 source）。工具不自動由名稱/房號/字首推算，值一律由維護者輸入。",
+  "bindings": [
+    {
+      "status": "provisional",
+      "source": "",
+      "osmId": "way/1557507776",
+      "ref": "BJ-A2",
+      "updatedAt": "2026-09-21T05:51:46.318Z",
+      "levels": 5
+    },
+    {
+      "status": "provisional",
+      "source": "",
+      "osmId": "way/1557507774",
+      "ref": "BJ-I1",
+      "updatedAt": "2026-09-21T05:52:48.006Z",
+      "levels": 6
+    },
+    {
+      "status": "provisional",
+      "source": "",
+      "osmId": "way/760918362",
+      "ref": "BJ-B1",
+      "updatedAt": "2026-09-21T05:54:14.069Z",
+      "levels": 4
+    },
+    {
+      "status": "provisional",
+      "source": "",
+      "osmId": "way/501394408",
+      "ref": "BJ-B2",
+      "updatedAt": "2026-09-21T05:54:25.773Z",
+      "levels": 4
+    },
+    {
+      "status": "provisional",
+      "source": "",
+      "osmId": "way/760918363",
+      "ref": "BJ-B3",
+      "updatedAt": "2026-09-21T05:54:32.461Z",
+      "levels": 4
+    },
+    {
+      "status": "provisional",
+      "source": "",
+      "osmId": "way/501394411",
+      "ref": "BJ-B4",
+      "updatedAt": "2026-09-21T05:54:42.933Z",
+      "levels": 5
+    },
+    {
+      "status": "provisional",
+      "source": "",
+      "osmId": "way/501394403",
+      "ref": "BJ-L1",
+      "note": "",
+      "updatedAt": "2026-09-21T05:55:06.284Z",
+      "levels": 8
+    },
+    {
+      "status": "provisional",
+      "source": "",
+      "osmId": "way/1557507775",
+      "ref": "BJ-A1",
+      "updatedAt": "2026-09-21T05:55:38.084Z",
+      "levels": 5
+    },
+    {
+      "osmId": "way/760918360",
+      "ref": "BJ-M6",
+      "status": "provisional",
+      "source": "",
+      "note": "",
+      "updatedAt": "2026-09-21T07:17:25.645Z",
+      "levels": 4
+    },
+    {
+      "osmId": "way/1431455384",
+      "ref": "BJ-M10",
+      "status": "provisional",
+      "source": "",
+      "note": "",
+      "updatedAt": "2026-09-21T07:16:10.781Z",
+      "levels": 7
+    },
+    {
+      "osmId": "way/1431455385",
+      "ref": "BJ-M11",
+      "status": "provisional",
+      "source": "",
+      "note": "",
+      "updatedAt": "2026-09-21T07:16:15.318Z",
+      "levels": 7
+    },
+    {
+      "osmId": "way/1557566312",
+      "ref": "BJ-Q1",
+      "status": "provisional",
+      "source": "",
+      "note": "",
+      "updatedAt": "2026-09-21T07:16:21.197Z",
+      "levels": 4
+    }
+  ],
+  "points": []
+}

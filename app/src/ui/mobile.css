@@ -1,0 +1,160 @@
+/* 2026-11-23 手機體驗第一批：收合式搜尋、44px 觸控目標、三段式詳情抽屜、清單模式共用抽屜；玻璃質感
+   放在所有樣式之後載入，只覆寫需要的部分 */
+
+:root{
+  --glass:rgba(252,252,246,.66);
+  --glass-strong:rgba(252,252,246,.84);
+  --glass-border:rgba(255,255,255,.7);
+  --glass-blur:saturate(1.6) blur(18px);
+  --glass-shadow:0 10px 34px rgba(32,55,42,.16),0 1px 3px rgba(32,55,42,.08),inset 0 1px 0 rgba(255,255,255,.75);
+}
+
+/* ---------- 共用（桌面也適用）：詳情卡結構調整 ---------- */
+.search-trigger,.sheet-handle,.app-frame .search-form .search-close{display:none}
+/* 頂部圖片移進捲動區：往下捲時圖片捲走，名稱黏在上方 */
+.place-body>.place-hero{margin:-14px -16px 0;border-radius:0}
+.place-head{position:sticky;top:-14px;z-index:2;margin:0 -16px;padding:12px 56px 10px 16px;background:var(--glass-strong);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.place-close{z-index:6;display:grid;place-items:center;width:36px;height:36px;padding:0;background:rgba(255,254,249,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--glass-border)}
+.place-actions{align-items:center}
+.show-on-map{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border:0;border-radius:16px;background:var(--green);color:#fff;font-size:13px;font-weight:650;cursor:pointer}
+.show-on-map svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.show-on-map:focus-visible{outline:3px solid #1d6fd8;outline-offset:2px}
+/* 玻璃質感：縮放鈕、搜尋建議、桌面浮動卡片 */
+.immersive .illustration-controls{background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow)}
+.search-suggest{background:var(--glass-strong);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow)}
+.immersive .map-credits{background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:10px}
+.arrival-hint{background:var(--glass-strong);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow)}
+@media(min-width:721px){
+  .immersive .detail-panel.is-floating{background:var(--glass-strong);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border-color:var(--glass-border)}
+  .immersive .detail-panel.is-floating::before{background:rgba(252,252,246,.92)}
+  .immersive .detail-panel.is-floating .place-actions{background:transparent}
+}
+
+/* ---------- 手機 ---------- */
+@media(max-width:720px){
+  /* 頂部列：單列 60px、半透明玻璃，地圖延伸到它底下 */
+  .app-frame .topbar,.app-frame.list-mode .topbar,.immersive .topbar{height:60px;padding:0 10px 0 16px;align-items:center;pointer-events:auto;
+    background:linear-gradient(180deg,rgba(250,250,244,.9),rgba(250,250,244,.7));-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+    border-bottom:1px solid rgba(32,55,42,.08);box-shadow:0 4px 18px rgba(32,55,42,.07)}
+  .immersive .workspace,.immersive .results-panel,.immersive .illustrated-map,.immersive .illustration-stage,.immersive .loading{inset:0}
+  .wordmark{font-size:24px}
+  .topbar-start{gap:10px}
+  .campus-toggle{gap:0}
+  .campus-toggle button{min-height:44px;padding:0 7px}
+  .campus-toggle button::after{left:7px;right:7px;bottom:7px}
+  .header-actions{gap:2px}
+  .search-trigger{display:grid;place-items:center;position:relative;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--text);cursor:pointer}
+  .search-trigger svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  .search-trigger[data-active]::after{content:'';position:absolute;top:10px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 2px #fbfbf6}
+  .search-trigger:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+  .view-toggle{padding:3px;gap:2px;border-radius:14px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(32,55,42,.07)}
+  .view-toggle button{width:38px;height:38px;border-radius:11px}
+  .language-toggle{min-width:40px;min-height:44px;padding:0 4px}
+
+  /* 搜尋欄：平常收起（仍可聚焦，放大鏡在點擊當下直接聚焦，手機鍵盤才會跳出），展開時蓋在頂部列上 */
+  :is(.immersive,.list-mode) .search-form,:is(.immersive,.list-mode) .search-form:focus-within{position:fixed;top:8px;left:8px;right:8px;width:auto;height:44px;z-index:40;
+    padding:0 4px;gap:2px;border-radius:22px;background:var(--glass-strong);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+    border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);transition:opacity .18s ease,transform .18s ease}
+  :is(.immersive,.list-mode) .search-form:not(.is-open){opacity:0;transform:translateY(-6px) scale(.98);pointer-events:none}
+  :root .app-frame:is(.immersive,.list-mode) .search-form .search-close{display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--text);cursor:pointer}
+  .search-close svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  /* 16px：iPhone 低於 16px 的輸入框一聚焦就整頁放大 */
+  :is(.immersive,.list-mode) .search-form input{font-size:16px;height:40px;line-height:40px}
+  :is(.immersive,.list-mode) .search-form button[type=submit]{width:36px;height:36px}
+  :is(.immersive,.list-mode) .search-suggest{top:calc(100% + 8px);border-radius:18px;max-height:min(60dvh,440px)}
+  /* 搜尋展開時，背景淡淡壓暗；點背景＝收起 */
+  .app-frame:has(.search-form.is-open)::after{content:'';position:fixed;inset:0;z-index:35;background:rgba(32,55,42,.16);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+  .immersive .results-heading{top:72px}
+  .arrival-hint{top:72px}
+
+  /* 清單模式：查詢列只剩分類鈕 */
+  .app-frame.list-mode .find-section{padding:8px var(--gutter)}
+  .app-frame.list-mode .find-row .categories button{min-height:44px;height:44px}
+  /* 清單的捲動區原本以 container-type 建立尺寸容器，會把抽屜（position:fixed）關在裡面 */
+  .app-frame.list-mode .workspace{container-type:normal}
+  .app-frame.list-mode.has-selection .workspace{padding-bottom:48dvh}
+
+  /* 詳情抽屜：地圖與清單共用，三段高度 */
+  .app-frame .detail-panel:has(.place-body),.app-frame:not(.immersive) .workspace>.detail-panel:has(.place-body){position:fixed;top:auto;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;height:auto;margin:0;order:0;z-index:25;
+    display:flex;flex-direction:column;overflow:hidden;padding:0;border-radius:24px;
+    background:var(--glass-strong);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);box-shadow:0 -6px 40px rgba(32,55,42,.2),inset 0 1px 0 rgba(255,255,255,.8);
+    transition:max-height .28s cubic-bezier(.2,.8,.2,1)}
+  .app-frame .detail-panel.sheet-0:has(.place-body){max-height:46dvh}
+  .app-frame .detail-panel.sheet-0:has(.bus-times){max-height:56dvh}
+  .app-frame .detail-panel.sheet-1:has(.place-body){max-height:70dvh}
+  .app-frame .detail-panel.sheet-2:has(.place-body){max-height:calc(100dvh - 76px - env(safe-area-inset-bottom))}
+  .app-frame .detail-panel.is-compact .floor-section{display:none}
+  .app-frame .detail-panel .detail-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+  .detail-expand{min-height:44px}
+  .app-frame .detail-panel .floor-list{max-height:none;overflow:visible}
+  .sheet-handle{display:grid;place-items:center;flex:none;height:22px;touch-action:none;cursor:grab}
+  .sheet-handle span{width:40px;height:5px;border-radius:3px;background:rgba(32,55,42,.24)}
+  .sheet-handle:focus-visible{outline:2px solid var(--green);outline-offset:-4px;border-radius:12px}
+  .place-close{top:28px;right:10px;width:40px;height:40px}
+  .place-body{padding-top:0}
+  .place-body>.place-hero{margin:0 -16px;height:120px}
+  .place-head{top:0;margin:0 -16px;padding:12px 60px 10px 16px}
+  .place-body>.place-hero+.place-head{margin-top:0}
+  .app-frame .detail-panel:has(.bus-times) .place-body>.place-hero{height:72px}
+  .place-actions{background:transparent;border-top:1px solid rgba(32,55,42,.08);padding:8px 12px}
+  .place-actions .share-button,.show-on-map{height:40px;border-radius:20px}
+  .immersive .map-credits{border-radius:10px}
+}
+@media(max-width:370px){
+  .wordmark{font-size:21px}
+  .topbar-start{gap:6px}
+  .campus-toggle button{padding:0 5px}
+}
+
+/* ---------- 第二批：內容收斂 ---------- */
+/* 搜尋框空白時：最近查詢＋常用地點 */
+.search-start{padding:10px 12px 12px}
+.start-title{margin:4px 2px 6px;font-size:12px;font-weight:650;color:var(--muted)}
+.start-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+:root .app-frame .search-form .start-chip{display:inline-flex;align-items:center;gap:6px;width:auto;height:auto;min-height:36px;margin:0;padding:0 12px;line-height:1.3;white-space:nowrap;box-shadow:none;border:1px solid rgba(32,55,42,.1);border-radius:18px;background:rgba(255,255,255,.7);color:var(--text);font-size:13.5px;font-weight:600;cursor:pointer}
+.app-frame .search-form .start-chip small{font-size:11px;font-weight:600;color:var(--green-text)}
+.app-frame .search-form .start-chip:hover,.app-frame .search-form .start-chip:focus-visible{background:color-mix(in srgb,var(--green) 10%,#fff);border-color:color-mix(in srgb,var(--green) 30%,transparent)}
+.start-hint{margin:8px 2px 0;font-size:12px;line-height:1.6;color:var(--muted)}
+/* 沒有頂部圖片時，名稱列上緣留白 */
+.place-body>.place-head:first-child{padding-top:14px}
+
+@media(max-width:720px){
+  .app-frame .search-form .start-chip{min-height:40px}
+  /* 清單改用整頁捲動：頂部列與分類列黏在上方（玻璃），頁尾跟著內容走、不再固定佔位 */
+  .app-frame.list-mode{height:auto;min-height:100dvh;overflow:visible}
+  .app-frame.list-mode .app-shell,.app-frame.list-mode .workspace{overflow:visible;height:auto}
+  .app-frame.list-mode .topbar{position:sticky;top:0;z-index:30}
+  .app-frame.list-mode .find-section{position:sticky;top:60px;z-index:29;background:linear-gradient(180deg,rgba(250,250,244,.82),rgba(250,250,244,.68));-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border-bottom:1px solid rgba(32,55,42,.07)}
+  .app-frame.list-mode .footer{background:transparent;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+  /* 精簡卡片：左邊名稱＋一行摘要，右邊代碼與細類別；約 64px 高 */
+  .list-mode .result-grid{gap:8px}
+  .list-mode .result-card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name top" "sum top";column-gap:12px;row-gap:2px;align-items:center;min-height:60px;padding:10px 14px;border-radius:14px;text-align:left}
+  .list-mode .result-card .card-top{grid-area:top;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:4px;margin:0}
+  .list-mode .result-card .card-category{font-size:11px}
+  .list-mode .result-card .code-tag{font-size:11.5px;min-width:0}
+  .list-mode .result-card .card-name{grid-area:name;font-size:15.5px;line-height:1.4}
+  .list-mode .result-card .card-summary{grid-area:sum;margin:0;font-size:12.5px;line-height:1.5;-webkit-line-clamp:1}
+  .list-mode .result-card .card-matches{grid-area:sum;margin:0}
+  .list-mode .list-groups{gap:20px}
+}
+
+/* ---------- 第三批：地圖閱讀 ---------- */
+.credits-icon{display:none}
+.map-hint{display:none}
+@media(max-width:720px){
+  /* 來源聲明縮成左下一顆 ⓘ，點開才看說明 */
+  .immersive .map-credits{left:14px;bottom:calc(14px + env(safe-area-inset-bottom));padding:0;gap:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .immersive .map-credits>span{display:none}
+  .immersive .map-source-details summary{padding:0}
+  .immersive .map-source-details summary:hover{text-decoration:none}
+  .immersive .credits-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .immersive .credits-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);color:var(--green-text);font:italic 700 17px/1 Georgia,'Times New Roman',serif}
+  .immersive .map-source-details[open] .credits-icon{background:var(--green);color:#fff}
+  .immersive .map-source-panel{left:0;bottom:50px;width:min(320px,calc(100vw - 28px));background:var(--glass-strong);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border)}
+  /* 第一次開地圖的操作提示：底部置中的玻璃膠囊 */
+  .map-hint{display:flex;align-items:center;gap:4px;position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:7;margin:0;padding:0 4px 0 16px;height:36px;border-radius:18px;white-space:nowrap;
+    background:rgba(32,55,42,.78);color:#fff;font-size:13px;font-weight:600;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 6px 20px rgba(32,55,42,.25);animation:map-hint-in .4s ease-out}
+  .map-hint button{display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:transparent;color:#fff;font-size:18px;cursor:pointer}
+  .has-selection .map-hint{display:none}
+}
+@keyframes map-hint-in{from{opacity:0;transform:translate(-50%,8px)}}

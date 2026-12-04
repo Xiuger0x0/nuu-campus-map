@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "note": "地點詳情頂部的實景照片。每筆須為實際拍攝或取得授權的照片，附拍攝者／來源與授權說明；圖檔放在 app/public/assets/photos/（建議 WebP、寬 800px 以內）。沒有照片的地點，網站以插畫裁切示意並標示「插畫示意」。",
+  "photos": [
+    {
+      "ref": "BJ-L1",
+      "image": "assets/photos/bajia-l1-library.jpg",
+      "alt": "國鼎圖書館正面：圓弧形白色建築與玻璃門廳",
+      "credit": "Nuu381000（2014），CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%E5%9C%8B%E9%BC%8E%E5%9C%96%E6%9B%B8%E9%A4%A8.jpg",
+      "license": "CC BY 3.0（https://creativecommons.org/licenses/by/3.0/）；未修改，縮為 960px 寬"
+    }
+  ]
+}

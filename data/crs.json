@@ -1,0 +1,26 @@
+{
+  "_comment": "座標系統單一事實（規格書 §16 / ADR-013）。所有工具與前端都讀此檔。原點以 WGS84 錨點記，建置期換算成 EPSG:3826 偏移。",
+  "projectCRS": "EPSG:3826",
+  "axis": "East→+X, North→−Z, Y-up（俯視即正北）",
+  "sceneUnit": "meter",
+  "campuses": {
+    "bajia": {
+      "label": "八甲校區",
+      "anchorWGS84": { "lat": 24.536912, "lng": 120.788742 },
+      "source": "map.osm 建物節點中心（八甲 bootstrap）",
+      "status": "v1 使用；建議實測校正",
+      "bboxWGS84": { "minLat": 24.532952, "minLng": 120.777050, "maxLat": 24.545152, "maxLng": 120.800761 }
+    },
+    "erping": {
+      "label": "二坪山校區",
+      "anchorWGS84": { "lat": null, "lng": null },
+      "source": "TODO：取得二坪山（管理/建築/設計校區）幾何後填入中心點",
+      "status": "v2 再啟用"
+    }
+  },
+  "transform": {
+    "build": "幾何 WGS84 → EPSG:3826 → 減該校區原點 → 場景公尺；DTM 已 3826 → 減原點（免重投影）",
+    "runtime": "GPS WGS84 →(proj4)→ EPSG:3826 → 減原點 → 場景座標（藍點/起點）",
+    "note": "原點偏移使 three.js 座標維持小數值，避免 float32 精度抖動"
+  }
+}

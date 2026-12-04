@@ -1,0 +1,1977 @@
+{
+  "meta": {
+    "title": "國立聯合大學 建物樓層明細（IT 自有資料 · 應用面）",
+    "source": "校園導覽圖（二坪山校區行政/研究/教學圖、八甲校區行政教學/中心宿舍服務圖）",
+    "ref_convention": "ref:nuu = 校區前綴 + 原圖代碼；EP=二坪山校區、BJ=八甲校區。與 §12 私有幾何正本以 ref:nuu 綁定。",
+    "cat_values": [
+      "teaching",
+      "admin",
+      "dining",
+      "dorm",
+      "service",
+      "research",
+      "culture"
+    ],
+    "note": "此為 §12.2 資料面②（應用資料），非放 OSM；樓層明細供詳情卡與樓層爆炸圖使用。cat 為主分類，渲染層可映射為顯示用少數類別。",
+    "version": "directory-v2",
+    "date": "2026-09-11",
+    "normalizedDate": "2026-09-16",
+    "normalizationNote": "A1 同棟三區依使用者確認；其他名錄的實體棟別待複核。"
+  },
+  "campuses": {
+    "erping": "二坪山校區",
+    "bajia": "八甲校區"
+  },
+  "buildings": [
+    {
+      "ref": "BJ-A1",
+      "campus": "bajia",
+      "code": "A1",
+      "name": "理工學院一館",
+      "kind": "building",
+      "cat": "teaching",
+      "floors": [
+        {
+          "f": "1F",
+          "units": [
+            "7-ELEVEN 便利商店",
+            "提款機 ATM"
+          ]
+        },
+        {
+          "f": "3F",
+          "units": [
+            "健康中心",
+            "能源工程學系（系辦）"
+          ]
+        },
+        {
+          "f": "4F",
+          "units": [
+            "土木與防災工程學系（系辦）",
+            "理工學院（院辦）"
+          ]
+        },
+        {
+          "f": "5F",
+          "units": [
+            "機械工程學系（系辦）",
+            "工程科技轉譯醫學國際學位學程",
+            "材料與化學工程博士學位學程",
+            "環境教育及永續發展中心",
+            "災害防救科技研究中心",
+            "智慧綠能研究中心"
+          ]
+        },
+        {
+          "f": "7F",
+          "units": [
+            "哺乳室（A1-711 室）"
+          ]
+        }
+      ],
+      "keywords": [
+        "機械",
+        "7-11",
+        "便利商店",
+        "超商",
+        "健康中心",
+        "看病",
+        "哺乳",
+        "環境教育",
+        "災害防救",
+        "土木",
+        "防災",
+        "智慧綠能",
+        "能源",
+        "理工學院",
+        "atm",
+        "提款"
+      ]
+    },
+    {
+      "ref": "BJ-B1",
+      "campus": "bajia",
+      "code": "B1",
+      "name": "電機資訊學院",
+      "cat": "teaching",
+      "floors": [
+        {
+          "f": "3F",
+          "units": [
+            "電機工程學系（系辦）"
+          ]
+        }
+      ],
+      "keywords": [
+        "電機"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "BJ-B2",
+      "campus": "bajia",
+      "code": "B2",
+      "name": "電機資訊學院",
+      "cat": "teaching",
+      "floors": [
+        {
+          "f": "3F",
+          "units": [
+            "電子工程學系（系辦）"
+          ]
+        }
+      ],
+      "keywords": [
+        "電子"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "BJ-B3",
+      "campus": "bajia",
+      "code": "B3",
+      "name": "電機資訊學院",
+      "cat": "teaching",
+      "floors": [
+        {
+          "f": "3F",
+          "units": [
+            "光電工程學系（系辦）"
+          ]
+        }
+      ],
+      "keywords": [
+        "光電"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "BJ-B4",
+      "campus": "bajia",
+      "code": "B4",
+      "name": "電機資訊學院",
+      "cat": "teaching",
+      "floors": [
+        {
+          "f": "1F",
+          "units": [
+            "職涯發展輔導室（B4-103）",
+            "賈桃樂主題學習館"
+          ]
+        },
+        {
+          "f": "2F",
+          "units": [
+            "電機資訊學院（院辦）"
+          ]
+        },
+        {
+          "f": "5F",
+          "units": [
+            "資訊工程學系（系辦）"
+          ]
+        }
+      ],
+      "keywords": [
+        "資工",
+        "資訊工程",
+        "電資學院",
+        "程式",
+        "職涯",
+        "就業",
+        "實習"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "BJ-D1",
+      "campus": "bajia",
+      "code": "D1",
+      "name": "客家研究學院",
+      "cat": "teaching",
+      "floors": [
+        {
+          "f": "2F",
+          "units": [
+            "客家研究學院（院辦）",
+            "文化觀光產業學系（系辦）"
+          ]
+        }
+      ],
+      "keywords": [
+        "客家",
+        "文化觀光",
+        "觀光"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "BJ-D2",
+      "campus": "bajia",
+      "code": "D2",
+      "name": "客家研究學院",
+      "cat": "teaching",
+      "floors": [
+        {
+          "f": "2F",
+          "units": [
+            "文化創意與數位行銷學系（系辦）"
+          ]
+        },
+        {
+          "f": "3F",
+          "units": [
+            "客家語言與傳播研究所（所辦）"
+          ]
+        }
+      ],
+      "keywords": [
+        "文創",
+        "數位行銷",
+        "客語",
+        "傳播"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "BJ-E1",
+      "campus": "bajia",
+      "code": "E1",
+      "name": "人文與社會學院",
+      "cat": "teaching",
+      "floors": [
+        {
+          "f": "—",
+          "units": [
+            "階梯教室",
+            "圖書室"
+          ]
+        }
+      ],
+      "keywords": [
+        "階梯教室",
+        "圖書室",
+        "人社"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "BJ-E2",
+      "campus": "bajia",
+      "code": "E2",
+      "name": "人文與社會學院",
+      "cat": "teaching",
+      "floors": [
+        {
+          "f": "1F",
+          "units": [
+            "華語文中心"
+          ]
+        },
+        {
+          "f": "3F",
+          "units": [
+            "人文與社會學院（院辦）",
+            "臺灣語文與傳播學系（系辦）"
+          ]
+        }
+      ],
+      "keywords": [
+        "華語文中心",
+        "台語",
+        "臺灣語文",
+        "傳播",
+        "人社"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "BJ-E3",
+      "campus": "bajia",
+      "code": "E3",
+      "name": "人文與社會學院",
+      "cat": "teaching",
+      "floors": [
+        {
+          "f": "1F",
+          "units": [
+            "華語文學系（系辦）"
+          ]
+        }
+      ],
+      "keywords": [
+        "華語文學系",
+        "華文"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "BJ-G1",
+      "campus": "bajia",
+      "code": "G1",
+      "name": "共教大樓",
+      "cat": "teaching",
+      "floors": [
+        {
+          "f": "—",
+          "units": [
+            "共同教室"
+          ]
+        }
+      ],
+      "keywords": [
+        "共同教室",
+        "上課",
+        "共教"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "BJ-G2",
+      "campus": "bajia",
+      "code": "G2",
+      "name": "學務處大樓",
+      "cat": "admin",
+      "floors": [
+        {
+          "f": "1F",
+          "units": [
+            "體育主任室",
+            "體育室活動組",
+            "體適能中心",
+            "體育器材室",
+            "韻律教室"
+          ]
+        },
+        {
+          "f": "2F",
+          "units": [
+            "生活輔導暨校園安全組",
+            "體育室教學組",
+            "場器組"
+          ]
+        },
+        {
+          "f": "3F",
+          "units": [
+            "學生事務長室",
+            "生涯發展與諮商輔導中心",
+            "墊上教室"
+          ]
+        },
+        {
+          "f": "4F",
+          "units": [
+            "共同教育委員會辦公室",
+            "通識教育中心"
+          ]
+        }
+      ],
+      "keywords": [
+        "學務",
+        "諮商",
+        "輔導",
+        "心理",
+        "生涯",
+        "校安",
+        "校園安全",
+        "體育",
+        "體適能",
+        "通識",
+        "宿舍申請"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "BJ-G3",
+      "campus": "bajia",
+      "code": "G3",
+      "name": "教務處大樓",
+      "cat": "admin",
+      "floors": [
+        {
+          "f": "1F",
+          "units": [
+            "課外活動指導組（獎助學金業務）",
+            "101-104 多功能教室"
+          ]
+        },
+        {
+          "f": "2F",
+          "units": [
+            "教務長室",
+            "綜合業務組",
+            "教學發展中心",
+            "註冊組",
+            "課務組"
+          ]
+        }
+      ],
+      "keywords": [
+        "獎學金",
+        "獎助學金",
+        "課外活動",
+        "社團",
+        "註冊",
+        "休學",
+        "退選",
+        "選課",
+        "課務",
+        "成績",
+        "教務",
+        "教學發展"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "BJ-I1",
+      "campus": "bajia",
+      "code": "I1",
+      "name": "總務處／資訊處",
+      "cat": "admin",
+      "floors": [
+        {
+          "f": "1F",
+          "units": [
+            "八甲收發室",
+            "文書組",
+            "資產經營管理組"
+          ]
+        },
+        {
+          "f": "2F",
+          "units": [
+            "國際會議中心"
+          ]
+        },
+        {
+          "f": "4F",
+          "units": [
+            "總務長室",
+            "出納組",
+            "事務組",
+            "營繕組"
+          ]
+        },
+        {
+          "f": "5F",
+          "units": [
+            "資訊長室",
+            "校務資訊組",
+            "網路服務組",
+            "教學推廣組"
+          ]
+        }
+      ],
+      "keywords": [
+        "總務",
+        "營繕",
+        "修繕",
+        "水電",
+        "冷氣壞了",
+        "報修",
+        "工程",
+        "出納",
+        "報帳",
+        "收發",
+        "文書",
+        "資訊",
+        "網路",
+        "wifi",
+        "校務資訊",
+        "國際會議"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "BJ-L1",
+      "campus": "bajia",
+      "code": "L1",
+      "name": "圖書館／行政中心",
+      "cat": "admin",
+      "floors": [
+        {
+          "f": "1F",
+          "units": [
+            "校務研究室",
+            "會議室"
+          ]
+        },
+        {
+          "f": "2F",
+          "units": [
+            "圖書館系統管理組"
+          ]
+        },
+        {
+          "f": "3F",
+          "units": [
+            "圖書館讀者服務組",
+            "提款機 ATM"
+          ]
+        },
+        {
+          "f": "4F",
+          "units": [
+            "圖書館採編組"
+          ]
+        },
+        {
+          "f": "5F",
+          "units": []
+        },
+        {
+          "f": "6F",
+          "units": [
+            "圖書館館長室"
+          ]
+        },
+        {
+          "f": "7F",
+          "units": [
+            "校長室（L1-701）",
+            "副校長室（L1-703）",
+            "秘書室（L1-711）",
+            "人事室",
+            "主計室",
+            "研究發展處（研發企劃組、計畫管理組，L1-716）",
+            "產學與推廣教育中心（產學合作，L1-716）",
+            "校友總會"
+          ]
+        }
+      ],
+      "keywords": [
+        "圖書館",
+        "借書",
+        "還書",
+        "自習",
+        "館長",
+        "校長",
+        "副校長",
+        "秘書",
+        "人事",
+        "主計",
+        "研發處",
+        "研發",
+        "計畫",
+        "校友",
+        "atm",
+        "校務研究",
+        "library",
+        "國鼎圖書館",
+        "產學合作",
+        "產學"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "BJ-Q1",
+      "campus": "bajia",
+      "code": "Q1",
+      "name": "客家文物館",
+      "cat": "culture",
+      "floors": [
+        {
+          "f": "3F",
+          "units": [
+            "客家文物館",
+            "苗栗學研究中心",
+            "全球客家研究中心"
+          ]
+        }
+      ],
+      "keywords": [
+        "客家文物",
+        "文物館",
+        "苗栗學",
+        "全球客家",
+        "展覽"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "EP-C1",
+      "campus": "erping",
+      "code": "C1",
+      "name": "立德樓（管理學院）",
+      "cat": "teaching",
+      "floors": [
+        {
+          "f": "1F",
+          "units": [
+            "圖書館分館（立德書軒）",
+            "管理學院（B1~1F）"
+          ]
+        },
+        {
+          "f": "3F",
+          "units": [
+            "經營管理學系（系辦）"
+          ]
+        },
+        {
+          "f": "5F",
+          "units": [
+            "財務金融學系（系辦）"
+          ]
+        },
+        {
+          "f": "6F",
+          "units": [
+            "資訊管理學系（系辦）"
+          ]
+        },
+        {
+          "f": "8F",
+          "units": [
+            "管理學院（院辦）"
+          ]
+        }
+      ],
+      "keywords": [
+        "管理學院",
+        "經營管理",
+        "財金",
+        "財務金融",
+        "資管",
+        "資訊管理",
+        "圖書分館",
+        "立德書軒",
+        "借書"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "EP-F1",
+      "campus": "erping",
+      "code": "F1",
+      "name": "建築一館",
+      "cat": "teaching",
+      "floors": [
+        {
+          "f": "1F",
+          "units": [
+            "工程科技研究中心",
+            "7-ELEVEN 便利商店",
+            "提款機 ATM"
+          ]
+        },
+        {
+          "f": "2F",
+          "units": [
+            "建築學系"
+          ]
+        },
+        {
+          "f": "3F",
+          "units": [
+            "建築學系"
+          ]
+        }
+      ],
+      "keywords": [
+        "建築",
+        "全家",
+        "familymart",
+        "便利商店",
+        "超商",
+        "atm",
+        "工程科技"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "EP-F2",
+      "campus": "erping",
+      "code": "F2",
+      "name": "建築二館",
+      "cat": "teaching",
+      "floors": [
+        {
+          "f": "1F",
+          "units": [
+            "提款機 ATM"
+          ]
+        },
+        {
+          "f": "2F",
+          "units": [
+            "建築學系（系辦）"
+          ]
+        }
+      ],
+      "keywords": [
+        "建築",
+        "atm"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "EP-F3",
+      "campus": "erping",
+      "code": "F3",
+      "name": "公弢樓",
+      "cat": "teaching",
+      "floors": [
+        {
+          "f": "1F",
+          "units": [
+            "工業設計學系（系辦）"
+          ]
+        }
+      ],
+      "keywords": [
+        "工業設計",
+        "工設"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "EP-H1",
+      "campus": "erping",
+      "code": "H1",
+      "name": "產研創新暨推廣大樓",
+      "cat": "admin",
+      "floors": [
+        {
+          "f": "1F",
+          "units": [
+            "課外活動指導組",
+            "體育器材室",
+            "衛保組",
+            "健康中心",
+            "提款機 ATM",
+            "薪（新）二代基地"
+          ]
+        },
+        {
+          "f": "2F",
+          "units": [
+            "收發室",
+            "住宿服務中心",
+            "資源教室",
+            "原住民族學生資源中心",
+            "哺乳室",
+            "校安中心"
+          ]
+        },
+        {
+          "f": "3F",
+          "units": [
+            "進修教育組",
+            "國際及兩岸事務組（H1-309）"
+          ]
+        },
+        {
+          "f": "4F",
+          "units": [
+            "設計學院（院辦）",
+            "原住民學士學位學程專班"
+          ]
+        },
+        {
+          "f": "5F",
+          "units": [
+            "產學與推廣教育中心（推廣教育，H1-502）",
+            "推廣教育教室",
+            "創新育成中心（H1-507）"
+          ]
+        },
+        {
+          "f": "6F",
+          "units": [
+            "電腦教室",
+            "偏鄉遠距課輔教室 & 辦公室"
+          ]
+        },
+        {
+          "f": "7F",
+          "units": [
+            "語文中心"
+          ]
+        }
+      ],
+      "keywords": [
+        "健康中心",
+        "看病",
+        "衛保",
+        "住宿",
+        "宿舍申請",
+        "課外活動",
+        "社團",
+        "原住民",
+        "進修",
+        "推廣教育",
+        "設計學院",
+        "創新育成",
+        "語文中心",
+        "哺乳",
+        "電腦教室",
+        "atm",
+        "國際",
+        "兩岸",
+        "國際事務",
+        "交換學生",
+        "校安",
+        "新二代",
+        "原住民專班"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "EP-J1",
+      "campus": "erping",
+      "code": "J1",
+      "name": "活動中心",
+      "cat": "service",
+      "floors": [
+        {
+          "f": "—",
+          "units": [
+            "活動中心（社團 / 集會 / 表演）"
+          ]
+        },
+        {
+          "f": "1F",
+          "units": [
+            "i郵箱（大廳內左側）"
+          ]
+        }
+      ],
+      "keywords": [
+        "活動中心",
+        "社團",
+        "集會",
+        "表演",
+        "禮堂",
+        "i郵箱",
+        "寄包裹",
+        "取包裹"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "EP-K2",
+      "campus": "erping",
+      "code": "K2",
+      "name": "教學大樓（一）",
+      "cat": "teaching",
+      "floors": [
+        {
+          "f": "1-3F",
+          "units": [
+            "101–309 教室"
+          ]
+        }
+      ],
+      "keywords": [
+        "教室",
+        "上課",
+        "101",
+        "教學大樓",
+        "k2"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "EP-K3",
+      "campus": "erping",
+      "code": "K3",
+      "name": "教學大樓（二）",
+      "cat": "teaching",
+      "floors": [
+        {
+          "f": "2-4F",
+          "units": [
+            "201–405 教室"
+          ]
+        }
+      ],
+      "keywords": [
+        "教室",
+        "上課",
+        "201",
+        "教學大樓",
+        "k3"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "EP-Q2",
+      "campus": "erping",
+      "code": "Q2",
+      "name": "苗力創聯基地",
+      "cat": "research",
+      "floors": [
+        {
+          "f": "—",
+          "units": [
+            "苗力創聯基地"
+          ]
+        }
+      ],
+      "keywords": [
+        "苗力創聯",
+        "創聯基地",
+        "創業"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "BJ-M6",
+      "campus": "bajia",
+      "code": "M6",
+      "name": "第六宿舍",
+      "cat": "dorm",
+      "floors": [
+        {
+          "f": "—",
+          "units": [
+            "學生宿舍"
+          ]
+        }
+      ],
+      "keywords": [
+        "宿舍",
+        "住宿",
+        "第六宿舍"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "BJ-M10",
+      "campus": "bajia",
+      "code": "M10",
+      "name": "第十宿舍",
+      "cat": "dorm",
+      "floors": [
+        {
+          "f": "—",
+          "units": [
+            "學生宿舍"
+          ]
+        }
+      ],
+      "keywords": [
+        "宿舍",
+        "住宿",
+        "第十宿舍"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "BJ-M11",
+      "campus": "bajia",
+      "code": "M11",
+      "name": "第十一宿舍",
+      "cat": "dorm",
+      "floors": [
+        {
+          "f": "—",
+          "units": [
+            "學生宿舍"
+          ]
+        }
+      ],
+      "keywords": [
+        "宿舍",
+        "住宿",
+        "第十一宿舍"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "EP-M1",
+      "campus": "erping",
+      "code": "M1",
+      "name": "第一宿舍（水雲樓）",
+      "cat": "dorm",
+      "floors": [
+        {
+          "f": "—",
+          "units": [
+            "學生宿舍"
+          ]
+        }
+      ],
+      "keywords": [
+        "宿舍",
+        "住宿",
+        "水雲樓",
+        "第一宿舍"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "EP-M2",
+      "campus": "erping",
+      "code": "M2",
+      "name": "第二宿舍（紅夢樓）",
+      "cat": "dorm",
+      "floors": [
+        {
+          "f": "—",
+          "units": [
+            "學生宿舍"
+          ]
+        },
+        {
+          "f": "1F",
+          "units": [
+            "第一學生餐廳",
+            "書店"
+          ]
+        }
+      ],
+      "keywords": [
+        "宿舍",
+        "住宿",
+        "紅夢樓",
+        "餐廳",
+        "吃飯",
+        "書店",
+        "第二宿舍"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "EP-M3",
+      "campus": "erping",
+      "code": "M3",
+      "name": "第三宿舍（影山樓）",
+      "cat": "dorm",
+      "floors": [
+        {
+          "f": "—",
+          "units": [
+            "學生宿舍"
+          ]
+        }
+      ],
+      "keywords": [
+        "宿舍",
+        "住宿",
+        "影山樓",
+        "第三宿舍"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "EP-M4",
+      "campus": "erping",
+      "code": "M4",
+      "name": "第四宿舍（霽齋樓）",
+      "cat": "dorm",
+      "floors": [
+        {
+          "f": "—",
+          "units": [
+            "學生宿舍"
+          ]
+        }
+      ],
+      "keywords": [
+        "宿舍",
+        "住宿",
+        "霽齋樓",
+        "第四宿舍"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "EP-M5",
+      "campus": "erping",
+      "code": "M5",
+      "name": "第五宿舍（恕先樓）",
+      "cat": "dorm",
+      "floors": [
+        {
+          "f": "—",
+          "units": [
+            "學生宿舍"
+          ]
+        }
+      ],
+      "keywords": [
+        "宿舍",
+        "住宿",
+        "恕先樓",
+        "第五宿舍"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "EP-M7",
+      "campus": "erping",
+      "code": "M7",
+      "name": "第七宿舍（雙電樓）",
+      "cat": "dorm",
+      "floors": [
+        {
+          "f": "—",
+          "units": [
+            "學生宿舍"
+          ]
+        }
+      ],
+      "keywords": [
+        "宿舍",
+        "住宿",
+        "雙電樓",
+        "第七宿舍"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "EP-M8",
+      "campus": "erping",
+      "code": "M8",
+      "name": "第八宿舍（國鼎館）",
+      "cat": "dorm",
+      "floors": [
+        {
+          "f": "—",
+          "units": [
+            "學生宿舍"
+          ]
+        }
+      ],
+      "keywords": [
+        "宿舍",
+        "住宿",
+        "國鼎館",
+        "第八宿舍"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "EP-P1",
+      "campus": "erping",
+      "code": "P1",
+      "name": "教職員工宿舍",
+      "cat": "dorm",
+      "floors": [
+        {
+          "f": "—",
+          "units": [
+            "教職員工宿舍"
+          ]
+        }
+      ],
+      "keywords": [
+        "宿舍",
+        "教職員",
+        "員工宿舍"
+      ],
+      "kind": "building"
+    },
+    {
+      "ref": "BJ-A2",
+      "campus": "bajia",
+      "name": "理工學院二館",
+      "keywords": [
+        "材料",
+        "材科",
+        "玻璃",
+        "光纖",
+        "化學物質",
+        "環境風險",
+        "環安",
+        "環境",
+        "安全衛生",
+        "職安",
+        "化工",
+        "化學工程",
+        "農藥檢測"
+      ],
+      "kind": "building",
+      "code": "A2",
+      "cat": "teaching",
+      "floors": [
+        {
+          "f": "1F",
+          "units": [
+            "農藥檢測中心"
+          ]
+        },
+        {
+          "f": "2F",
+          "units": [
+            "材料科學工程學系（系辦）",
+            "環境與安全衛生工程學系（系辦）"
+          ]
+        },
+        {
+          "f": "3F",
+          "units": [
+            "化學物質危害與環境風險研究中心",
+            "化學工程學系（系辦）"
+          ]
+        },
+        {
+          "f": "4F",
+          "units": [
+            "玻璃及光纖材料研究中心",
+            "環境保護暨安全衛生中心"
+          ]
+        }
+      ]
+    }
+  ],
+  "facilities": [
+    {
+      "ref": "BJ-AED-1",
+      "campus": "bajia",
+      "type": "aed",
+      "name": "心臟電擊器（AED）",
+      "near": "北大門守衛室（室內）",
+      "keywords": [
+        "aed",
+        "電擊器",
+        "急救",
+        "心臟"
+      ],
+      "location": {
+        "environment": "unknown"
+      },
+      "source": "https://stua05.nuu.edu.tw/p/412-1066-1658.php"
+    },
+    {
+      "ref": "BJ-AED-2",
+      "campus": "bajia",
+      "type": "aed",
+      "name": "心臟電擊器（AED）",
+      "near": "第十一宿舍，面對大門右手邊",
+      "keywords": [
+        "aed",
+        "電擊器",
+        "急救",
+        "心臟"
+      ],
+      "location": {
+        "environment": "indoor",
+        "buildingRef": "BJ-M11"
+      },
+      "source": "https://stua05.nuu.edu.tw/p/412-1066-1658.php"
+    },
+    {
+      "ref": "BJ-STORE-1",
+      "campus": "bajia",
+      "type": "store",
+      "name": "7-ELEVEN 便利商店",
+      "near": "理工一館東側 1F",
+      "keywords": [
+        "7-11",
+        "超商",
+        "便利商店"
+      ],
+      "location": {
+        "environment": "indoor",
+        "buildingRef": "BJ-A1",
+        "floor": "1F"
+      },
+      "hours": "07:00–20:00，假日及連續假日不營業",
+      "source": "https://restaurant.nuu.edu.tw/p/412-1055-3092.php"
+    },
+    {
+      "ref": "BJ-HEALTH-1",
+      "campus": "bajia",
+      "type": "health",
+      "name": "健康中心",
+      "near": "理工一館西側 3F",
+      "keywords": [
+        "健康中心",
+        "看病",
+        "受傷",
+        "醫療"
+      ],
+      "location": {
+        "environment": "indoor",
+        "buildingRef": "BJ-A1",
+        "floor": "3F"
+      },
+      "hours": "學期中週一至週五 08:30–17:00（八甲午休 12:30–13:00）；寒暑假週一至週四 08:30–16:30",
+      "source": "https://stua05.nuu.edu.tw/"
+    },
+    {
+      "ref": "BJ-NURSE-1",
+      "campus": "bajia",
+      "type": "nursing",
+      "name": "哺乳室",
+      "near": "理工一館 A1-711 室（7F），須先至健康中心登記",
+      "keywords": [
+        "哺乳室",
+        "集乳"
+      ],
+      "location": {
+        "environment": "indoor",
+        "buildingRef": "BJ-A1",
+        "floor": "7F",
+        "roomCode": "A1-711"
+      },
+      "source": "https://stua05.nuu.edu.tw/p/412-1066-1665.php"
+    },
+    {
+      "ref": "BJ-BOOK-1",
+      "campus": "bajia",
+      "type": "bookstore",
+      "name": "鴻林書局",
+      "near": "學務處大樓（共教會）G2-204；可寄包裹與信件",
+      "keywords": [
+        "書局",
+        "書店",
+        "文具",
+        "買書",
+        "寄包裹",
+        "寄信"
+      ],
+      "location": {
+        "environment": "indoor",
+        "buildingRef": "BJ-G2",
+        "floor": "2F",
+        "roomCode": "G2-204"
+      },
+      "hours": "週一至週四 08:30–17:30，週五 08:30–17:00",
+      "source": "http://restaurant.nuu.edu.tw/p/412-1055-3760.php"
+    },
+    {
+      "ref": "BJ-ATM-A1c",
+      "campus": "bajia",
+      "type": "atm",
+      "name": "提款機 ATM（中國信託）",
+      "near": "理工一館 1F，統一超商外",
+      "keywords": [
+        "atm",
+        "提款",
+        "領錢",
+        "中國信託",
+        "中信"
+      ],
+      "location": {
+        "environment": "indoor",
+        "buildingRef": "BJ-A1",
+        "floor": "1F"
+      },
+      "source": "http://restaurant.nuu.edu.tw/p/405-1055-81544,c7890.php"
+    },
+    {
+      "ref": "BJ-ATM-A1-CHB",
+      "campus": "bajia",
+      "type": "atm",
+      "name": "提款機 ATM（彰化銀行）",
+      "near": "理工一館 1F，統一超商旁",
+      "keywords": [
+        "atm",
+        "提款",
+        "領錢",
+        "彰化銀行",
+        "彰銀"
+      ],
+      "location": {
+        "environment": "indoor",
+        "buildingRef": "BJ-A1",
+        "floor": "1F"
+      },
+      "source": "http://restaurant.nuu.edu.tw/p/405-1055-81544,c7890.php"
+    },
+    {
+      "ref": "BJ-ATM-L1",
+      "campus": "bajia",
+      "type": "atm",
+      "name": "提款機 ATM（臺灣銀行）",
+      "near": "圖書館 L1 3F 入口處",
+      "keywords": [
+        "atm",
+        "提款",
+        "領錢",
+        "臺灣銀行",
+        "台灣銀行",
+        "台銀"
+      ],
+      "location": {
+        "environment": "indoor",
+        "buildingRef": "BJ-L1",
+        "floor": "3F"
+      },
+      "source": "http://restaurant.nuu.edu.tw/p/405-1055-81544,c7890.php"
+    },
+    {
+      "ref": "BJ-ATM-YT",
+      "campus": "bajia",
+      "type": "atm",
+      "name": "郵局 ATM、i郵箱",
+      "near": "圓廳：郵局 ATM 在靠外側，i郵箱在外側走廊",
+      "keywords": [
+        "atm",
+        "提款",
+        "領錢",
+        "郵局",
+        "郵局atm",
+        "i郵箱",
+        "寄包裹"
+      ],
+      "location": {
+        "environment": "unknown"
+      },
+      "source": "http://restaurant.nuu.edu.tw/p/405-1055-81544,c7890.php"
+    },
+    {
+      "ref": "BJ-DINE-YT",
+      "campus": "bajia",
+      "type": "dining",
+      "name": "圓廳（美食街）",
+      "near": "圓廳（第六宿舍與第十、十一宿舍旁）；1F 早餐、自助餐、冷飲，2F 滷味、食堂",
+      "keywords": [
+        "圓廳",
+        "吃飯",
+        "美食",
+        "餐廳"
+      ],
+      "location": {
+        "environment": "unknown"
+      },
+      "hours": "各店不同：早餐平日 06:30–14:00；自助餐 10:30–13:30、16:30–20:00；冷飲 09:30–19:30（115 年 8 月公告）",
+      "source": "http://restaurant.nuu.edu.tw/p/412-1055-3020.php"
+    },
+    {
+      "ref": "BJ-DINE-JG",
+      "campus": "bajia",
+      "type": "cafe",
+      "name": "景觀餐廳（路易莎職人咖啡）",
+      "near": "景觀餐廳 1F",
+      "keywords": [
+        "景觀餐廳",
+        "吃飯",
+        "午餐",
+        "路易莎",
+        "louisa",
+        "咖啡"
+      ],
+      "location": {
+        "environment": "unknown"
+      },
+      "hours": "07:00–20:00，假日及連續假日不營業",
+      "source": "http://restaurant.nuu.edu.tw/p/412-1055-7568.php"
+    },
+    {
+      "ref": "BJ-DINE-LT",
+      "campus": "bajia",
+      "type": "dining",
+      "name": "共教會美食餐坊",
+      "near": "學務處大樓（共教會）G2 2F，G2-202、G2-203",
+      "keywords": [
+        "輕食",
+        "簡餐",
+        "咖啡",
+        "美食餐坊",
+        "食堂",
+        "午餐"
+      ],
+      "location": {
+        "environment": "indoor",
+        "buildingRef": "BJ-G2",
+        "floor": "2F"
+      },
+      "source": "http://restaurant.nuu.edu.tw/p/412-1055-5642.php"
+    },
+    {
+      "ref": "BJ-BUS-1",
+      "campus": "bajia",
+      "type": "bus",
+      "name": "八甲圓環站",
+      "near": "校園班車八甲校區發車基準站；苗栗客運 5815 亦由此發車。站位在圓環為推定，待確認",
+      "keywords": [
+        "公車",
+        "站牌",
+        "校車",
+        "班車",
+        "接駁車",
+        "圓環",
+        "5815"
+      ],
+      "location": {
+        "environment": "unknown"
+      },
+      "source": "https://ppm.nuu.edu.tw/p/405-1045-72474,c7378.php"
+    },
+    {
+      "ref": "BJ-BUS-2",
+      "campus": "bajia",
+      "type": "bus",
+      "name": "圖書館站",
+      "near": "校園班車停靠站。名錄原寫「總務處」附近；班車站序沒有總務處站，總務處（I1）與圖書館相鄰，推定為此站，待確認",
+      "keywords": [
+        "公車",
+        "站牌",
+        "校車",
+        "班車",
+        "接駁車",
+        "圖書館",
+        "總務處"
+      ],
+      "location": {
+        "environment": "unknown"
+      },
+      "source": "https://ppm.nuu.edu.tw/p/405-1045-72474,c7378.php"
+    },
+    {
+      "ref": "BJ-BUS-3",
+      "campus": "bajia",
+      "type": "bus",
+      "name": "理工二館站",
+      "near": "校園班車停靠站，理工學院二館旁",
+      "keywords": [
+        "公車",
+        "站牌",
+        "校車",
+        "班車",
+        "接駁車",
+        "理工二館"
+      ],
+      "location": {
+        "environment": "unknown"
+      },
+      "source": "https://ppm.nuu.edu.tw/p/405-1045-72474,c7378.php"
+    },
+    {
+      "ref": "BJ-BUS-4",
+      "campus": "bajia",
+      "type": "bus",
+      "name": "理工一館站",
+      "near": "校園班車停靠站（二坪山往八甲方向只能下車）",
+      "keywords": [
+        "公車",
+        "站牌",
+        "校車",
+        "班車",
+        "接駁車",
+        "理工一館"
+      ],
+      "location": {
+        "environment": "unknown"
+      },
+      "source": "https://ppm.nuu.edu.tw/p/405-1045-72474,c7378.php"
+    },
+    {
+      "ref": "BJ-BUS-5",
+      "campus": "bajia",
+      "type": "bus",
+      "name": "電資學院站",
+      "near": "校園班車停靠站（二坪山往八甲方向只能下車）",
+      "keywords": [
+        "公車",
+        "站牌",
+        "校車",
+        "班車",
+        "接駁車",
+        "電資學院",
+        "電機資訊學院"
+      ],
+      "location": {
+        "environment": "unknown"
+      },
+      "source": "https://ppm.nuu.edu.tw/p/405-1045-72474,c7378.php"
+    },
+    {
+      "ref": "BJ-BUS-6",
+      "campus": "bajia",
+      "type": "bus",
+      "name": "第十、十一宿舍招呼站",
+      "near": "校園班車招呼站，第十、十一宿舍旁",
+      "keywords": [
+        "公車",
+        "站牌",
+        "校車",
+        "班車",
+        "接駁車",
+        "宿舍",
+        "第十宿舍",
+        "第十一宿舍"
+      ],
+      "location": {
+        "environment": "unknown"
+      },
+      "source": "https://ppm.nuu.edu.tw/p/405-1045-72474,c7378.php"
+    },
+    {
+      "ref": "BJ-PARK-1",
+      "campus": "bajia",
+      "type": "parking",
+      "name": "停車場（理工二館中庭）",
+      "near": "插畫在理工二館中庭畫有停車格。位置依插畫示意，實際停車範圍、汽機車別與開放對象待確認；停車證洽總務處資產經營管理組（I1-103）",
+      "keywords": [
+        "停車",
+        "停車場",
+        "汽車",
+        "機車",
+        "parking"
+      ],
+      "location": {
+        "environment": "outdoor"
+      },
+      "source": "https://em.nuu.edu.tw/"
+    },
+    {
+      "ref": "BJ-PARK-2",
+      "campus": "bajia",
+      "type": "parking",
+      "name": "停車場（人文社會學院東側）",
+      "near": "插畫在人文社會學院東側道路旁畫有停車格。位置依插畫示意，實際停車範圍、汽機車別與開放對象待確認；停車證洽總務處資產經營管理組（I1-103）",
+      "keywords": [
+        "停車",
+        "停車場",
+        "汽車",
+        "機車",
+        "parking"
+      ],
+      "location": {
+        "environment": "outdoor"
+      },
+      "source": "https://em.nuu.edu.tw/"
+    },
+    {
+      "ref": "BJ-PARK-3",
+      "campus": "bajia",
+      "type": "parking",
+      "name": "停車場（體育館西側）",
+      "near": "插畫在體育館西側畫有一片空地，推測為停車場。位置依插畫示意，實際停車範圍、汽機車別與開放對象待確認；停車證洽總務處資產經營管理組（I1-103）",
+      "keywords": [
+        "停車",
+        "停車場",
+        "汽車",
+        "機車",
+        "parking"
+      ],
+      "location": {
+        "environment": "outdoor"
+      },
+      "source": "https://em.nuu.edu.tw/"
+    },
+    {
+      "ref": "EP-AED-1",
+      "campus": "erping",
+      "type": "aed",
+      "name": "心臟電擊器（AED）",
+      "near": "二坪山校區校門守衛室內",
+      "keywords": [
+        "aed",
+        "電擊器",
+        "急救",
+        "心臟"
+      ],
+      "location": {
+        "environment": "indoor"
+      },
+      "source": "https://stua05.nuu.edu.tw/p/412-1066-1658.php"
+    },
+    {
+      "ref": "EP-AED-2",
+      "campus": "erping",
+      "type": "aed",
+      "name": "心臟電擊器（AED）",
+      "near": "蓮荷水世界",
+      "keywords": [
+        "aed",
+        "電擊器",
+        "急救",
+        "心臟"
+      ],
+      "location": {
+        "environment": "unknown"
+      },
+      "source": "https://stua05.nuu.edu.tw/p/412-1066-1658.php"
+    },
+    {
+      "ref": "EP-STORE-1",
+      "campus": "erping",
+      "type": "store",
+      "name": "7-ELEVEN 便利商店",
+      "near": "建築一館 F1 1F",
+      "keywords": [
+        "7-11",
+        "統一超商",
+        "超商",
+        "便利商店"
+      ],
+      "location": {
+        "environment": "indoor",
+        "buildingRef": "EP-F1",
+        "floor": "1F"
+      },
+      "hours": "07:00–23:00；假日正常營業，連續假日中間的營業日 08:00–17:00",
+      "source": "http://restaurant.nuu.edu.tw/p/412-1055-3025.php"
+    },
+    {
+      "ref": "EP-HEALTH-1",
+      "campus": "erping",
+      "type": "health",
+      "name": "健康中心",
+      "near": "產研創新暨推廣大樓 H1 1F",
+      "keywords": [
+        "健康中心",
+        "看病",
+        "受傷",
+        "醫療"
+      ],
+      "location": {
+        "environment": "indoor",
+        "buildingRef": "EP-H1",
+        "floor": "1F"
+      },
+      "hours": "學期中週一至週五 08:30–17:00（二坪午休 12:00–12:30）；寒暑假週一至週四 08:30–16:30",
+      "source": "https://stua05.nuu.edu.tw/"
+    },
+    {
+      "ref": "EP-NURSE-1",
+      "campus": "erping",
+      "type": "nursing",
+      "name": "哺乳室",
+      "near": "產研創新暨推廣大樓 H1 2F，資源教室旁（大門左側），須先至健康中心登記",
+      "keywords": [
+        "哺乳室",
+        "集乳"
+      ],
+      "location": {
+        "environment": "indoor",
+        "buildingRef": "EP-H1",
+        "floor": "2F"
+      },
+      "source": "https://stua05.nuu.edu.tw/p/412-1066-1665.php"
+    },
+    {
+      "ref": "EP-ATM-H1",
+      "campus": "erping",
+      "type": "atm",
+      "name": "提款機 ATM（臺灣銀行）",
+      "near": "產研創新暨推廣大樓 H1 1F 後方外側",
+      "keywords": [
+        "atm",
+        "提款",
+        "領錢"
+      ],
+      "location": {
+        "environment": "unknown",
+        "buildingRef": "EP-H1"
+      },
+      "source": "http://restaurant.nuu.edu.tw/p/405-1055-81544,c7890.php"
+    },
+    {
+      "ref": "EP-ATM-F2",
+      "campus": "erping",
+      "type": "atm",
+      "name": "郵局 ATM（中華郵政）",
+      "near": "建築二館 F2 入口處旁",
+      "keywords": [
+        "atm",
+        "提款",
+        "領錢"
+      ],
+      "location": {
+        "environment": "unknown",
+        "buildingRef": "EP-F2"
+      },
+      "source": "http://restaurant.nuu.edu.tw/p/405-1055-81544,c7890.php"
+    },
+    {
+      "ref": "EP-DINE-M2",
+      "campus": "erping",
+      "type": "dining",
+      "name": "第一學生餐廳",
+      "near": "第二宿舍（紅夢樓）1F：中西式早餐、蔬食、麵食、滷味、自助餐；假日輪值",
+      "keywords": [
+        "餐廳",
+        "吃飯",
+        "紅夢樓",
+        "第一學生餐廳",
+        "學餐",
+        "早餐",
+        "自助餐"
+      ],
+      "location": {
+        "environment": "indoor",
+        "buildingRef": "EP-M2",
+        "floor": "1F"
+      },
+      "source": "http://restaurant.nuu.edu.tw/p/412-1055-7889.php"
+    },
+    {
+      "ref": "EP-DINE-JG",
+      "campus": "erping",
+      "type": "dining",
+      "name": "景觀餐廳",
+      "near": "鄰近水雲樓（第一宿舍），K3 教學大樓後方；1F 麻辣鴨血豆腐、複合式餐飲，2F 麵食館",
+      "keywords": [
+        "景觀餐廳",
+        "吃飯",
+        "午餐"
+      ],
+      "location": {
+        "environment": "unknown"
+      },
+      "source": "http://restaurant.nuu.edu.tw/p/412-1055-3026.php"
+    },
+    {
+      "ref": "EP-BUS-1",
+      "campus": "erping",
+      "type": "bus",
+      "name": "公車站牌",
+      "near": "校門",
+      "keywords": [
+        "公車",
+        "站牌",
+        "校車"
+      ],
+      "location": {
+        "environment": "unknown"
+      }
+    },
+    {
+      "ref": "EP-PARK-1",
+      "campus": "erping",
+      "type": "parking",
+      "name": "停車場（校門北側道路）",
+      "near": "參考圖在此標有停車 P。位置依使用者提供的二坪山標註參考圖（P 標記）示意，實際停車範圍、汽機車別與開放對象待確認；停車證洽總務處資產經營管理組",
+      "keywords": [
+        "停車",
+        "停車場",
+        "汽車",
+        "機車",
+        "parking"
+      ],
+      "location": {
+        "environment": "outdoor"
+      },
+      "source": "https://pe.nuu.edu.tw/var/file/10/1010/img/598/175940370.pdf"
+    },
+    {
+      "ref": "EP-PARK-2",
+      "campus": "erping",
+      "type": "parking",
+      "name": "停車場（活動中心東北側）",
+      "near": "參考圖在此標有停車 P。位置依使用者提供的二坪山標註參考圖（P 標記）示意，實際停車範圍、汽機車別與開放對象待確認；停車證洽總務處資產經營管理組",
+      "keywords": [
+        "停車",
+        "停車場",
+        "汽車",
+        "機車",
+        "parking"
+      ],
+      "location": {
+        "environment": "outdoor"
+      },
+      "source": "https://pe.nuu.edu.tw/var/file/10/1010/img/598/175940370.pdf"
+    },
+    {
+      "ref": "EP-PARK-3",
+      "campus": "erping",
+      "type": "parking",
+      "name": "汽車停車場（產研大樓西側）",
+      "near": "體育室二坪山校區設施位置圖標示為汽車停車場（圖面年份未標，位置依插畫示意）；停車證洽總務處資產經營管理組（I1-103）",
+      "keywords": [
+        "停車",
+        "停車場",
+        "汽車",
+        "機車",
+        "parking"
+      ],
+      "location": {
+        "environment": "outdoor"
+      },
+      "source": "https://pe.nuu.edu.tw/var/file/10/1010/img/598/175940370.pdf"
+    },
+    {
+      "ref": "EP-PARK-4",
+      "campus": "erping",
+      "type": "parking",
+      "name": "教職員機車棚（立德書軒西側）",
+      "near": "體育室二坪山校區設施位置圖標示為教職員機車棚（圖面年份未標，位置依插畫示意）；停車證洽總務處資產經營管理組（I1-103）",
+      "keywords": [
+        "停車",
+        "停車場",
+        "汽車",
+        "機車",
+        "parking"
+      ],
+      "location": {
+        "environment": "outdoor"
+      },
+      "source": "https://pe.nuu.edu.tw/var/file/10/1010/img/598/175940370.pdf"
+    },
+    {
+      "ref": "EP-PARK-5",
+      "campus": "erping",
+      "type": "parking",
+      "name": "停車場（公弢樓與第三宿舍之間）",
+      "near": "參考圖在此標有停車 P。位置依使用者提供的二坪山標註參考圖（P 標記）示意，實際停車範圍、汽機車別與開放對象待確認；停車證洽總務處資產經營管理組",
+      "keywords": [
+        "停車",
+        "停車場",
+        "汽車",
+        "機車",
+        "parking"
+      ],
+      "location": {
+        "environment": "outdoor"
+      },
+      "source": "https://pe.nuu.edu.tw/var/file/10/1010/img/598/175940370.pdf"
+    },
+    {
+      "ref": "EP-PARK-6",
+      "campus": "erping",
+      "type": "parking",
+      "name": "第一機車停車場（學生餐廳西側）",
+      "near": "體育室二坪山校區設施位置圖標示為第一機車停車場（圖面年份未標，位置依插畫示意）；停車證洽總務處資產經營管理組（I1-103）",
+      "keywords": [
+        "停車",
+        "停車場",
+        "汽車",
+        "機車",
+        "parking"
+      ],
+      "location": {
+        "environment": "outdoor"
+      },
+      "source": "https://pe.nuu.edu.tw/var/file/10/1010/img/598/175940370.pdf"
+    },
+    {
+      "ref": "EP-PARK-7",
+      "campus": "erping",
+      "type": "parking",
+      "name": "汽車停車場（學生宿舍南側）",
+      "near": "體育室二坪山校區設施位置圖標示為汽車停車場（圖面年份未標，位置依插畫示意）；停車證洽總務處資產經營管理組（I1-103）",
+      "keywords": [
+        "停車",
+        "停車場",
+        "汽車",
+        "機車",
+        "parking"
+      ],
+      "location": {
+        "environment": "outdoor"
+      },
+      "source": "https://pe.nuu.edu.tw/var/file/10/1010/img/598/175940370.pdf"
+    },
+    {
+      "ref": "EP-ATM-F1",
+      "campus": "erping",
+      "type": "atm",
+      "name": "提款機 ATM（中國信託）",
+      "near": "建築一館 F1 1F，統一超商內",
+      "keywords": [
+        "atm",
+        "提款",
+        "領錢",
+        "中信"
+      ],
+      "location": {
+        "environment": "indoor",
+        "buildingRef": "EP-F1",
+        "floor": "1F"
+      },
+      "source": "http://restaurant.nuu.edu.tw/p/405-1055-81544,c7890.php"
+    }
+  ],
+  "schemaVersion": 2,
+  "sections": []
+}

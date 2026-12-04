@@ -1,0 +1,254 @@
+{
+  "source": "app/public/data/reference-map.json",
+  "sha256": "0b5a6c2e63ac4f2b9d70719ed069cb772645e353236cac9ecd235f36fc703dba",
+  "sourceCRS": "EPSG:3826 campus offset; north=-Z",
+  "frame": [
+    -359.11,
+    -594.57,
+    474.62,
+    351.81
+  ],
+  "matrices": {
+    "plan": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "oblique": [
+      1,
+      0.1,
+      -0.2,
+      1.12
+    ]
+  },
+  "panels": {
+    "plan": {
+      "scale": 0.5997145358809207,
+      "ox": 288.3634869801974,
+      "oy": 562.7933503652262,
+      "matrix": [
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    "oblique": {
+      "scale": 1.0498472149723461,
+      "ox": 1103.8799831086035,
+      "oy": 976.6587169576719,
+      "matrix": [
+        1,
+        0.1,
+        -0.2,
+        1.12
+      ]
+    }
+  },
+  "markers": [
+    {
+      "number": 1,
+      "id": "way/501394399",
+      "name": "大學湖",
+      "ref": null,
+      "status": "unbound",
+      "point": [
+        92.16499999999999,
+        122.275
+      ]
+    },
+    {
+      "number": 2,
+      "id": "way/760918366",
+      "name": "八甲田徑場",
+      "ref": null,
+      "status": "unbound",
+      "point": [
+        343.83500000000004,
+        -38.61
+      ]
+    },
+    {
+      "number": 3,
+      "id": "way/760918368",
+      "name": "八甲風雨操場",
+      "ref": null,
+      "status": "unbound",
+      "point": [
+        309.53999999999996,
+        143.04
+      ]
+    },
+    {
+      "number": 4,
+      "id": "way/1557507775",
+      "name": "理工學院一館",
+      "ref": "BJ-A1",
+      "status": "provisional",
+      "point": [
+        61.49,
+        -290.41
+      ]
+    },
+    {
+      "number": 5,
+      "id": "way/1557507776",
+      "name": "理工學院二館",
+      "ref": "BJ-A2",
+      "status": "provisional",
+      "point": [
+        173.865,
+        -210.94
+      ]
+    },
+    {
+      "number": 6,
+      "id": "way/501394403",
+      "name": "國鼎圖書館",
+      "ref": "BJ-L1",
+      "status": "provisional",
+      "point": [
+        24.08,
+        -15.174999999999999
+      ]
+    },
+    {
+      "number": 7,
+      "id": "way/1557507774",
+      "name": "資訊處/總務處",
+      "ref": "BJ-I1",
+      "status": "provisional",
+      "point": [
+        61.959999999999994,
+        -62.115
+      ]
+    },
+    {
+      "number": 8,
+      "id": "way/760918360",
+      "name": "第六宿舍",
+      "ref": "BJ-M6",
+      "status": "provisional",
+      "point": [
+        -118.055,
+        253.44
+      ]
+    },
+    {
+      "number": 9,
+      "id": "way/1431455384",
+      "name": "第十宿舍",
+      "ref": "BJ-M10",
+      "status": "provisional",
+      "point": [
+        -171.45,
+        162.75
+      ]
+    },
+    {
+      "number": 10,
+      "id": "way/1431455385",
+      "name": "第十一宿舍",
+      "ref": "BJ-M11",
+      "status": "provisional",
+      "point": [
+        -144.78,
+        119.20500000000001
+      ]
+    },
+    {
+      "number": 11,
+      "id": "way/760918362",
+      "name": "電機工程學系",
+      "ref": "BJ-B1",
+      "status": "provisional",
+      "point": [
+        -258.505,
+        68.205
+      ]
+    },
+    {
+      "number": 12,
+      "id": "way/501394408",
+      "name": "電子工程學系",
+      "ref": "BJ-B2",
+      "status": "provisional",
+      "point": [
+        -136.72,
+        -61.28
+      ]
+    },
+    {
+      "number": 13,
+      "id": "way/760918363",
+      "name": "光電工程學系",
+      "ref": "BJ-B3",
+      "status": "provisional",
+      "point": [
+        -74.3,
+        -45.985
+      ]
+    },
+    {
+      "number": 14,
+      "id": "way/501394411",
+      "name": "資訊工程學系",
+      "ref": "BJ-B4",
+      "status": "provisional",
+      "point": [
+        -22.125,
+        -108.435
+      ]
+    },
+    {
+      "number": 15,
+      "id": "way/1557566318",
+      "name": "人文社會學院",
+      "ref": null,
+      "status": "unbound",
+      "point": [
+        237.58999999999997,
+        -498.03000000000003
+      ]
+    },
+    {
+      "number": 16,
+      "id": "way/1557566314",
+      "name": "客家研究學院",
+      "ref": null,
+      "status": "unbound",
+      "point": [
+        258.035,
+        -408.78999999999996
+      ]
+    },
+    {
+      "number": 17,
+      "id": "way/1557566316",
+      "name": "學務處",
+      "ref": null,
+      "status": "unbound",
+      "point": [
+        163.79,
+        -409.565
+      ]
+    },
+    {
+      "number": 18,
+      "id": "way/1557566312",
+      "name": "客家文物館",
+      "ref": "BJ-Q1",
+      "status": "provisional",
+      "point": [
+        217.505,
+        -331.755
+      ]
+    }
+  ],
+  "notes": [
+    "All source feature points transformed globally, invertibility checked to 1e-8 m.",
+    "No per-building relocation, no generated elevation or geometry binding.",
+    "Right panel is anisotropic composition, not a distance-measurement map."
+  ]
+}

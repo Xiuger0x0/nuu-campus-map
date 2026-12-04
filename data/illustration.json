@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 1,
+  "status": "concept",
+  "image": "assets/bajia-unlabeled.webp",
+  "width": 1106,
+  "height": 1422,
+  "bounds": [
+    0,
+    0,
+    1106,
+    1365
+  ],
+  "boundsNote": "可視範圍 [左, 上, 右, 下]（像素）：插畫底部約 y≥1285 為紙張白邊，取景與縮小看全圖都以此為界，底部再羽化淡入背景；南大門地標在 y≈1333，因此不裁到 1285。",
+  "note": "使用者提供的八甲校區插畫，經 AI 去除標註及局部補繪。熱區為插畫草稿位置，不供導航；2026-11-10 補齊其餘 15 棟，西側與宿舍依原型配置對照，東北建築群為推測。",
+  "provenance": {
+    "promptFile": "docs/design/bajia-unlabeled-source.md"
+  },
+  "anchors": [
+    {
+      "ref": "BJ-L1",
+      "x": 0.4757,
+      "y": 0.59,
+      "status": "draft",
+      "source": "illustration-layout"
+    },
+    {
+      "ref": "BJ-I1",
+      "x": 0.5358,
+      "y": 0.5403,
+      "status": "draft",
+      "source": "illustration-layout"
+    },
+    {
+      "ref": "BJ-A1",
+      "x": 0.5332,
+      "y": 0.3039,
+      "status": "draft",
+      "source": "illustration-layout"
+    },
+    {
+      "ref": "BJ-A2",
+      "x": 0.7137,
+      "y": 0.4086,
+      "status": "draft",
+      "source": "illustration-layout"
+    },
+    {
+      "ref": "BJ-M6",
+      "x": 0.322,
+      "y": 0.8923,
+      "status": "draft",
+      "source": "illustration-layout"
+    },
+    {
+      "ref": "BJ-B1",
+      "x": 0.113,
+      "y": 0.6712,
+      "status": "draft",
+      "source": "illustration-layout"
+    },
+    {
+      "ref": "BJ-B2",
+      "x": 0.2567,
+      "y": 0.5363,
+      "status": "draft",
+      "source": "illustration-layout"
+    },
+    {
+      "ref": "BJ-B3",
+      "x": 0.3621,
+      "y": 0.5518,
+      "status": "draft",
+      "source": "illustration-layout"
+    },
+    {
+      "ref": "BJ-B4",
+      "x": 0.4172,
+      "y": 0.4935,
+      "status": "draft",
+      "source": "illustration-layout"
+    },
+    {
+      "ref": "BJ-M10",
+      "x": 0.2577,
+      "y": 0.7985,
+      "status": "draft",
+      "source": "illustration-layout"
+    },
+    {
+      "ref": "BJ-M11",
+      "x": 0.2863,
+      "y": 0.7485,
+      "status": "draft",
+      "source": "illustration-layout"
+    },
+    {
+      "ref": "BJ-G1",
+      "x": 0.6444,
+      "y": 0.2078,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "東北建築群在插畫中畫成相連的一組，棟別對應依原型配置推測，待確認"
+    },
+    {
+      "ref": "BJ-G2",
+      "x": 0.6054,
+      "y": 0.181,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "東北建築群在插畫中畫成相連的一組，棟別對應依原型配置推測，待確認"
+    },
+    {
+      "ref": "BJ-G3",
+      "x": 0.6806,
+      "y": 0.1408,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "東北建築群在插畫中畫成相連的一組，棟別對應依原型配置推測，待確認"
+    },
+    {
+      "ref": "BJ-E1",
+      "x": 0.8307,
+      "y": 0.1409,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "東北建築群在插畫中畫成相連的一組，棟別對應依原型配置推測，待確認"
+    },
+    {
+      "ref": "BJ-E2",
+      "x": 0.7966,
+      "y": 0.1051,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "東北建築群在插畫中畫成相連的一組，棟別對應依原型配置推測，待確認"
+    },
+    {
+      "ref": "BJ-E3",
+      "x": 0.7565,
+      "y": 0.0666,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "東北建築群在插畫中畫成相連的一組，棟別對應依原型配置推測，待確認"
+    },
+    {
+      "ref": "BJ-D1",
+      "x": 0.7974,
+      "y": 0.224,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "東北建築群在插畫中畫成相連的一組，棟別對應依原型配置推測，待確認"
+    },
+    {
+      "ref": "BJ-D2",
+      "x": 0.7958,
+      "y": 0.1848,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "東北建築群在插畫中畫成相連的一組，棟別對應依原型配置推測，待確認"
+    },
+    {
+      "ref": "BJ-Q1",
+      "x": 0.7485,
+      "y": 0.2836,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "東北建築群在插畫中畫成相連的一組，棟別對應依原型配置推測，待確認"
+    },
+    {
+      "ref": "BJ-STORE-1",
+      "x": 0.609,
+      "y": 0.3494,
+      "status": "draft",
+      "source": "illustration-layout"
+    },
+    {
+      "ref": "BJ-BOOK-1",
+      "x": 0.7215,
+      "y": 0.1793,
+      "status": "draft",
+      "source": "illustration-layout"
+    },
+    {
+      "ref": "BJ-DINE-YT",
+      "x": 0.3457,
+      "y": 0.8407,
+      "status": "draft",
+      "source": "illustration-layout"
+    },
+    {
+      "ref": "BJ-DINE-JG",
+      "x": 0.7261,
+      "y": 0.5317,
+      "status": "draft",
+      "source": "illustration-layout"
+    },
+    {
+      "ref": "BJ-DINE-LT",
+      "x": 0.702,
+      "y": 0.1958,
+      "status": "draft",
+      "source": "illustration-layout"
+    },
+    {
+      "ref": "BJ-BUS-1",
+      "x": 0.3889,
+      "y": 0.6772,
+      "status": "draft",
+      "source": "illustration-layout"
+    },
+    {
+      "ref": "BJ-BUS-2",
+      "x": 0.4851,
+      "y": 0.5535,
+      "status": "draft",
+      "source": "illustration-layout"
+    },
+    {
+      "ref": "BJ-BUS-3",
+      "x": 0.6444,
+      "y": 0.3722,
+      "status": "draft",
+      "source": "illustration-layout"
+    },
+    {
+      "ref": "BJ-HEALTH-1",
+      "x": 0.4661,
+      "y": 0.3184,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "依健康中心官網「理工學院一館西側三樓」放在插畫 A1 西側翼（插畫左側為西，與超商在東側一致）；房號未核"
+    },
+    {
+      "ref": "BJ-NURSE-1",
+      "x": 0.5273,
+      "y": 0.2759,
+      "status": "draft",
+      "source": "illustration-layout"
+    },
+    {
+      "ref": "BJ-ATM-A1c",
+      "x": 0.5865,
+      "y": 0.3358,
+      "status": "draft",
+      "source": "illustration-layout"
+    },
+    {
+      "ref": "BJ-ATM-A1-CHB",
+      "x": 0.578,
+      "y": 0.3545,
+      "status": "draft",
+      "source": "illustration-layout"
+    },
+    {
+      "ref": "BJ-ATM-L1",
+      "x": 0.4845,
+      "y": 0.6176,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "依校方公告「圖書館 3F 入口處」放在插畫所繪圖書館正門前；實際入口方位待現場核對"
+    },
+    {
+      "ref": "BJ-AED-2",
+      "x": 0.2376,
+      "y": 0.7598,
+      "status": "draft",
+      "source": "illustration-layout"
+    },
+    {
+      "ref": "BJ-AED-1",
+      "x": 0.8465,
+      "y": 0.4009,
+      "status": "draft",
+      "source": "illustration-layout"
+    },
+    {
+      "ref": "BJ-ATM-YT",
+      "x": 0.3408,
+      "y": 0.8587,
+      "status": "draft",
+      "source": "illustration-layout"
+    },
+    {
+      "ref": "BJ-BUS-6",
+      "x": 0.311,
+      "y": 0.7152,
+      "status": "draft",
+      "source": "illustration-layout"
+    },
+    {
+      "ref": "BJ-BUS-4",
+      "x": 0.596,
+      "y": 0.371,
+      "status": "draft",
+      "source": "illustration-layout"
+    },
+    {
+      "ref": "BJ-BUS-5",
+      "x": 0.4307,
+      "y": 0.5531,
+      "status": "draft",
+      "source": "illustration-layout"
+    },
+    {
+      "ref": "BJ-PARK-1",
+      "x": 0.6414,
+      "y": 0.466,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "插畫在理工二館中庭畫有停車格，位置待確認"
+    },
+    {
+      "ref": "BJ-PARK-2",
+      "x": 0.8722,
+      "y": 0.1148,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "插畫在人文社會學院東側道路旁畫有停車格，位置待確認"
+    },
+    {
+      "ref": "BJ-PARK-3",
+      "x": 0.7865,
+      "y": 0.7461,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "插畫在體育館西側畫有一片空地，推測為停車場，位置待確認"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "north-gate",
+      "name": "北大門",
+      "nameEn": "Northern School Gate",
+      "kind": "gate",
+      "x": 0.854,
+      "y": 0.4342,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "總務處八甲校區平面圖（約105學年）標北大門接聯大路、在理工二館旁；插畫中對應東側拱門。聯絡頁與校務會議文件稱「北門」。位置待校正。",
+      "evidence": [
+        "https://ga.nuu.edu.tw/var/file/5/1005/img/226/497871897.pdf",
+        "https://www.nuu.edu.tw/p/412-1000-3769.php?Lang=zh-tw"
+      ]
+    },
+    {
+      "id": "middle-gate",
+      "name": "中門",
+      "kind": "gate",
+      "x": 0.7028,
+      "y": 0.6691,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "平面圖標中門在大學池東北角、田徑場西側；插畫中對應池畔小警衛亭。位置待校正。",
+      "evidence": [
+        "https://ga.nuu.edu.tw/var/file/5/1005/img/226/497871897.pdf",
+        "https://www.nuu.edu.tw/p/412-1000-3769.php?Lang=zh-tw"
+      ]
+    },
+    {
+      "id": "south-gate",
+      "name": "南大門",
+      "kind": "gate",
+      "x": 0.4221,
+      "y": 0.9371,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "平面圖標南大門在校區最南端、第五男生宿舍與圓廳附近；插畫中對應南側小警衛亭。平面圖早於第六宿舍啟用，現況待核。位置待校正。",
+      "evidence": [
+        "https://ga.nuu.edu.tw/var/file/5/1005/img/226/497871897.pdf"
+      ]
+    },
+    {
+      "id": "roundabout",
+      "name": "圓環",
+      "kind": "roundabout",
+      "x": 0.3503,
+      "y": 0.7235,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "平面圖在電資學院 B1、圖書館與大學池之間有一個未命名的圓形路口，插畫中對應雕塑圓環。校園班車時刻表以「八甲圓環站」為發車基準，但未說明站位；推定在此，待確認。",
+      "evidence": [
+        "https://ga.nuu.edu.tw/var/file/5/1005/img/226/497871897.pdf",
+        "https://ppm.nuu.edu.tw/p/405-1045-72474,c7378.php"
+      ]
+    }
+  ]
+}

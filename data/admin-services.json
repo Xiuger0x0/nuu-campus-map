@@ -1,0 +1,222 @@
+{
+  "services": [
+    {
+      "ref": "BJ-I1",
+      "unit": "營繕組",
+      "floor": "4F",
+      "keywords": [
+        "修繕",
+        "水電",
+        "冷氣壞了",
+        "門壞了",
+        "工程",
+        "報修",
+        "要修東西"
+      ],
+      "source": "https://cga.nuu.edu.tw/ ; https://www.nuu.edu.tw/p/406-1000-51621,r296.php?Lang=zh-tw",
+      "verification": "2026-11-11 營繕組網站「資訊處四樓(I1-405)」，與樓層表一致"
+    },
+    {
+      "ref": "BJ-G2",
+      "unit": "生活輔導暨校園安全組",
+      "floor": "2F",
+      "keywords": [
+        "請假",
+        "假單",
+        "兵役",
+        "緩徵",
+        "遺失物",
+        "東西不見",
+        "校外租屋",
+        "賃居",
+        "校安",
+        "學生申訴"
+      ],
+      "source": "https://stua02.nuu.edu.tw/p/412-1034-2214.php",
+      "verification": "2026-11-11 官方網頁核對：位置與名錄相符"
+    },
+    {
+      "ref": "BJ-G3",
+      "unit": "課外活動指導組（獎助學金業務）",
+      "floor": "1F",
+      "keywords": [
+        "社團",
+        "獎學金",
+        "助學金",
+        "校外活動"
+      ],
+      "source": "https://stua04.nuu.edu.tw/",
+      "verification": "2026-11-11 官方網頁核對：位置與名錄相符；官網名稱為「課外活動組」"
+    },
+    {
+      "ref": "BJ-I1",
+      "unit": "出納組",
+      "floor": "4F",
+      "keywords": [
+        "繳學費",
+        "學雜費",
+        "繳費單",
+        "收據",
+        "薪資"
+      ],
+      "source": "https://cash.nuu.edu.tw/",
+      "verification": "2026-11-11 官方網頁核對：位置與名錄相符"
+    },
+    {
+      "ref": "BJ-I1",
+      "unit": "事務組",
+      "floor": "4F",
+      "keywords": [
+        "交通車",
+        "交通車時刻表"
+      ],
+      "source": "https://ppm.nuu.edu.tw/",
+      "verification": "2026-11-11 官方網頁核對：位置與名錄相符"
+    },
+    {
+      "ref": "BJ-L1",
+      "unit": "圖書館讀者服務組",
+      "floor": "3F",
+      "keywords": [
+        "借書",
+        "還書",
+        "續借",
+        "館際合作"
+      ],
+      "source": "https://library.nuu.edu.tw/",
+      "verification": "2026-11-11 官方網頁核對：位置與名錄相符（3F 流通服務櫃檯）"
+    },
+    {
+      "ref": "BJ-I1",
+      "unit": "八甲收發室",
+      "floor": "1F",
+      "keywords": [
+        "收發",
+        "公文"
+      ],
+      "source": "http://ga.nuu.edu.tw/p/412-1005-1922.php",
+      "verification": "2026-11-11 官方網頁核對：位置與名錄相符（109 年舊頁）"
+    },
+    {
+      "ref": "BJ-G3",
+      "unit": "註冊組",
+      "floor": "2F",
+      "keywords": [
+        "成績單",
+        "證明文件",
+        "在學證明",
+        "休學",
+        "學籍",
+        "畢業離校",
+        "學生證補發",
+        "學生證遺失"
+      ],
+      "source": "https://reg.nuu.edu.tw/ ; https://www.nuu.edu.tw/p/406-1000-51621,r296.php?Lang=zh-tw ; https://reg.nuu.edu.tw/p/404-1024-37172.php",
+      "verification": "2026-11-11 八甲行政單位樓層表列 G3-2F；學生證補發依註冊組公告（先線上掛失再申請補發）"
+    },
+    {
+      "ref": "BJ-G3",
+      "unit": "課務組",
+      "floor": "2F",
+      "keywords": [
+        "選課",
+        "加退選",
+        "停修",
+        "校際選課",
+        "教室借用"
+      ],
+      "source": "http://curr.nuu.edu.tw/app/index.php ; https://www.nuu.edu.tw/p/406-1000-51621,r296.php?Lang=zh-tw",
+      "verification": "2026-11-11 八甲行政單位樓層表列 G3-2F"
+    },
+    {
+      "ref": "BJ-I1",
+      "unit": "網路服務組",
+      "floor": "5F",
+      "keywords": [
+        "網路不能用",
+        "無線網路",
+        "wifi",
+        "宿網",
+        "帳號密碼",
+        "電子郵件"
+      ],
+      "source": "https://ccenter.nuu.edu.tw/p/412-1007-409.php ; https://www.nuu.edu.tw/p/406-1000-51621,r296.php?Lang=zh-tw",
+      "verification": "2026-11-11 八甲行政單位樓層表列 I1-5F"
+    },
+    {
+      "ref": "BJ-I1",
+      "unit": "資產經營管理組",
+      "floor": "1F",
+      "keywords": [
+        "場地租借",
+        "借場地",
+        "停車證",
+        "汽車停車證",
+        "機車停車證",
+        "學位服",
+        "招待所"
+      ],
+      "source": "https://em.nuu.edu.tw/ ; https://em.nuu.edu.tw/p/412-1029-7442.php ; https://www.nuu.edu.tw/p/406-1000-51621,r296.php?Lang=zh-tw",
+      "verification": "2026-11-11 組網站「資訊處一樓(I1-103)」，與樓層表一致；停車證依該組校區停車業務頁，學生停車證承辦曾有變動，待確認"
+    },
+    {
+      "ref": "BJ-L1",
+      "unit": "人事室",
+      "floor": "7F",
+      "keywords": [
+        "人事室",
+        "差勤",
+        "薪資",
+        "敘薪",
+        "兼任助理",
+        "主計室",
+        "經費結報",
+        "核銷",
+        "請購"
+      ],
+      "source": "https://personnel.nuu.edu.tw/ ; https://acc.nuu.edu.tw/ ; https://www.nuu.edu.tw/p/406-1000-51621,r296.php?Lang=zh-tw",
+      "verification": "2026-11-11 人事室網站「圖書館七樓」、樓層表列 L1-7F；室號未公告"
+    },
+    {
+      "ref": "BJ-G2",
+      "unit": "場器組",
+      "floor": "2F",
+      "keywords": [
+        "運動場地借用",
+        "借球場",
+        "借運動場",
+        "運動場館",
+        "韻律教室"
+      ],
+      "source": "https://pe.nuu.edu.tw/p/405-1010-11604,c3123.php?Lang=zh-tw ; https://www.nuu.edu.tw/p/406-1000-51621,r296.php?Lang=zh-tw",
+      "verification": "2026-11-11 樓層表列體育室場器組 G2-2F；室號未公告"
+    },
+    {
+      "ref": "BJ-G3",
+      "unit": "綜合業務組",
+      "floor": "2F",
+      "keywords": [
+        "招生",
+        "申請入學",
+        "繁星",
+        "轉學考",
+        "僑生招生"
+      ],
+      "source": "https://aca.nuu.edu.tw/p/412-1006-3441.php ; https://www.nuu.edu.tw/p/406-1000-51621,r296.php?Lang=zh-tw",
+      "verification": "2026-11-11 樓層表列 G3-2F；室號未公告"
+    },
+    {
+      "ref": "BJ-G2",
+      "unit": "生涯發展與諮商輔導中心",
+      "floor": "3F",
+      "keywords": [
+        "諮商",
+        "心理諮商",
+        "輔導",
+        "生涯"
+      ],
+      "source": "http://stua01.nuu.edu.tw/p/405-1004-26416,c3650.php?Lang=zh-tw ; https://www.nuu.edu.tw/p/406-1000-51621,r296.php?Lang=zh-tw",
+      "verification": "2026-11-11 學務處頁「G2-302」，與樓層表一致"
+    }
+  ]
+}

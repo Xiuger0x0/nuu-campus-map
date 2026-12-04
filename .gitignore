@@ -1,0 +1,17 @@
+node_modules/
+.pnpm-store/
+dist/
+app/public/data/
+.sites-runtime/
+.env
+.env.*
+!.env.example
+*.log
+coverage/
+
+# 本機草稿、人工核對與暫存（不入庫，也不可當快取刪除）
+.local/
+
+# Python 編譯暫存
+__pycache__/
+*.py[cod]

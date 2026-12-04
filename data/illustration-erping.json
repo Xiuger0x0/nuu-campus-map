@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "status": "concept",
+  "image": "assets/erping-unlabeled-draft.png",
+  "width": 1369,
+  "height": 1149,
+  "note": "二坪山暫用無字草稿（來源未記錄，使用者判定須重製或重新去字），熱區依使用者提供的標註參考圖目視放置，皆為草稿，不供導航。",
+  "provenance": {
+    "promptFile": "docs/design/erping-unlabeled-source.md"
+  },
+  "anchors": [
+    {
+      "ref": "EP-J1",
+      "x": 0.5452,
+      "y": 0.1311,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "依使用者提供的二坪山標註參考圖目視對照暫用草稿放置，待新底圖與現場確認"
+    },
+    {
+      "ref": "EP-H1",
+      "x": 0.5426,
+      "y": 0.289,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "依使用者提供的二坪山標註參考圖目視對照暫用草稿放置，待新底圖與現場確認"
+    },
+    {
+      "ref": "EP-F1",
+      "x": 0.58,
+      "y": 0.3605,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "依使用者提供的二坪山標註參考圖目視對照暫用草稿放置，待新底圖與現場確認"
+    },
+    {
+      "ref": "EP-F2",
+      "x": 0.6647,
+      "y": 0.3313,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "依使用者提供的二坪山標註參考圖目視對照暫用草稿放置，待新底圖與現場確認"
+    },
+    {
+      "ref": "EP-K2",
+      "x": 0.7157,
+      "y": 0.3997,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "依使用者提供的二坪山標註參考圖目視對照暫用草稿放置，待新底圖與現場確認"
+    },
+    {
+      "ref": "EP-K3",
+      "x": 0.7679,
+      "y": 0.4339,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "依使用者提供的二坪山標註參考圖目視對照暫用草稿放置，待新底圖與現場確認"
+    },
+    {
+      "ref": "EP-C1",
+      "x": 0.4419,
+      "y": 0.4265,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "依使用者提供的二坪山標註參考圖目視對照暫用草稿放置，待新底圖與現場確認"
+    },
+    {
+      "ref": "EP-M7",
+      "x": 0.5174,
+      "y": 0.477,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "依使用者提供的二坪山標註參考圖目視對照暫用草稿放置，待新底圖與現場確認"
+    },
+    {
+      "ref": "EP-M5",
+      "x": 0.4532,
+      "y": 0.5247,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "依使用者提供的二坪山標註參考圖目視對照暫用草稿放置，待新底圖與現場確認"
+    },
+    {
+      "ref": "EP-M2",
+      "x": 0.4457,
+      "y": 0.5984,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "依使用者提供的二坪山標註參考圖目視對照暫用草稿放置，待新底圖與現場確認"
+    },
+    {
+      "ref": "EP-F3",
+      "x": 0.6,
+      "y": 0.5107,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "依使用者提供的二坪山標註參考圖目視對照暫用草稿放置，待新底圖與現場確認"
+    },
+    {
+      "ref": "EP-M8",
+      "x": 0.692,
+      "y": 0.549,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "依使用者提供的二坪山標註參考圖目視對照暫用草稿放置，待新底圖與現場確認"
+    },
+    {
+      "ref": "EP-M1",
+      "x": 0.7547,
+      "y": 0.5901,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "依使用者提供的二坪山標註參考圖目視對照暫用草稿放置，待新底圖與現場確認"
+    },
+    {
+      "ref": "EP-M4",
+      "x": 0.7219,
+      "y": 0.6412,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "依使用者提供的二坪山標註參考圖目視對照暫用草稿放置，待新底圖與現場確認"
+    },
+    {
+      "ref": "EP-Q2",
+      "x": 0.8035,
+      "y": 0.6614,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "依使用者提供的二坪山標註參考圖目視對照暫用草稿放置，待新底圖與現場確認"
+    },
+    {
+      "ref": "EP-M3",
+      "x": 0.5743,
+      "y": 0.6641,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "依使用者提供的二坪山標註參考圖目視對照暫用草稿放置，待新底圖與現場確認"
+    },
+    {
+      "ref": "EP-P1",
+      "x": 0.7402,
+      "y": 0.7478,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "依使用者提供的二坪山標註參考圖目視對照暫用草稿放置，待新底圖與現場確認"
+    },
+    {
+      "ref": "EP-DINE-JG",
+      "x": 0.7697,
+      "y": 0.5334,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "依使用者提供的二坪山標註參考圖目視對照暫用草稿放置，待新底圖與現場確認"
+    },
+    {
+      "ref": "EP-AED-1",
+      "x": 0.4739,
+      "y": 0.1944,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "依使用者提供的二坪山標註參考圖目視對照暫用草稿放置，待新底圖與現場確認"
+    },
+    {
+      "ref": "EP-AED-2",
+      "x": 0.6373,
+      "y": 0.8126,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "依使用者提供的二坪山標註參考圖目視對照暫用草稿放置，待新底圖與現場確認"
+    },
+    {
+      "ref": "EP-BUS-1",
+      "x": 0.3407,
+      "y": 0.2799,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "依使用者提供的二坪山標註參考圖目視對照暫用草稿放置，待新底圖與現場確認"
+    },
+    {
+      "ref": "EP-PARK-1",
+      "x": 0.4262,
+      "y": 0.0248,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "依參考圖 P 標記換算到暫用草稿，位置待確認"
+    },
+    {
+      "ref": "EP-PARK-2",
+      "x": 0.7391,
+      "y": 0.0823,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "依參考圖 P 標記換算到暫用草稿，位置待確認"
+    },
+    {
+      "ref": "EP-PARK-3",
+      "x": 0.4616,
+      "y": 0.2978,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "依參考圖 P 標記換算到暫用草稿，位置待確認"
+    },
+    {
+      "ref": "EP-PARK-4",
+      "x": 0.341,
+      "y": 0.4388,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "依參考圖 P 標記換算到暫用草稿，位置待確認"
+    },
+    {
+      "ref": "EP-PARK-5",
+      "x": 0.5879,
+      "y": 0.5801,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "依參考圖 P 標記換算到暫用草稿，位置待確認"
+    },
+    {
+      "ref": "EP-PARK-6",
+      "x": 0.3469,
+      "y": 0.7217,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "依參考圖 P 標記換算到暫用草稿，位置待確認"
+    },
+    {
+      "ref": "EP-PARK-7",
+      "x": 0.546,
+      "y": 0.7324,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "依參考圖 P 標記換算到暫用草稿，位置待確認"
+    }
+  ],
+  "landmarks": []
+}
