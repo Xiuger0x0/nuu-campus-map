@@ -232,6 +232,16 @@ test.describe('版面', () => {
     await expect(page.getByRole('button', { name: /複製.*連結/ })).toBeInViewport();
   });
 
+  test('英文介面的分類鈕：字不超出按鈕、不互相蓋住', async ({ page }) => {
+    await page.goto('/?campus=bajia&view=list');
+    await page.locator('.language-toggle').click();
+    await expect(page.locator('html')).toHaveAttribute('lang', /^en/);
+    const overflow = await page
+      .locator('.category-button')
+      .evaluateAll(buttons => buttons.filter(b => b.scrollWidth > b.clientWidth + 1).length);
+    expect(overflow).toBe(0);
+  });
+
   test('U10 英文介面的 Logo 不換行', async ({ page }) => {
     await page.goto('/?campus=bajia&view=map');
     await page.locator('.language-toggle').click();
