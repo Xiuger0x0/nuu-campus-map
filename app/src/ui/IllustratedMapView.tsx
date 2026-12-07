@@ -1,4 +1,4 @@
-import { Button, CloseButton, Popover } from '@heroui/react';
+import { Alert, ButtonGroup, Surface, Button, CloseButton, Popover } from '@heroui/react';
 import { ty } from './typography';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { CampusIllustration, SearchResult, Category } from '../data/types';
@@ -650,94 +650,98 @@ export function IllustratedMapView({
           )}
         </svg>
         {hint && mobile && loaded && (
-          <p className="map-hint" role="note">
-            {t('拖曳看更多・雙指縮放', 'Drag to explore · pinch to zoom')}
-            <CloseButton className="map-hint-close" aria-label={t('知道了', 'Got it')} onPress={dismissHint} />
-          </p>
+          <Alert className="map-hint" role="note">
+            <Alert.Content>
+              <Alert.Description>{t('拖曳看更多・雙指縮放', 'Drag to explore · pinch to zoom')}</Alert.Description>
+            </Alert.Content>
+            <CloseButton aria-label={t('知道了', 'Got it')} onPress={dismissHint} />
+          </Alert>
         )}
-        <div className="illustration-controls" role="group" aria-label={t('地圖縮放', 'Map zoom')}>
-          <Button
-            variant="ghost"
-            isIconOnly
-            aria-label={t('放大', 'Zoom in')}
-            isDisabled={zoom >= limits.max - 0.01}
-            onPress={() => {
-              markUserMove();
-              smoothZoom(zoom * 1.4);
-            }}
-          >
-            ＋
-          </Button>
-          <Button
-            variant="ghost"
-            isIconOnly
-            aria-label={t('縮小', 'Zoom out')}
-            isDisabled={zoom <= limits.min + 0.01}
-            onPress={() => {
-              markUserMove();
-              smoothZoom(zoom / 1.4);
-            }}
-          >
-            －
-          </Button>
-          <Button
-            variant="ghost"
-            isIconOnly
-            className="zoom-all"
-            aria-label={t('看全圖', 'Show whole map')}
-            isDisabled={zoom <= limits.min + 0.01}
-            onPress={() => {
-              markUserMove();
-              smoothZoom(limits.min);
-            }}
-          >
-            <svg viewBox="0 0 20 20" aria-hidden="true">
-              <path
-                d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-              />
-            </svg>
-          </Button>
+        <div className="illustration-controls">
+          <ButtonGroup orientation="vertical" variant="tertiary" aria-label={t('地圖縮放', 'Map zoom')}>
+            <Button
+              isIconOnly
+              aria-label={t('放大', 'Zoom in')}
+              isDisabled={zoom >= limits.max - 0.01}
+              onPress={() => {
+                markUserMove();
+                smoothZoom(zoom * 1.4);
+              }}
+            >
+              ＋
+            </Button>
+            <Button
+              isIconOnly
+              aria-label={t('縮小', 'Zoom out')}
+              isDisabled={zoom <= limits.min + 0.01}
+              onPress={() => {
+                markUserMove();
+                smoothZoom(zoom / 1.4);
+              }}
+            >
+              －
+            </Button>
+            <Button
+              isIconOnly
+              className="zoom-all"
+              aria-label={t('看全圖', 'Show whole map')}
+              isDisabled={zoom <= limits.min + 0.01}
+              onPress={() => {
+                markUserMove();
+                smoothZoom(limits.min);
+              }}
+            >
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path
+                  d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </Button>
+          </ButtonGroup>
         </div>
       </div>
       <div className="map-credits">
-        <span>{t('NUU 校園導覽', 'NUU Campus Explorer')}</span>
-        <span aria-hidden="true">·</span>
-        {/* 來源聲明：HeroUI Popover（Escape、點外面都能關，關閉後焦點回到按鈕） */}
-        <Popover>
-          <Button variant="ghost" size="sm" className="credits-trigger">
-            <span className="credits-icon" aria-hidden="true">
-              i
-            </span>
-            <span className="credits-text">{t('AI 插畫草稿 · 來源聲明', 'AI concept · Credits')}</span>
-          </Button>
-          <Popover.Content className="map-source-panel" placement="top start" offset={10}>
-            <Popover.Dialog>
-              <Popover.Heading className="map-source-title">{t('圖像與資料聲明', 'Artwork & data')}</Popover.Heading>
-              <p>
-                {t(
-                  '插畫為 AI 輔助生成的概念稿；建築外觀、相對位置與熱區尚待校正，不供定位或導航。',
-                  'AI-generated concept artwork. Buildings, positions and hotspots are unverified; not for positioning or navigation.',
-                )}
-              </p>
-              <p>
-                {t(
-                  '名錄與樓層：使用者提供的校園名錄。插畫圖像不代表校方正式圖資或版權聲明。',
-                  'Directory and floors: the supplied campus directory. The artwork does not imply official university mapping or copyright ownership.',
-                )}
-              </p>
-              <p>
-                {t(
-                  '拖曳或觸控板雙指滑動移動地圖；滑鼠滾輪、雙指捏合、雙擊或右下按鈕縮放。',
-                  'Drag or two-finger scroll to move; mouse wheel, pinch, double-click or the buttons to zoom.',
-                )}
-              </p>
-            </Popover.Dialog>
-          </Popover.Content>
-        </Popover>
+        <Surface className="map-credits-surface">
+          <span>{t('NUU 校園導覽', 'NUU Campus Explorer')}</span>
+          <span aria-hidden="true">·</span>
+          {/* 來源聲明：HeroUI Popover（Escape、點外面都能關，關閉後焦點回到按鈕） */}
+          <Popover>
+            <Button variant="ghost" size="sm" className="credits-trigger">
+              <svg className="credits-icon" viewBox="0 0 20 20" aria-hidden="true">
+                <circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                <path d="M10 9v5M10 6.2v.1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
+              <span className="credits-text">{t('AI 插畫草稿 · 來源聲明', 'AI concept · Credits')}</span>
+            </Button>
+            <Popover.Content className="map-source-panel" placement="top start" offset={10}>
+              <Popover.Dialog>
+                <Popover.Heading className="map-source-title">{t('圖像與資料聲明', 'Artwork & data')}</Popover.Heading>
+                <p>
+                  {t(
+                    '插畫為 AI 輔助生成的概念稿；建築外觀、相對位置與熱區尚待校正，不供定位或導航。',
+                    'AI-generated concept artwork. Buildings, positions and hotspots are unverified; not for positioning or navigation.',
+                  )}
+                </p>
+                <p>
+                  {t(
+                    '名錄與樓層：使用者提供的校園名錄。插畫圖像不代表校方正式圖資或版權聲明。',
+                    'Directory and floors: the supplied campus directory. The artwork does not imply official university mapping or copyright ownership.',
+                  )}
+                </p>
+                <p>
+                  {t(
+                    '拖曳或觸控板雙指滑動移動地圖；滑鼠滾輪、雙指捏合、雙擊或右下按鈕縮放。',
+                    'Drag or two-finger scroll to move; mouse wheel, pinch, double-click or the buttons to zoom.',
+                  )}
+                </p>
+              </Popover.Dialog>
+            </Popover.Content>
+          </Popover>
+        </Surface>
       </div>
       <p className="sr-only" role="status">
         {t(visible.length + ' 個示範標記顯示中。', visible.length + ' draft markers visible.')}

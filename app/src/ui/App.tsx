@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { Button, Chip, Separator, ToggleButton, ToggleButtonGroup } from '@heroui/react';
+import { Button, Chip, Separator, Spinner, ToggleButton, ToggleButtonGroup } from '@heroui/react';
 import { ty } from './typography';
 import { createDataProvider, loadDataProvider, displayName } from '../data/dataProvider';
 import type { CampusIllustration, Category, Floor } from '../data/types';
@@ -665,6 +665,7 @@ export function App() {
           </section>
         ) : !provider ? (
           <p className="loading" role="status">
+            <Spinner size="sm" />
             {t('正在載入八甲校園名錄…', 'Loading the directory…')}
           </p>
         ) : (

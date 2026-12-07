@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, CloseButton } from '@heroui/react';
+import { Button, Card, CloseButton } from '@heroui/react';
 import type { POI } from '../data/types';
 import { displayName } from '../data/dataProvider';
 import { useLanguage } from './i18n';
@@ -35,45 +35,49 @@ export function ArrivalHint({
       role="status"
       aria-label={t('目前位置', 'Your location')}
     >
-      <div className="arrival-head">
-        <span className="arrival-pin" aria-hidden="true" />
-        {open ? (
-          <div>
-            <p className="arrival-eyebrow">{t('你在這裡・依現場 QR 碼', 'You are here · from the on-site QR code')}</p>
-            <h2>{name}</h2>
-          </div>
-        ) : (
-          <Button variant="ghost" className="arrival-toggle" aria-expanded={false} onPress={() => setOpen(true)}>
-            {t(`你在：${name}`, `You are at ${name}`)}
-            <span aria-hidden="true">▾</span>
-          </Button>
-        )}
-        <CloseButton className="arrival-close" aria-label={t('關閉位置提示', 'Dismiss')} onPress={onClose} />
-      </div>
-      {open && (
-        <>
-          {nextText && <p className="arrival-next">{nextText}</p>}
-          {!!nearby.length && (
-            <div className="arrival-nearby">
-              <span>{t('附近', 'Nearby')}</span>
-              {nearby.map(p => (
-                <Button key={p.ref} variant="outline" size="sm" onPress={() => onSelect(p.ref)}>
-                  {displayName(p, language).split('／')[0]}
-                  {p.code ? <small>{p.code}</small> : null}
-                </Button>
-              ))}
+      <Card className="arrival-card">
+        <div className="arrival-head">
+          <span className="arrival-pin" aria-hidden="true" />
+          {open ? (
+            <div>
+              <p className="arrival-eyebrow">
+                {t('你在這裡・依現場 QR 碼', 'You are here · from the on-site QR code')}
+              </p>
+              <h2>{name}</h2>
             </div>
+          ) : (
+            <Button variant="ghost" className="arrival-toggle" aria-expanded={false} onPress={() => setOpen(true)}>
+              {t(`你在：${name}`, `You are at ${name}`)}
+              <span aria-hidden="true">▾</span>
+            </Button>
           )}
-          <div className="arrival-foot">
-            <Button variant="ghost" size="sm" className="arrival-view" onPress={onView}>
-              {t('查看這裡的資訊', 'See details here')} →
-            </Button>
-            <Button variant="ghost" size="sm" className="arrival-collapse" onPress={() => setOpen(false)}>
-              {t('收合', 'Collapse')}
-            </Button>
-          </div>
-        </>
-      )}
+          <CloseButton className="arrival-close" aria-label={t('關閉位置提示', 'Dismiss')} onPress={onClose} />
+        </div>
+        {open && (
+          <>
+            {nextText && <p className="arrival-next">{nextText}</p>}
+            {!!nearby.length && (
+              <div className="arrival-nearby">
+                <span>{t('附近', 'Nearby')}</span>
+                {nearby.map(p => (
+                  <Button key={p.ref} variant="outline" size="sm" onPress={() => onSelect(p.ref)}>
+                    {displayName(p, language).split('／')[0]}
+                    {p.code ? <small>{p.code}</small> : null}
+                  </Button>
+                ))}
+              </div>
+            )}
+            <div className="arrival-foot">
+              <Button variant="ghost" size="sm" className="arrival-view" onPress={onView}>
+                {t('查看這裡的資訊', 'See details here')} →
+              </Button>
+              <Button variant="ghost" size="sm" className="arrival-collapse" onPress={() => setOpen(false)}>
+                {t('收合', 'Collapse')}
+              </Button>
+            </div>
+          </>
+        )}
+      </Card>
     </aside>
   );
 }

@@ -250,6 +250,30 @@
   gap: 8px;
 }
 
+/* 地圖上的浮動元件：外層沿用原本的定位，裡面是 HeroUI 元件（Card／Surface 會設 position: relative，不能直接當定位外層） */
+.map-credits-surface {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px 2px 12px;
+  border-radius: 999px;
+  box-shadow: var(--surface-shadow);
+}
+.credits-icon {
+  width: 18px;
+  height: 18px;
+}
+/* 地圖操作提示（Alert）：寬度跟著文字，不要撐滿 */
+.map-hint {
+  width: auto;
+  align-items: center;
+  padding: 4px 4px 4px 16px;
+  box-shadow: var(--overlay-shadow);
+}
+.has-selection .map-hint {
+  display: none;
+}
+
 /* 桌面搜尋欄一直展開：不顯示手機的搜尋入口與返回鈕 */
 .search-trigger,
 .search-close {
@@ -264,6 +288,10 @@
 }
 
 @media (max-width: 720px) {
+  /* 手機：來源聲明只剩一顆 ⓘ 圓鈕 */
+  .immersive .map-credits-surface {
+    padding: 2px;
+  }
   .sheet-handle {
     display: flex;
   }

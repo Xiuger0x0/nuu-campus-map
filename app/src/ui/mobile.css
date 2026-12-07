@@ -40,26 +40,6 @@
   stroke-linejoin: round;
 }
 /* 玻璃質感：縮放鈕、搜尋建議、桌面浮動卡片 */
-.immersive .illustration-controls {
-  background: var(--glass);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
-}
-.immersive .map-credits {
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border-radius: 10px;
-}
-.arrival-hint {
-  background: var(--glass-strong);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
-}
 @media (min-width: 721px) {
   .immersive .detail-panel.is-floating::before {
     background: rgba(252, 252, 246, 0.92);
@@ -233,9 +213,6 @@
     border-top: 1px solid rgba(32, 55, 42, 0.08);
     padding: 8px 12px;
   }
-  .immersive .map-credits {
-    border-radius: 10px;
-  }
 }
 @media (max-width: 370px) {
   .wordmark {
@@ -304,13 +281,9 @@
   .immersive .map-credits {
     left: 14px;
     bottom: calc(14px + env(safe-area-inset-bottom));
-    padding: 0;
     gap: 0;
-    background: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
   }
-  .immersive .map-credits > span {
+  .immersive .map-credits-surface > span {
     display: none;
   }
   .immersive .credits-text {
@@ -322,24 +295,8 @@
   }
   .immersive .credits-icon {
     display: grid;
-    place-items: center;
     width: 40px;
     height: 40px;
-    border-radius: 50%;
-    background: var(--glass);
-    -webkit-backdrop-filter: var(--glass-blur);
-    backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--glass-border);
-    box-shadow: var(--glass-shadow);
-    color: var(--green-text);
-    font:
-      italic 700 17px/1 Georgia,
-      'Times New Roman',
-      serif;
-  }
-  .immersive .credits-trigger[aria-expanded='true'] .credits-icon {
-    background: var(--green);
-    color: #fff;
   }
   /* 第一次開地圖的操作提示：底部置中的玻璃膠囊 */
   .map-hint {
@@ -352,19 +309,10 @@
     transform: translateX(-50%);
     z-index: 7;
     margin: 0;
-    padding: 0 4px 0 16px;
     height: 36px;
-    border-radius: 18px;
     white-space: nowrap;
     /* 不透明：半透明時後面的地標標籤（例如南大門）會透出來，像殘影 */
-    background: #2c4636;
-    color: #fff;
-    font-size: 13px;
-    font-weight: 600;
     /* 白邊：下方若剛好有同色的深綠地標標籤，不會黏在一起看成陰影 */
-    box-shadow:
-      0 0 0 2px #fff,
-      0 6px 20px rgba(32, 55, 42, 0.25);
     animation: map-hint-in 0.4s ease-out;
   }
   .has-selection .map-hint {
@@ -417,8 +365,6 @@
   }
   .identity::before,
   .view-toggle button::before,
-  .map-hint button::before,
-  .illustration-controls button::before,
   .credits-trigger::before,
   .place-close::before,
   .share-button::before,
