@@ -1,0 +1,29 @@
+/*
+ * HeroUI 主題變數對應到本站配色（styles.css 的 :root[data-theme='light']）。
+ * 只改這裡就能讓 HeroUI 元件跟既有畫面同一套顏色；--surface、--muted 兩站同名，沿用本站的值。
+ */
+:root {
+  --background: var(--bg);
+  --foreground: var(--text);
+  --overlay: var(--surface);
+  --overlay-foreground: var(--text);
+
+  /* 主色：本站的深綠 */
+  --accent: var(--green);
+  --accent-foreground: #fff;
+  --focus: var(--green);
+
+  /* 次要按鈕、切換鈕底色：本站的淺綠灰 */
+  --default: var(--raised);
+  --default-foreground: var(--text);
+  --segment: var(--surface);
+  --segment-foreground: var(--text);
+
+  --border: var(--line);
+  --separator: var(--line);
+  --field-placeholder: var(--muted);
+
+  /* 圓角：卡片 16px、按鈕與切換為膠囊 */
+  --radius: 1rem;
+  --font-sans: Inter, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+}

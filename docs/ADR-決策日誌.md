@@ -381,7 +381,7 @@
 
 ## ADR-048：搜尋改用 React Aria Components 的 ComboBox（2026-12-07）
 
-使用者決定搜尋框改用 React Aria（UI 瑕疵盤點 U3、U9、U12）。採用不帶樣式的 React Aria Components（`react-aria-components`，固定版本），樣式仍由本專案 CSS 負責；不引入整套有樣式的 UI 元件庫。
+使用者決定搜尋框改用 React Aria（UI 瑕疵盤點 U3、U9、U12）。採用不帶樣式的 React Aria Components（`react-aria-components`，固定版本），樣式仍由本專案 CSS 負責；不引入整套有樣式的 UI 元件庫（「不引入」這一點已由 ADR-049 取代）。
 
 - 方向鍵、Enter、Escape、`aria-activedescendant`、清單開啟時對螢幕閱讀器隱藏其餘頁面，都由 ComboBox 處理；選項用 `onAction`，不走選取，選完不改輸入框文字。
 - 名錄搜尋自己排序與篩選（`searchAssist`），ComboBox 不再篩一次。
@@ -390,3 +390,20 @@
 - 地圖會攔下 pointerdown，點地圖時輸入框不會失焦（U9）：搜尋元件在捕獲階段讓它失焦。
 - 建置時以 `@react-aria/optimize-locales-plugin` 只保留繁中與英文提示字串；提示語言跟介面語言（`I18nProvider`）。
 - 代價：主程式 gzip 約多 53 kB（約 103 → 156 kB）。之後的彈出框（來源聲明 U7）可沿用同一套件，不再增加太多。
+
+## ADR-049：導入 HeroUI v3 作為 UI 樣式庫，逐步取代自寫元件樣式（2026-12-07）
+
+使用者要求引入與現有風格相近的 UI 樣式庫，降低維護負擔並統一風格。比較時（2026-12-07，npm）：
+
+- **HeroUI v3**（3.2.8，2026-11 發布）：元件即 React Aria Components（與 ADR-048 同一套無障礙行為），樣式是 BEM 類別（`.button`、`.chip`…）加 CSS 變數，可換成本站配色；柔和圓角、淺色，與現有畫面最接近。需要 Tailwind CSS v4（只在建置時）。**採用。**
+- Radix Themes（3.3.0）：外觀也接近（鼠尾草灰、半透明面板），但 2026-01 後沒有新版，且是另一套無障礙行為、沒有 ComboBox。
+- Mantine 9、Chakra 3、MUI 9：維護中，但各自另一套行為與外觀（MUI、Chakra 需 Emotion），和現有畫面差距大。
+
+做法（見 `app/src/ui/index.css` 開頭說明）：
+
+- 分層：`theme, base`（HeroUI 變數）→ `legacy`（原本的 styles／map-ui／mobile／markers.css）→ `components`（HeroUI）→ `overrides`（`overrides.css`：本站對 HeroUI 元件的位置、尺寸與特有外觀）。不載入 Tailwind preflight，未改寫的畫面不受影響。
+- 配色：`theme.css` 把 HeroUI 變數（`--accent`、`--default`、`--border`…）接到本站的 `--green`、`--raised`、`--line`；同名的 `--surface`、`--muted` 沿用本站的值。
+- 只匯入用到的元件樣式；改寫一個元件就刪掉 legacy 裡對應的規則，不留兩套。
+- 第一批：詳情的關閉鈕（CloseButton）、「在地圖上看」「複製連結」（Button）、代碼標籤（Chip，詳情／卡片／搜尋建議共用 `CodeChip`）、清單／地圖切換（ToggleButtonGroup，改為單選群組）、語言切換（Button）、來源聲明（Popover，修 UI 瑕疵 U7）。
+- 尚未改寫：校區切換、縮放鈕、分類篩選、清單卡片、搜尋欄外框與建議清單、詳情抽屜與拉把、地圖標記。之後逐批進行；地圖標記與插畫是本站特有，不打算換。
+- 代價：主程式 gzip 約 156 → 179 kB、CSS 約 16.6 → 22 kB；新增 Tailwind v4 與 `@tailwindcss/vite` 建置相依。第一批改寫後舊樣式少約 270 行，新增的分層與覆寫檔約 200 行；減量要等更多元件改寫後才明顯。

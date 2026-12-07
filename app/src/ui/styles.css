@@ -396,14 +396,6 @@ ol {
   margin-bottom: 18px;
 }
 .code-tag {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  color: var(--muted);
-  background: var(--raised);
-  padding: 4px 8px;
-  border-radius: 4px;
-  text-align: center;
   margin-left: auto;
 }
 .card-category {
@@ -988,10 +980,6 @@ ol {
     margin-bottom: 13px;
     flex-wrap: wrap;
   }
-  .code-tag {
-    font-size: 11px;
-    min-width: 36px;
-  }
   .card-category {
     font-size: 10px;
   }
@@ -1244,19 +1232,9 @@ ol {
   font-weight: 650;
   letter-spacing: 0.3px;
 }
+/* 代碼標籤外觀由 HeroUI Chip（CodeChip.tsx）負責；這裡只補等寬數字，A1、B12 對齊 */
 .code-chip {
-  /* 與清單卡片的 .code-tag 同字體（中文 Windows 的 monospace 會落到細明體類的襯線字） */
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1;
   font-variant-numeric: tabular-nums;
-  color: var(--muted);
-  background: var(--raised);
-  border: 1px solid var(--line);
-  padding: 5px 8px;
-  border-radius: 5px;
-  letter-spacing: 0.5px;
-  white-space: nowrap;
 }
 .floor-body {
   flex: 1;
@@ -1281,7 +1259,6 @@ ol {
     font-size: 14px;
   }
   .card-category,
-  .code-tag,
   .card-bottom {
     font-size: 12px;
   }
@@ -1397,9 +1374,6 @@ ol {
   background: color-mix(in srgb, var(--cat, var(--muted)) 15%, transparent);
   white-space: nowrap;
 }
-.language-toggle {
-  padding: 8px;
-}
 .map-workspace .map-canvas {
   min-height: 460px;
 }
@@ -1485,11 +1459,6 @@ ol {
   width: 36px;
   height: 36px;
   font-size: 19px;
-  border: 0;
-}
-.language-toggle {
-  font-size: 12px;
-  background: transparent;
   border: 0;
 }
 .campus-label {

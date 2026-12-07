@@ -164,6 +164,33 @@ test.describe('搜尋建議', () => {
   });
 });
 
+// 改用 HeroUI 的元件
+test.describe('HeroUI 元件', () => {
+  test('U7 來源聲明：Escape 與點外面都能關，關閉後焦點回到按鈕', async ({ page }) => {
+    await page.goto('/?campus=bajia&view=map');
+    const trigger = page.locator('.credits-trigger');
+    await trigger.click();
+    const dialog = page.getByRole('dialog', { name: '圖像與資料聲明' });
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+    await trigger.click();
+    await expect(dialog).toBeVisible();
+    await page.mouse.click(640, 120);
+    await expect(dialog).toBeHidden();
+  });
+
+  test('清單／地圖切換是單選群組，選中的那一個有標示', async ({ page }) => {
+    await page.goto('/?campus=bajia&view=map');
+    const group = page.getByRole('radiogroup', { name: '檢視方式' });
+    await expect(group.getByRole('radio', { name: '地圖' })).toBeChecked();
+    await group.getByRole('radio', { name: '清單' }).click();
+    await expect(page).toHaveURL(/view=list/);
+    await expect(group.getByRole('radio', { name: '清單' })).toBeChecked();
+  });
+});
+
 // UI 瑕疵盤點 CSS 組的回歸測試
 test.describe('版面', () => {
   test('U20 桌面清單的詳情：內容再長，動作列也在畫面內', async ({ page }, info) => {

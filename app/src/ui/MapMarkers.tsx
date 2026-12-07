@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
-import './markers.css';
 import type { CampusIllustration, Category, SearchResult } from '../data/types';
 import { useLanguage } from './i18n';
 import { displayName } from '../data/dataProvider';

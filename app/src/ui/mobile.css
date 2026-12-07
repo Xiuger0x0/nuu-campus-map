@@ -31,46 +31,15 @@
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
 }
-.place-close {
-  z-index: 6;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  background: rgba(255, 254, 249, 0.82);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--glass-border);
-}
 .place-actions {
   align-items: center;
 }
-.show-on-map {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 16px;
-  background: var(--green);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 650;
-  cursor: pointer;
-}
+/* 按鈕外觀由 HeroUI Button 負責；圖示是線條畫，要指定不填色 */
 .show-on-map svg {
-  width: 16px;
-  height: 16px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.7;
   stroke-linejoin: round;
-}
-.show-on-map:focus-visible {
-  outline: 3px solid #1d6fd8;
-  outline-offset: 2px;
 }
 /* 玻璃質感：縮放鈕、搜尋建議、桌面浮動卡片 */
 .immersive .illustration-controls {
@@ -194,23 +163,6 @@
   .search-trigger:focus-visible {
     outline: 2px solid var(--green);
     outline-offset: -2px;
-  }
-  .view-toggle {
-    padding: 3px;
-    gap: 2px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.55);
-    box-shadow: inset 0 0 0 1px rgba(32, 55, 42, 0.07);
-  }
-  .view-toggle button {
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
-  }
-  .language-toggle {
-    min-width: 40px;
-    min-height: 44px;
-    padding: 0 4px;
   }
 
   /* 搜尋欄：平常收起（仍可聚焦，放大鏡在點擊當下直接聚焦，手機鍵盤才會跳出），展開時蓋在頂部列上 */
@@ -389,12 +341,6 @@
     outline-offset: -4px;
     border-radius: 12px;
   }
-  .place-close {
-    top: 28px;
-    right: 10px;
-    width: 40px;
-    height: 40px;
-  }
   .place-body {
     padding-top: 0;
   }
@@ -417,11 +363,6 @@
     background: transparent;
     border-top: 1px solid rgba(32, 55, 42, 0.08);
     padding: 8px 12px;
-  }
-  .place-actions .share-button,
-  .show-on-map {
-    height: 40px;
-    border-radius: 20px;
   }
   .immersive .map-credits {
     border-radius: 10px;
@@ -570,10 +511,6 @@
   .list-mode .result-card .card-category {
     font-size: 11px;
   }
-  .list-mode .result-card .code-tag {
-    font-size: 11.5px;
-    min-width: 0;
-  }
   .list-mode .result-card .card-name {
     grid-area: name;
     font-size: 15.5px;
@@ -616,12 +553,6 @@
   .immersive .map-credits > span {
     display: none;
   }
-  .immersive .map-source-details summary {
-    padding: 0;
-  }
-  .immersive .map-source-details summary:hover {
-    text-decoration: none;
-  }
   .immersive .credits-text {
     position: absolute;
     width: 1px;
@@ -646,18 +577,9 @@
       'Times New Roman',
       serif;
   }
-  .immersive .map-source-details[open] .credits-icon {
+  .immersive .credits-trigger[aria-expanded='true'] .credits-icon {
     background: var(--green);
     color: #fff;
-  }
-  .immersive .map-source-panel {
-    left: 0;
-    bottom: 50px;
-    width: min(320px, calc(100vw - 28px));
-    background: var(--glass-strong);
-    -webkit-backdrop-filter: var(--glass-blur);
-    backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--glass-border);
   }
   /* 第一次開地圖的操作提示：底部置中的玻璃膠囊 */
   .map-hint {
@@ -781,7 +703,7 @@
   .view-toggle button,
   .map-hint button,
   .illustration-controls button,
-  .map-source-details summary,
+  .credits-trigger,
   .share-button,
   .show-on-map,
   .place-note a {
@@ -791,7 +713,7 @@
   .view-toggle button::before,
   .map-hint button::before,
   .illustration-controls button::before,
-  .map-source-details summary::before,
+  .credits-trigger::before,
   .place-close::before,
   .share-button::before,
   .show-on-map::before,

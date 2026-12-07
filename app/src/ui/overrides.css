@@ -1,0 +1,151 @@
+/*
+ * 本站對 HeroUI 元件的調整（overrides 層，高於 HeroUI 的 components 層）。
+ * 只放 HeroUI 元件的位置、尺寸與本站特有的外觀；顏色、圓角、字級先改 theme.css 的變數。
+ */
+
+/* 詳情關閉鈕（CloseButton）：浮在照片右上角的半透明圓鈕 */
+.place-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 6;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 254, 249, 0.82);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1px 4px #20372a33;
+  color: var(--text);
+}
+.place-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* 切換鈕（ToggleButton）：選中時用實心主色，與本站其他「目前所在」標示一致（HeroUI 預設是淡色） */
+.toggle-button {
+  --toggle-button-bg-selected: var(--accent);
+  --toggle-button-bg-selected-hover: var(--accent-hover);
+  --toggle-button-bg-selected-pressed: var(--accent-hover);
+  --toggle-button-fg-selected: var(--accent-foreground);
+}
+.toggle-button[data-selected] {
+  cursor: default;
+}
+
+/* 頂部列的清單／地圖切換：半透明膠囊外框，裡面兩顆圖示鈕 */
+.view-toggle {
+  padding: 3px;
+  gap: 2px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  box-shadow: 0 1px 8px #253d2714;
+  pointer-events: auto;
+}
+.view-toggle .toggle-button {
+  width: 38px;
+  height: 34px;
+  border-radius: 11px;
+  /* 用元件的變數改未選中的顏色；直接設 color 會連選中狀態一起蓋掉 */
+  --toggle-button-fg: var(--muted);
+}
+/* 圖示是線條畫：不填色、跟著文字色 */
+.view-toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.view-toggle svg circle {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* 語言切換（Button ghost）：純文字鈕 */
+.language-toggle {
+  min-width: 40px;
+  padding: 0 8px;
+  font-size: 12px;
+  color: var(--text);
+}
+
+/* 地圖左下的來源聲明（Button ghost＋Popover）：桌面是一行小字連結，手機是一顆 ⓘ 圓鈕（圓鈕樣式在 mobile.css 的 .credits-icon） */
+.credits-trigger {
+  height: auto;
+  padding: 4px 0;
+  border-radius: 4px;
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+  --button-bg-hover: transparent;
+}
+@media (hover: hover) {
+  .credits-trigger:hover {
+    text-decoration: underline;
+  }
+}
+.map-source-panel {
+  width: min(330px, calc(100vw - 28px));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 8px 32px #263c2720;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.map-source-panel .popover__dialog {
+  padding: 18px;
+}
+.map-source-title {
+  margin: 0 0 9px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--text);
+}
+.map-source-panel p {
+  margin: 0;
+}
+.map-source-panel p + p {
+  margin-top: 10px;
+}
+
+@media (max-width: 720px) {
+  .credits-trigger {
+    padding: 0;
+    border-radius: 50%;
+  }
+  .map-source-panel {
+    background: var(--glass-strong);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border-color: var(--glass-border);
+  }
+  .view-toggle {
+    background: rgba(255, 255, 255, 0.55);
+    box-shadow: inset 0 0 0 1px rgba(32, 55, 42, 0.07);
+  }
+  .view-toggle .toggle-button {
+    width: 38px;
+    height: 38px;
+  }
+  .language-toggle {
+    min-height: 44px;
+    padding: 0 4px;
+  }
+  .place-close {
+    top: 28px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+  }
+  /* 詳情底部動作列：手機加高到 40px，方便點 */
+  .place-actions .share-button,
+  .place-actions .show-on-map {
+    height: 40px;
+  }
+}

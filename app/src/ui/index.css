@@ -1,0 +1,42 @@
+/*
+ * 樣式入口（ADR-049）：HeroUI v3 元件樣式＋既有樣式。
+ *
+ * 層級由低到高：theme、base（HeroUI 變數與基底）→ legacy（原本的 styles／map-ui／mobile.css）
+ * → components（HeroUI 元件）→ overrides（本站對 HeroUI 元件的調整，overrides.css）→ utilities。
+ * - legacy 高於 base：同名變數（--surface、--muted）以本站的值為準。
+ * - components 高於 legacy：改用 HeroUI 的元件不會被舊的全域規則（例如 button {}）蓋掉；
+ *   尚未改寫的元件仍照舊樣式。改寫一個元件時，一併刪掉 legacy 裡對應的規則。
+ * 不載入 Tailwind 的 preflight，避免一次改動全站的預設樣式。
+ */
+@layer theme, base, legacy, components, overrides, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import '@heroui/styles/themes/shared/theme.css';
+@import '@heroui/styles/themes/default/variables.css' layer(theme);
+@import '@heroui/styles/base' layer(base);
+@import '@heroui/styles/utilities';
+@import '@heroui/styles/variants';
+
+@import './styles.css' layer(legacy);
+@import './map-ui.css' layer(legacy);
+@import './mobile.css' layer(legacy);
+@import './markers.css' layer(legacy);
+
+/* HeroUI 元件依賴 preflight 的歸零；只對 HeroUI 的元件做，:where() 不增加權重，元件自己的規則仍優先 */
+@layer components {
+  :where(.button, .close-button, .toggle-button, .chip, .popover) {
+    margin: 0;
+    border: 0 solid;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+}
+@import '@heroui/styles/components/button.css' layer(components);
+@import '@heroui/styles/components/close-button.css' layer(components);
+@import '@heroui/styles/components/chip.css' layer(components);
+@import '@heroui/styles/components/toggle-button.css' layer(components);
+@import '@heroui/styles/components/toggle-button-group.css' layer(components);
+@import '@heroui/styles/components/popover.css' layer(components);
+
+@import './overrides.css' layer(overrides);
+@import './theme.css';

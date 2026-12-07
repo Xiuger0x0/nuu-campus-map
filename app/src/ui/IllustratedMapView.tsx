@@ -1,3 +1,4 @@
+import { Button, Popover } from '@heroui/react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { CampusIllustration, SearchResult, Category } from '../data/types';
 import { useLanguage } from './i18n';
@@ -704,35 +705,38 @@ export function IllustratedMapView({
       <div className="map-credits">
         <span>{t('NUU 校園導覽', 'NUU Campus Explorer')}</span>
         <span aria-hidden="true">·</span>
-        <details className="map-source-details">
-          <summary aria-label={t('AI 插畫草稿・來源聲明', 'AI concept · Credits')}>
+        {/* 來源聲明：HeroUI Popover（Escape、點外面都能關，關閉後焦點回到按鈕） */}
+        <Popover>
+          <Button variant="ghost" size="sm" className="credits-trigger">
             <span className="credits-icon" aria-hidden="true">
               i
             </span>
             <span className="credits-text">{t('AI 插畫草稿 · 來源聲明', 'AI concept · Credits')}</span>
-          </summary>
-          <div className="map-source-panel">
-            <h4>{t('圖像與資料聲明', 'Artwork & data')}</h4>
-            <p>
-              {t(
-                '插畫為 AI 輔助生成的概念稿；建築外觀、相對位置與熱區尚待校正，不供定位或導航。',
-                'AI-generated concept artwork. Buildings, positions and hotspots are unverified; not for positioning or navigation.',
-              )}
-            </p>
-            <p>
-              {t(
-                '名錄與樓層：使用者提供的校園名錄。插畫圖像不代表校方正式圖資或版權聲明。',
-                'Directory and floors: the supplied campus directory. The artwork does not imply official university mapping or copyright ownership.',
-              )}
-            </p>
-            <p>
-              {t(
-                '拖曳或觸控板雙指滑動移動地圖；滑鼠滾輪、雙指捏合、雙擊或右下按鈕縮放。',
-                'Drag or two-finger scroll to move; mouse wheel, pinch, double-click or the buttons to zoom.',
-              )}
-            </p>
-          </div>
-        </details>
+          </Button>
+          <Popover.Content className="map-source-panel" placement="top start" offset={10}>
+            <Popover.Dialog>
+              <Popover.Heading className="map-source-title">{t('圖像與資料聲明', 'Artwork & data')}</Popover.Heading>
+              <p>
+                {t(
+                  '插畫為 AI 輔助生成的概念稿；建築外觀、相對位置與熱區尚待校正，不供定位或導航。',
+                  'AI-generated concept artwork. Buildings, positions and hotspots are unverified; not for positioning or navigation.',
+                )}
+              </p>
+              <p>
+                {t(
+                  '名錄與樓層：使用者提供的校園名錄。插畫圖像不代表校方正式圖資或版權聲明。',
+                  'Directory and floors: the supplied campus directory. The artwork does not imply official university mapping or copyright ownership.',
+                )}
+              </p>
+              <p>
+                {t(
+                  '拖曳或觸控板雙指滑動移動地圖；滑鼠滾輪、雙指捏合、雙擊或右下按鈕縮放。',
+                  'Drag or two-finger scroll to move; mouse wheel, pinch, double-click or the buttons to zoom.',
+                )}
+              </p>
+            </Popover.Dialog>
+          </Popover.Content>
+        </Popover>
       </div>
       <p className="sr-only" role="status">
         {t(visible.length + ' 個示範標記顯示中。', visible.length + ' draft markers visible.')}

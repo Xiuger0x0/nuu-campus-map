@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { Button, ToggleButton, ToggleButtonGroup } from '@heroui/react';
 import { createDataProvider, loadDataProvider, displayName } from '../data/dataProvider';
 import type { CampusIllustration, Category, Floor } from '../data/types';
 import { campuses } from '../data/campuses';
@@ -519,37 +520,48 @@ export function App() {
           )}
           {/* 清單／地圖切換：頂部列的兩個圖示鈕（原本在左下角） */}
           {campus.available && (
-            <div className="view-toggle" role="group" aria-label={t('檢視方式', 'View')}>
-              <button
-                aria-pressed={state.viewMode === 'list'}
-                aria-label={t('清單', 'List')}
-                title={t('清單', 'List')}
-                onClick={() => store.setState({ viewMode: 'list' })}
-              >
+            <ToggleButtonGroup
+              className="view-toggle"
+              aria-label={t('檢視方式', 'View')}
+              selectionMode="single"
+              disallowEmptySelection
+              isDetached
+              selectedKeys={[state.viewMode]}
+              onSelectionChange={keys => {
+                const mode = [...keys][0];
+                if (mode === 'list' || mode === 'map') store.setState({ viewMode: mode });
+              }}
+            >
+              <ToggleButton id="list" variant="ghost" isIconOnly aria-label={t('清單', 'List')}>
                 <svg viewBox="0 0 20 20" aria-hidden="true">
                   <path d="M7 5h10M7 10h10M7 15h10" />
                   <circle cx="3.5" cy="5" r="1.1" />
                   <circle cx="3.5" cy="10" r="1.1" />
                   <circle cx="3.5" cy="15" r="1.1" />
                 </svg>
-              </button>
-              <button
-                aria-pressed={state.viewMode === 'map'}
+              </ToggleButton>
+              <ToggleButton
+                id="map"
+                variant="ghost"
+                isIconOnly
                 aria-label={
                   mapReady || !provider ? t('地圖', 'Map') : t('地圖（插畫製作中）', 'Map (illustration in progress)')
                 }
-                title={mapReady || !provider ? t('地圖', 'Map') : t('插畫製作中，先用清單', 'Illustration in progress')}
-                disabled={!!provider && !mapReady}
-                onClick={() => store.setState({ viewMode: 'map' })}
+                isDisabled={!!provider && !mapReady}
               >
                 <svg viewBox="0 0 20 20" aria-hidden="true">
                   <path d="M2.5 5.2 7 3.5l6 2 4.5-1.7v11L13 16.5l-6-2-4.5 1.7Z" />
                   <path d="M7 3.5v11M13 5.5v11" />
                 </svg>
-              </button>
-            </div>
+              </ToggleButton>
+            </ToggleButtonGroup>
           )}
-          <button className="language-toggle" onClick={() => setLanguage(language === 'en' ? 'zh-Hant' : 'en')}>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="language-toggle"
+            onPress={() => setLanguage(language === 'en' ? 'zh-Hant' : 'en')}
+          >
             <span className="lang-long" lang={language === 'en' ? 'zh-Hant' : 'en'}>
               {language === 'en' ? '中文' : 'English'}
             </span>
@@ -557,7 +569,7 @@ export function App() {
             <span className="lang-short" lang={language === 'en' ? 'zh-Hant' : 'en'}>
               {language === 'en' ? '中' : 'EN'}
             </span>
-          </button>
+          </Button>
           <span className="campus-label">
             {campusLabel} <span>{campus.code}</span>
           </span>

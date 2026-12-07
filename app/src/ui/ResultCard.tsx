@@ -1,4 +1,5 @@
 import { useLanguage } from './i18n';
+import { CodeChip } from './CodeChip';
 import { normalizeQuery } from '../data/dataProvider';
 import { summaryOf } from '../data/listGroups';
 import type { ListItem } from '../data/listGroups';
@@ -99,7 +100,7 @@ export function ResultCard({
       >
         <span className="card-top">
           {category && <span className="card-category">{category}</span>}
-          {code && <span className="code-tag">{code}</span>}
+          {code && <CodeChip code={code} className="code-tag" />}
         </span>
         <span className="card-name">{title}</span>
         {matches.length ? (

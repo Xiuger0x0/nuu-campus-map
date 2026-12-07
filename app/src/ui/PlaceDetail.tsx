@@ -1,4 +1,6 @@
 import { useEffect } from 'react';
+import { Button, CloseButton } from '@heroui/react';
+import { CodeChip } from './CodeChip';
 import type { RefObject } from 'react';
 import type { CampusIllustration, Floor, POI, SearchResult } from '../data/types';
 import { displayName } from '../data/dataProvider';
@@ -98,9 +100,7 @@ export function PlaceDetail({
   // 關閉鈕固定在卡片右上；頂部圖片放進捲動區，往下捲時圖片捲走、名稱黏在上方
   return (
     <>
-      <button className="place-close" aria-label={t('關閉地點詳情', 'Close details')} onClick={onClose}>
-        ×
-      </button>
+      <CloseButton className="place-close" aria-label={t('關閉地點詳情', 'Close details')} onPress={onClose} />
       <div className="place-body">
         {(photo || illustrationHero) && (
           <PlaceHero illustration={illustration} focusRef={focusRef} photo={photo} name={name} />
@@ -112,7 +112,7 @@ export function PlaceDetail({
                 ? t(facilityLabel[0], facilityLabel[1])
                 : t(categoryNames[selected.cat], categoryNamesEn[selected.cat])}
             </span>
-            {code && <span className="code-chip">{code}</span>}
+            {code && <CodeChip code={code} />}
           </div>
           <h2 tabIndex={-1} ref={headingRef}>
             {name}
@@ -273,13 +273,13 @@ export function PlaceDetail({
       {/* 底部操作列：之後要加的動作（例如導航、回報錯誤）都放這裡 */}
       <div className="place-actions">
         {onShowOnMap && (
-          <button type="button" className="show-on-map" onClick={onShowOnMap}>
+          <Button variant="primary" size="sm" className="show-on-map" onPress={onShowOnMap}>
             <svg viewBox="0 0 20 20" aria-hidden="true">
               <path d="M2.5 5.2 7 3.5l6 2 4.5-1.7v11L13 16.5l-6-2-4.5 1.7Z" />
               <path d="M7 3.5v11M13 5.5v11" />
             </svg>
             {t('在地圖上看', 'View on map')}
-          </button>
+          </Button>
         )}
         <ShareButton poiRef={selected.ref} name={selected.name} />
       </div>

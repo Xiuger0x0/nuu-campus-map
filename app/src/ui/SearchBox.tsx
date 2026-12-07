@@ -16,6 +16,7 @@ import type { POI, SearchResult } from '../data/types';
 import { suggestions, similar, erpingCode } from '../data/searchAssist';
 import type { Suggestion } from '../data/searchAssist';
 import { useLanguage } from './i18n';
+import { CodeChip } from './CodeChip';
 import { displayName } from '../data/dataProvider';
 
 type Provider = { pois: POI[]; search: (query: string) => SearchResult[]; getPOI: (ref: string) => POI | undefined };
@@ -211,7 +212,7 @@ export function SearchBox({
     >
       <span className="suggest-main">
         {label}
-        {s.code && <span className="suggest-code">{s.code}</span>}
+        {s.code && <CodeChip code={s.code} className="suggest-code" />}
       </span>
       {s.detail && <span className="suggest-detail">{s.detail}</span>}
     </ListBoxItem>

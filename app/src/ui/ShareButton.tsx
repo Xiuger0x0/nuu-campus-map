@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Button } from '@heroui/react';
 import { shareUrl } from '../store/store';
 import { track } from '../analytics/track';
 import { useLanguage } from './i18n';
@@ -27,12 +28,12 @@ export function ShareButton({ poiRef, name }: { poiRef: string; name: string }) 
   };
   return (
     <>
-      <button
-        type="button"
+      <Button
+        // 複製成功時短暫改成主色，提示已完成
+        variant={status === 'copied' ? 'primary' : 'outline'}
+        size="sm"
         className="share-button"
-        data-copied={status === 'copied'}
-        onClick={copy}
-        aria-label={t(`複製「${name}」的連結`, `Copy link to ${name}`)}
+        onPress={copy}
       >
         <svg
           width="15"
@@ -50,7 +51,9 @@ export function ShareButton({ poiRef, name }: { poiRef: string; name: string }) 
           <path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" />
         </svg>
         {status === 'copied' ? t('已複製', 'Copied') : t('複製連結', 'Copy link')}
-      </button>
+        {/* 可見文字放在無障礙名稱開頭（語音操控說「複製連結」就能點），地點名稱只給螢幕閱讀器 */}
+        <span className="sr-only">{t(`（${name}）`, ` (${name})`)}</span>
+      </Button>
       <span className="sr-only" role="status">
         {status === 'copied' ? t('連結已複製', 'Link copied') : ''}
       </span>
