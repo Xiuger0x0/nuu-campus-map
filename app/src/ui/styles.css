@@ -270,56 +270,6 @@ ol {
 .result-grid > li {
   min-width: 0;
 }
-.result-card {
-  width: 100%;
-  height: 100%;
-  padding: 20px;
-  text-align: left;
-  background: var(--surface);
-  border-radius: 10px;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  transition:
-    background 0.15s,
-    border-color 0.15s;
-}
-.result-card.selected {
-  border-color: var(--green);
-  background: var(--green-soft);
-}
-.card-top {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-bottom: 18px;
-}
-.code-tag {
-  margin-left: auto;
-}
-.card-category {
-  color: var(--green-text);
-  font-size: 13px;
-  font-weight: 650;
-  letter-spacing: 0.3px;
-}
-.result-card h3 {
-  font-size: 17px;
-  font-weight: 650;
-  line-height: 1.6;
-  margin-bottom: 9px;
-}
-.result-card > p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.75;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  margin-bottom: 19px;
-  overflow-wrap: anywhere;
-}
 .detail-panel {
   position: sticky;
   top: 20px;
@@ -584,24 +534,6 @@ ol {
     max-height: none;
     overflow: visible;
   }
-  .result-card {
-    padding: 15px 13px;
-  }
-  .card-top {
-    gap: 7px;
-    margin-bottom: 13px;
-    flex-wrap: wrap;
-  }
-  .card-category {
-    font-size: 10px;
-  }
-  .result-card h3 {
-    font-size: 15px;
-    line-height: 1.7;
-  }
-  .result-card > p {
-    font-size: 13px;
-  }
   .detail-panel {
     position: static;
     margin: 0;
@@ -661,58 +593,11 @@ ol {
   justify-content: center;
   flex-direction: column;
 }
-.result-card {
-  padding: 20px;
-  min-height: 118px;
-}
-.card-top {
-  margin-bottom: 13px;
-}
-.card-name {
-  font-size: 17px;
-  line-height: 1.7;
-  font-weight: 650;
-  overflow-wrap: anywhere;
-}
-.card-matches {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  width: 100%;
-  margin-top: 12px;
-}
-.card-match {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  font-size: 14px;
-  line-height: 1.7;
-}
-.card-match > span {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.card-match small {
-  color: var(--muted);
-  font-size: 12px;
-  white-space: nowrap;
-}
 @media (max-width: 720px) {
   .section-intro {
     align-items: flex-start;
     flex-direction: column;
     gap: 18px;
-  }
-  .result-card {
-    padding: 16px 13px;
-  }
-  .card-name {
-    font-size: 15px;
-  }
-  .card-match {
-    flex-direction: column;
-    gap: 2px;
   }
 }
 .building-links {
@@ -757,12 +642,8 @@ ol {
   gap: 13px;
 }
 @media (max-width: 720px) {
-  .card-category,
   .card-bottom {
     font-size: 12px;
-  }
-  .result-card > p {
-    font-size: 14px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -816,18 +697,6 @@ ol {
   --cat: var(--cat-culture);
 }
 /* 卡片：僅以類別標籤顏色區隔，底色乾淨、不加色條或圓點。 */
-.result-card {
-  background: var(--surface);
-  border-color: var(--line);
-}
-.result-card .card-category {
-  color: var(--cat, var(--green-text));
-}
-.result-card.selected {
-  border-color: var(--green);
-  background: var(--green-soft);
-  box-shadow: inset 0 0 0 1px var(--green);
-}
 /* 詳情 eyebrow：同樣僅類別標籤上色。 */
 .detail-category {
   color: var(--cat, var(--green-text));
@@ -1079,9 +948,6 @@ ol {
   }
   .search-form {
     max-width: none;
-  }
-  .result-card {
-    border-radius: 16px;
   }
 }
 .map-workspace .results-heading:has(.text-button) {

@@ -61,6 +61,41 @@
   text-overflow: ellipsis;
 }
 
+/* 清單卡片（Card 畫成按鈕）：撐滿格子、文字靠左；名稱與代碼同一列；滑過、焦點、選中要看得出來 */
+.result-card {
+  width: 100%;
+  height: 100%;
+  gap: 4px;
+  text-align: left;
+  cursor: pointer;
+}
+.result-card .card__header {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+.result-card .code-chip {
+  flex: none;
+  margin-left: auto;
+}
+.result-card .card-category {
+  color: var(--cat, var(--accent));
+  font-size: 12px;
+  font-weight: 600;
+}
+@media (hover: hover) {
+  .result-card:hover {
+    background: var(--surface-secondary);
+  }
+}
+.result-card:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.result-card[aria-pressed='true'] {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
 /* 桌面搜尋欄一直展開：不顯示手機的搜尋入口與返回鈕 */
 .search-trigger,
 .search-close {

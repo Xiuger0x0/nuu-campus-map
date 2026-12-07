@@ -211,6 +211,8 @@ test.describe('HeroUI 元件', () => {
 test('分類篩選：選一類只留該類，再按一次回到全部', async ({ page }) => {
   await page.goto('/?campus=bajia&view=list');
   const toolbar = page.getByRole('toolbar', { name: '地點分類' });
+  // 名錄載入完才數，否則可能數到 0
+  await expect(page.locator('.result-card').first()).toBeVisible();
   const all = await page.locator('.result-card').count();
   const admin = toolbar.getByRole('button', { name: '行政單位' });
   await admin.click();

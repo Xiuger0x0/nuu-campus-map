@@ -1,4 +1,6 @@
 import { useLanguage } from './i18n';
+import type { ComponentProps } from 'react';
+import { Card } from '@heroui/react';
 import { CodeChip } from './CodeChip';
 import { normalizeQuery } from '../data/dataProvider';
 import { summaryOf } from '../data/listGroups';
@@ -93,29 +95,35 @@ export function ResultCard({
   const summary = item?.summary ?? summaryOf(p!, services);
   return (
     <li>
-      <button
-        className={`result-card cat-${item ? item.group : p!.cat} ${selected ? 'selected' : ''}`}
-        aria-pressed={selected}
-        onClick={() => onSelect(ref)}
+      {/* HeroUI Card 畫成按鈕：整張可點、aria-pressed 標示目前選中。按鈕裡只能放行內元素，各區用 span 加 Card 的類別 */}
+      <Card
+        className={`result-card cat-${item ? item.group : p!.cat}`}
+        render={props => (
+          <button
+            {...(props as ComponentProps<'button'>)}
+            type="button"
+            aria-pressed={selected}
+            onClick={() => onSelect(ref)}
+          />
+        )}
       >
-        <span className="card-top">
-          {category && <span className="card-category">{category}</span>}
-          {code && <CodeChip code={code} className="code-tag" />}
+        {category && <span className="card-category">{category}</span>}
+        <span className="card__header">
+          <span className="card__title">{title}</span>
+          {code && <CodeChip code={code} />}
         </span>
-        <span className="card-name">{title}</span>
         {matches.length ? (
-          <span className="card-matches">
+          <span className="card__content">
             {matches.slice(0, 2).map((match, index) => (
-              <span className="card-match" key={`${match.location}/${match.name}/${index}`}>
-                <span>{match.name}</span>
-                <small>{match.location}</small>
+              <span className="card__description" key={`${match.location}/${match.name}/${index}`}>
+                {match.name}　<small>{match.location}</small>
               </span>
             ))}
           </span>
         ) : (
-          summary && <span className="card-summary">{summary}</span>
+          summary && <span className="card__description">{summary}</span>
         )}
-      </button>
+      </Card>
     </li>
   );
 }

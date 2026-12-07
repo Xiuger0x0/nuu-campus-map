@@ -24,7 +24,7 @@
 
 /* HeroUI 元件依賴 preflight 的歸零；只對 HeroUI 的元件做，:where() 不增加權重，元件自己的規則仍優先 */
 @layer components {
-  :where(.button, .close-button, .toggle-button, .chip, .popover, .disclosure__heading, .disclosure__trigger) {
+  :where(.button, .close-button, .toggle-button, .chip, .popover, .card, .disclosure__heading, .disclosure__trigger) {
     margin: 0;
     border: 0 solid;
     font: inherit;
@@ -38,6 +38,7 @@
 @import '@heroui/styles/components/toggle-button-group.css' layer(components);
 @import '@heroui/styles/components/popover.css' layer(components);
 @import '@heroui/styles/components/disclosure.css' layer(components);
+@import '@heroui/styles/components/card.css' layer(components);
 
 @import './overrides.css' layer(overrides);
 @import './theme.css';

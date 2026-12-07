@@ -398,46 +398,6 @@
   .list-mode .result-grid {
     gap: 8px;
   }
-  .list-mode .result-card {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: 'name top' 'sum top';
-    column-gap: 12px;
-    row-gap: 2px;
-    align-items: center;
-    min-height: 60px;
-    padding: 10px 14px;
-    border-radius: 14px;
-    text-align: left;
-  }
-  .list-mode .result-card .card-top {
-    grid-area: top;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    justify-content: center;
-    gap: 4px;
-    margin: 0;
-  }
-  .list-mode .result-card .card-category {
-    font-size: 11px;
-  }
-  .list-mode .result-card .card-name {
-    grid-area: name;
-    font-size: 15.5px;
-    line-height: 1.4;
-  }
-  .list-mode .result-card .card-summary {
-    grid-area: sum;
-    margin: 0;
-    font-size: 12.5px;
-    line-height: 1.5;
-    -webkit-line-clamp: 1;
-  }
-  .list-mode .result-card .card-matches {
-    grid-area: sum;
-    margin: 0;
-  }
   .list-mode .list-groups {
     gap: 20px;
   }
@@ -562,20 +522,6 @@
 
 /* U18：沒有細類別的卡片（行政單位等）代碼標籤不再自佔一行，改放右上角；
    手機清單卡片另有格線版型（代碼已在右側），只改桌面 */
-@media (min-width: 721px) {
-  .result-card {
-    position: relative;
-  }
-  .result-card .card-top:not(:has(.card-category)) {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    margin: 0;
-  }
-  .result-card:has(.card-top:not(:has(.card-category))) .card-name {
-    padding-right: 52px;
-  }
-}
 
 /* U20：桌面清單模式的詳情面板：內容在面板內捲動，「在地圖上看」「複製連結」固定在底部 */
 .app-frame:not(.immersive) .workspace > .detail-panel:has(.place-body) {
