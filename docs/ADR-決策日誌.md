@@ -378,3 +378,15 @@
 - 名錄、業務、英文名、照片、班車與教室代碼照舊由 `pnpm run check` 驗證。
 
 這延伸 ADR-044「人工只做插畫定位」：確認位置也是人工的事，AI 不代為確認。前台對已確認的熱區不再加註「示範熱區，位置待校正」，但插畫仍標 AI 草稿聲明直到底圖定稿。
+
+## ADR-048：搜尋改用 React Aria Components 的 ComboBox（2026-12-07）
+
+使用者決定搜尋框改用 React Aria（UI 瑕疵盤點 U3、U9、U12）。採用不帶樣式的 React Aria Components（`react-aria-components`，固定版本），樣式仍由本專案 CSS 負責；不引入整套有樣式的 UI 元件庫。
+
+- 方向鍵、Enter、Escape、`aria-activedescendant`、清單開啟時對螢幕閱讀器隱藏其餘頁面，都由 ComboBox 處理；選項用 `onAction`，不走選取，選完不改輸入框文字。
+- 名錄搜尋自己排序與篩選（`searchAssist`），ComboBox 不再篩一次。
+- 建議清單畫在搜尋表單裡（`UNSTABLE_portalContainer`），位置由既有 CSS 決定；手機收起時的 `inert` 一併涵蓋清單。
+- 手機的「收起搜尋」鈕標 `data-react-aria-top-layer`，清單開啟時仍可被螢幕閱讀器找到。
+- 地圖會攔下 pointerdown，點地圖時輸入框不會失焦（U9）：搜尋元件在捕獲階段讓它失焦。
+- 建置時以 `@react-aria/optimize-locales-plugin` 只保留繁中與英文提示字串；提示語言跟介面語言（`I18nProvider`）。
+- 代價：主程式 gzip 約多 53 kB（約 103 → 156 kB）。之後的彈出框（來源聲明 U7）可沿用同一套件，不再增加太多。

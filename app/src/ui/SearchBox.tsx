@@ -1,5 +1,17 @@
-import { useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import type { FormEvent } from 'react';
+import { useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import type { FormEvent, KeyboardEvent, ReactNode, Ref } from 'react';
+import {
+  ComboBox,
+  ComboBoxStateContext,
+  Header,
+  I18nProvider,
+  Input,
+  Label,
+  ListBox,
+  ListBoxItem,
+  ListBoxSection,
+  Popover,
+} from 'react-aria-components';
 import type { POI, SearchResult } from '../data/types';
 import { suggestions, similar, erpingCode } from '../data/searchAssist';
 import type { Suggestion } from '../data/searchAssist';
@@ -81,9 +93,10 @@ const searchIcon = (
 );
 
 /**
- * 搜尋框：輸入即列建議（同名多棟以代碼區分）、方向鍵選、Enter 選定；
- * 課表教室代碼帶到建築；查無結果時說明可以怎麼查並列相近地點。
- * onPick 選定一筆；onSubmitText 用於清單檢視的全文篩選（未選任何建議時）。
+ * 搜尋框：React Aria 的 ComboBox（輸入即列建議、方向鍵移動、Enter 選定、Escape 關閉，螢幕閱讀器會朗讀目前選項）。
+ * 同名多棟以代碼區分；課表教室代碼帶到建築；查無結果時說明可以怎麼查並列相近地點。
+ * 每個選項用 onAction（不走 ComboBox 的「選取」），選完不會把選項文字塞回輸入框。
+ * onPick 選定一筆；onSubmitText 用於清單檢視的全文篩選（未停在任何建議上時按 Enter 或搜尋鈕）。
  */
 export function SearchBox({
   provider,
@@ -108,19 +121,16 @@ export function SearchBox({
     const poi = provider?.getPOI(s.ref);
     return s.kind === 'result' && poi && language === 'en' && poi.nameEn ? poi.nameEn : s.label;
   };
-  const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(-1);
   // 手機：搜尋欄平常收起，只在頂部列留一顆放大鏡；聚焦時展開成整列（桌面一律展開，此狀態不影響）
   const [expanded, setExpanded] = useState(false);
   const input = useRef<HTMLInputElement>(null);
-  const form = useRef<HTMLFormElement>(null);
+  const form = useRef<HTMLFormElement | null>(null);
+  // 建議清單畫在搜尋欄裡（而不是 body 底下）：沿用搜尋欄的定位樣式，手機收起時的 inert 也一併涵蓋
+  const [portal, setPortal] = useState<HTMLFormElement | null>(null);
   const isMobile = useMobile();
-  const mobile = () => isMobile;
   // 手機收起時整個搜尋欄看不見：設 inert，鍵盤 Tab 與螢幕閱讀器都不會停在透明的輸入框上
   const hidden = isMobile && !expanded;
   const collapse = () => {
-    setOpen(false);
-    setActive(-1);
     setExpanded(false);
     input.current?.blur();
   };
@@ -134,61 +144,150 @@ export function SearchBox({
         : [],
     [provider, text, items.length],
   );
-  const show = open && !!text && !!provider;
   const campus = provider?.pois[0]?.campus ?? '';
   const [recent, setRecent] = useState<Recent[]>([]);
-  // 空白時的起點：最近查詢＋常用地點
-  const showStart = open && !text && !!provider;
   const quick = useMemo(
     () => (provider ? (QUICK[campus] ?? []).map(ref => provider.getPOI(ref)).filter((p): p is POI => !!p) : []),
     [provider, campus],
   );
   const choose = (s: Suggestion) => {
-    setOpen(false);
-    setActive(-1);
     if (campus) saveRecent(campus, { ref: s.ref, label: s.label, code: s.code });
     onPick(s, text);
     input.current?.blur();
     setExpanded(false);
   };
-  const startItem = (p: { ref: string; label: string; code?: string }, key: string) => (
-    <button
-      type="button"
-      key={key}
-      className="start-chip"
-      onPointerDown={e => e.preventDefault()}
-      onClick={() => choose({ kind: 'result', ref: p.ref, label: p.label, code: p.code, detail: '' })}
-    >
-      {p.label}
-      {p.code && <small>{p.code}</small>}
-    </button>
-  );
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
+  /** Enter（沒有停在任何選項上）或按搜尋鈕；回傳 true 表示查無結果，清單要保持打開顯示說明 */
+  const submitText = () => {
     if (!text) {
       onSubmitText('');
-      return;
-    }
-    if (active >= 0 && items[active]) {
-      choose(items[active]);
-      return;
+      return false;
     }
     if (!items.length) {
       onNoResult();
-      setOpen(true);
-      return;
+      return true;
     }
     if (preferPick) choose(items[0]);
     else {
-      setOpen(false);
       onSubmitText(text);
-      if (mobile()) collapse();
+      if (isMobile) collapse();
     }
+    return false;
   };
-  const option = (i: number) => `search-option-${i}`;
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    submitText();
+  };
+
+  // 地圖會攔下 pointerdown（拖曳用），點地圖時輸入框不會失焦、清單也不會收起：在捕獲階段先讓它失焦
+  useEffect(() => {
+    const onDown = (e: PointerEvent) => {
+      const target = e.target as Node | null;
+      if (target && form.current?.contains(target)) return;
+      if (document.activeElement === input.current) input.current?.blur();
+    };
+    document.addEventListener('pointerdown', onDown, true);
+    return () => document.removeEventListener('pointerdown', onDown, true);
+  }, []);
+
+  const chip = (p: { ref: string; label: string; code?: string }, id: string) => (
+    <ListBoxItem
+      key={id}
+      id={id}
+      className="start-chip"
+      textValue={p.code ? `${p.label} ${p.code}` : p.label}
+      onAction={() => choose({ kind: 'result', ref: p.ref, label: p.label, code: p.code, detail: '' })}
+    >
+      {p.label}
+      {p.code && <small>{p.code}</small>}
+    </ListBoxItem>
+  );
+  const option = (s: Suggestion, id: string, label: string) => (
+    <ListBoxItem
+      key={id}
+      id={id}
+      className={`suggest-item${s.kind === 'classroom' ? ' is-classroom' : ''}`}
+      textValue={s.code ? `${label} ${s.code}` : label}
+      onAction={() => choose(s)}
+    >
+      <span className="suggest-main">
+        {label}
+        {s.code && <span className="suggest-code">{s.code}</span>}
+      </span>
+      {s.detail && <span className="suggest-detail">{s.detail}</span>}
+    </ListBoxItem>
+  );
+
+  let list: ReactNode = null;
+  let before: ReactNode = null;
+  let after: ReactNode = null;
+  if (!text) {
+    // 空白時的起點：最近查詢＋常用地點
+    // 區塊都帶 key：同一位置換成另一個區塊時，React 不能沿用舊的（ListBox 不允許改既有項目的 id）
+    list = [
+      !!recent.length && (
+        <ListBoxSection key="recent" id="recent" className="start-chips">
+          <Header className="start-title">{t('最近查詢', 'Recent')}</Header>
+          {recent.map((r, i) => chip(r, `recent-${i}`))}
+        </ListBoxSection>
+      ),
+      !!quick.length && (
+        <ListBoxSection key="quick" id="quick" className="start-chips">
+          <Header className="start-title">{t('常用地點', 'Popular')}</Header>
+          {quick.map(p =>
+            chip({ ref: p.ref, label: displayName(p, language).split('／')[0], code: p.code }, `quick-${p.ref}`),
+          )}
+        </ListBoxSection>
+      ),
+    ];
+    after = (
+      <p className="start-hint">
+        {t(
+          '也可以輸入單位、要辦的事（如「冷氣壞了」）或課表上的教室代碼。',
+          'You can also type an office, a task, or a room code from your timetable.',
+        )}
+      </p>
+    );
+  } else if (items.length) {
+    list = items.map((s, i) => option(s, `s-${i}-${s.kind}-${s.ref}`, nameFor(s)));
+  } else {
+    before = (
+      <div className="suggest-empty" role="note">
+        <p>
+          <strong>{t(`找不到「${text}」`, `No match for “${text}”`)}</strong>
+        </p>
+        {erpingCode(text) && (
+          <p className="suggest-erping">
+            {t(
+              `${erpingCode(text)} 開頭是二坪山校區的教室，二坪山校區的地圖尚未開放。`,
+              `${erpingCode(text)} rooms are on Erping Campus, which is not available yet.`,
+            )}
+          </p>
+        )}
+        <p>
+          {t(
+            '可以試試建築代碼（如 L1）、單位或系所名稱（如 註冊、電機），或要辦的事（如 冷氣壞了）。',
+            'Try a building code (e.g. L1), an office or department name, or what you need done.',
+          )}
+        </p>
+      </div>
+    );
+    if (near.length)
+      list = (
+        <ListBoxSection key="near" id="near" className="suggest-near">
+          <Header className="suggest-near-title">{t('相近的地點', 'Similar places')}</Header>
+          {near.map(p =>
+            option({ kind: 'result', ref: p.ref, label: p.name, code: p.code, detail: '' }, `near-${p.ref}`, p.name),
+          )}
+        </ListBoxSection>
+      );
+  }
+
   return (
     <form
-      ref={form}
+      ref={el => {
+        form.current = el;
+        setPortal(el);
+      }}
       className={`search-form${expanded ? ' is-open' : ''}`}
       inert={hidden || undefined}
       role="search"
@@ -204,6 +303,9 @@ export function SearchBox({
         type="button"
         className="search-close"
         aria-label={t('收起搜尋', 'Close search')}
+        // 清單打開時 React Aria 會把輸入框與清單以外的元素對螢幕閱讀器隱藏；
+        // 收起鈕要留著，觸控螢幕閱讀器沒有 Escape 鍵可用
+        data-react-aria-top-layer=""
         onPointerDown={e => e.preventDefault()}
         onClick={collapse}
       >
@@ -211,144 +313,103 @@ export function SearchBox({
           <path d="M15 5l-7 7 7 7" />
         </svg>
       </button>
-      <label htmlFor="campus-search" className="sr-only">
-        {t('搜尋建築、單位或要辦的事', 'Search buildings, offices or services')}
-      </label>
-      <span className="search-symbol" aria-hidden="true">
-        {searchIcon}
-      </span>
-      <input
-        ref={input}
-        id="campus-search"
-        type="search"
-        value={draft}
-        autoComplete="off"
-        maxLength={160}
-        placeholder={t('搜尋建築、單位或教室代碼', 'Search buildings, offices or room codes')}
-        role="combobox"
-        aria-expanded={show}
-        aria-controls="search-suggest"
-        aria-autocomplete="list"
-        aria-activedescendant={show && active >= 0 ? option(active) : undefined}
-        onChange={e => {
-          setDraft(e.target.value);
-          setOpen(true);
-          setActive(-1);
-        }}
-        onFocus={() => {
-          setOpen(true);
-          setExpanded(true);
-          if (campus) setRecent(readRecent(campus));
-        }}
-        onBlur={() => setTimeout(() => setOpen(false), 120)}
-        onKeyDown={e => {
-          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-            if (!items.length) return;
-            e.preventDefault();
-            setOpen(true);
-            setActive(i => (e.key === 'ArrowDown' ? (i + 1) % items.length : i <= 0 ? items.length - 1 : i - 1));
-          } else if (e.key === 'Escape') {
-            if (mobile() && !open) collapse();
-            else {
-              setOpen(false);
-              setActive(-1);
-            }
-          }
-        }}
-      />
+      {/* 螢幕閱讀器的提示（例如「有 4 個選項」）跟著介面語言，不跟瀏覽器語言 */}
+      <I18nProvider locale={language === 'en' ? 'en-US' : 'zh-TW'}>
+        <ComboBox
+          className="search-combo"
+          inputValue={draft}
+          onInputChange={setDraft}
+          selectedKey={null}
+          allowsCustomValue
+          allowsEmptyCollection
+          menuTrigger="focus"
+          // 名錄搜尋自己排序與篩選，不讓 ComboBox 再用文字篩一次
+          defaultFilter={() => true}
+          onFocus={() => {
+            setExpanded(true);
+            if (campus) setRecent(readRecent(campus));
+          }}
+        >
+          <Label className="sr-only">{t('搜尋建築、單位或要辦的事', 'Search buildings, offices or services')}</Label>
+          <span className="search-symbol" aria-hidden="true">
+            {searchIcon}
+          </span>
+          <SearchInput
+            inputRef={input}
+            placeholder={t('搜尋建築、單位或教室代碼', 'Search buildings, offices or room codes')}
+            onEnter={submitText}
+            onEscapeClosed={() => {
+              if (isMobile) collapse();
+            }}
+          />
+          {portal && (
+            // 位置交給 CSS（貼在搜尋欄下方；手機、中寬度各有規則），不用 Popover 自動算的座標：
+            // Popover 本身設成不定位的外框（.search-popover），可見的清單框是裡面的 .search-suggest
+            <Popover className="search-popover" UNSTABLE_portalContainer={portal} isNonModal>
+              <div className="search-suggest">
+                {before}
+                <ListBox
+                  className="search-listbox"
+                  aria-label={text ? t('搜尋建議', 'Suggestions') : t('快速前往', 'Quick picks')}
+                >
+                  {list}
+                </ListBox>
+                {after}
+              </div>
+            </Popover>
+          )}
+        </ComboBox>
+      </I18nProvider>
       <button type="submit" disabled={!provider} aria-label={t('搜尋', 'Search')}>
         {searchIcon}
         <span className="search-btn-text">{t('搜尋', 'Search')}</span>
       </button>
-      {showStart && (!!recent.length || !!quick.length) && (
-        <div className="search-suggest search-start" role="group" aria-label={t('快速前往', 'Quick picks')}>
-          {!!recent.length && (
-            <>
-              <p className="start-title">{t('最近查詢', 'Recent')}</p>
-              <div className="start-chips">{recent.map((r, i) => startItem(r, `r${i}`))}</div>
-            </>
-          )}
-          {!!quick.length && (
-            <>
-              <p className="start-title">{t('常用地點', 'Popular')}</p>
-              <div className="start-chips">
-                {quick.map(p =>
-                  startItem({ ref: p.ref, label: displayName(p, language).split('／')[0], code: p.code }, p.ref),
-                )}
-              </div>
-            </>
-          )}
-          <p className="start-hint">
-            {t(
-              '也可以輸入單位、要辦的事（如「冷氣壞了」）或課表上的教室代碼。',
-              'You can also type an office, a task, or a room code from your timetable.',
-            )}
-          </p>
-        </div>
-      )}
-      {show && (
-        <div id="search-suggest" className="search-suggest" role="listbox" aria-label={t('搜尋建議', 'Suggestions')}>
-          {items.map((s, i) => (
-            <div
-              key={s.ref + s.kind}
-              id={option(i)}
-              role="option"
-              aria-selected={i === active}
-              className={`suggest-item ${s.kind === 'classroom' ? 'is-classroom' : ''}`}
-              onPointerDown={e => e.preventDefault()}
-              onClick={() => choose(s)}
-              onMouseEnter={() => setActive(i)}
-            >
-              <span className="suggest-main">
-                {nameFor(s)}
-                {s.code && <span className="suggest-code">{s.code}</span>}
-              </span>
-              {s.detail && <span className="suggest-detail">{s.detail}</span>}
-            </div>
-          ))}
-          {!items.length && (
-            <div className="suggest-empty" role="note">
-              <p>
-                <strong>{t(`找不到「${text}」`, `No match for “${text}”`)}</strong>
-              </p>
-              {erpingCode(text) && (
-                <p className="suggest-erping">
-                  {t(
-                    `${erpingCode(text)} 開頭是二坪山校區的教室，二坪山校區的地圖尚未開放。`,
-                    `${erpingCode(text)} rooms are on Erping Campus, which is not available yet.`,
-                  )}
-                </p>
-              )}
-              <p>
-                {t(
-                  '可以試試建築代碼（如 L1）、單位或系所名稱（如 註冊、電機），或要辦的事（如 冷氣壞了）。',
-                  'Try a building code (e.g. L1), an office or department name, or what you need done.',
-                )}
-              </p>
-              {!!near.length && (
-                <>
-                  <p className="suggest-near-title">{t('相近的地點', 'Similar places')}</p>
-                  {near.map(p => (
-                    <div
-                      key={p.ref}
-                      role="option"
-                      aria-selected={false}
-                      className="suggest-item"
-                      onPointerDown={e => e.preventDefault()}
-                      onClick={() => choose({ kind: 'result', ref: p.ref, label: p.name, code: p.code, detail: '' })}
-                    >
-                      <span className="suggest-main">
-                        {p.name}
-                        {p.code && <span className="suggest-code">{p.code}</span>}
-                      </span>
-                    </div>
-                  ))}
-                </>
-              )}
-            </div>
-          )}
-        </div>
-      )}
     </form>
+  );
+}
+
+/**
+ * 輸入框：ComboBox 先處理按鍵（停在選項上按 Enter → 該選項的 onAction），這裡再補兩件事：
+ * Enter 沒有停在任何選項上 → 送出文字搜尋；Escape 在清單已關時 → 手機收起搜尋欄。
+ */
+function SearchInput({
+  inputRef,
+  placeholder,
+  onEnter,
+  onEscapeClosed,
+}: {
+  inputRef: Ref<HTMLInputElement>;
+  placeholder: string;
+  onEnter: () => boolean;
+  onEscapeClosed: () => void;
+}) {
+  const state = useContext(ComboBoxStateContext);
+  // ComboBox 處理完 Enter 會清掉目前選項，所以在捕獲階段（ComboBox 之前）先記下按鍵當下有沒有停在選項上
+  const onOption = useRef(false);
+  const onKeyDownCapture = () => {
+    onOption.current = !!state?.isOpen && state.selectionManager.focusedKey != null;
+  };
+  const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (!state) return;
+    if (e.key === 'Enter') {
+      if (onOption.current) return;
+      e.preventDefault();
+      // 查無結果：清單留著顯示「可以怎麼查」
+      if (onEnter()) state.open(null, 'manual');
+    } else if (e.key === 'Escape' && !state.isOpen) {
+      onEscapeClosed();
+    }
+  };
+  return (
+    <Input
+      ref={inputRef}
+      id="campus-search"
+      type="search"
+      autoComplete="off"
+      maxLength={160}
+      placeholder={placeholder}
+      onKeyDownCapture={onKeyDownCapture}
+      onKeyDown={onKeyDown}
+    />
   );
 }

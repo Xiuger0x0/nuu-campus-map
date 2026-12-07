@@ -117,6 +117,53 @@ test.describe('詳情與搜尋的互動', () => {
   });
 });
 
+// 搜尋改用 React Aria ComboBox（U9 與鍵盤操作）
+test.describe('搜尋建議', () => {
+  async function openSearchBox(page: Page) {
+    const trigger = page.locator('.search-trigger');
+    if (await trigger.isVisible()) await trigger.click();
+    else await page.locator('#campus-search').click();
+    return page.getByRole('combobox', { name: /搜尋/ });
+  }
+
+  test('方向鍵移到第二筆、Enter 開啟那一筆；Escape 只關清單不清字', async ({ page }) => {
+    await page.goto('/?campus=bajia&view=map');
+    const box = await openSearchBox(page);
+    await box.fill('圖');
+    await expect(page.getByRole('listbox')).toBeVisible();
+    await box.press('ArrowDown');
+    await box.press('Escape');
+    await expect(page.getByRole('listbox')).toBeHidden();
+    await expect(box).toHaveValue('圖');
+    await box.press('ArrowDown');
+    await box.press('ArrowDown');
+    const option = page.locator(`#${await box.getAttribute('aria-activedescendant')}`);
+    // 選項 id 形如 s-1-result-BJ-BUS-2，最後是地點代碼
+    const ref = (await option.getAttribute('data-key'))!.split('-').slice(3).join('-');
+    await box.press('Enter');
+    await expect(page).toHaveURL(new RegExp(`poi=${ref}`));
+  });
+
+  test('空白時列出常用地點，可用方向鍵選', async ({ page }) => {
+    await page.goto('/?campus=bajia&view=map');
+    await openSearchBox(page);
+    await expect(page.getByRole('option').first()).toBeVisible();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/poi=/);
+  });
+
+  test('U9 點地圖空白處，建議清單收起', async ({ page }, info) => {
+    test.skip(info.project.name === 'mobile', '手機展開搜尋時地圖被遮罩蓋住，點遮罩即收起');
+    await page.goto('/?campus=bajia&view=map');
+    const box = await openSearchBox(page);
+    await box.fill('圖');
+    await expect(page.getByRole('listbox')).toBeVisible();
+    await page.locator('.illustration-stage').click({ position: { x: 8, y: 300 } });
+    await expect(page.getByRole('listbox')).toBeHidden();
+  });
+});
+
 // UI 瑕疵盤點 CSS 組的回歸測試
 test.describe('版面', () => {
   test('U20 桌面清單的詳情：內容再長，動作列也在畫面內', async ({ page }, info) => {

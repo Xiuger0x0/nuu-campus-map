@@ -25,11 +25,13 @@
     "proj4": "2.22.0",
     "qrcode": "1.5.4",
     "react": "19.3.0",
+    "react-aria-components": "1.23.0",
     "react-dom": "19.3.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.65.2",
+    "@react-aria/optimize-locales-plugin": "2.1.1",
     "@types/node": "22.20.2",
     "@types/qrcode": "1.5.5",
     "@types/react": "19.3.0",

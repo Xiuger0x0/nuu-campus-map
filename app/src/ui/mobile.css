@@ -481,7 +481,14 @@
   font-weight: 600;
   color: var(--green-text);
 }
-.app-frame .search-form .start-chip:focus-visible {
+.start-chips .start-title {
+  flex-basis: 100%;
+  margin-bottom: 0;
+}
+.app-frame .search-form .start-chip {
+  outline: none;
+}
+.app-frame .search-form .start-chip[data-focused] {
   background: color-mix(in srgb, var(--green) 10%, #fff);
   border-color: color-mix(in srgb, var(--green) 30%, transparent);
 }

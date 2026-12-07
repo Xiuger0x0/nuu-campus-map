@@ -704,7 +704,26 @@
   border-radius: 10px;
   cursor: pointer;
 }
-.suggest-item[aria-selected='true'] {
+/* React Aria 的 ComboBox：外層不影響搜尋欄的 flex 排版；鍵盤停住的選項以 data-focused 標示 */
+.search-combo {
+  display: contents;
+}
+/* Popover 會寫入自動計算的 left／top；設成 static 讓它們失效，清單框 .search-suggest 仍以搜尋欄定位 */
+.search-popover {
+  position: static !important;
+}
+/* 焦點環畫在整條搜尋欄外（mobile.css U12），輸入框本身不再畫方框 */
+.app-frame .search-form input {
+  outline: none;
+}
+.search-listbox {
+  outline: none;
+}
+.suggest-item {
+  cursor: pointer;
+  outline: none;
+}
+.suggest-item[data-focused] {
   background: color-mix(in srgb, var(--green) 10%, var(--surface));
 }
 @media (hover: hover) {
@@ -723,7 +742,8 @@
 .suggest-code {
   font-size: 11.5px;
   font-weight: 600;
-  color: var(--green-text);
+  /* 加深一些：選項被鍵盤停住時底色較深，原本的綠只有 4.2:1 */
+  color: color-mix(in srgb, var(--green-text) 80%, #000);
   background: color-mix(in srgb, var(--green) 12%, transparent);
   border-radius: 6px;
   padding: 1px 6px;
