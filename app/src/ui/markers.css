@@ -16,11 +16,13 @@
   font-weight: 700;
   box-shadow: 0 1px 4px #20372a44;
 }
-.illustration-anchor:hover .anchor-bubble span {
-  color: #3f715b;
-  box-shadow:
-    0 0 0 2px #3f715b55,
-    0 1px 4px #20372a44;
+@media (hover: hover) {
+  .illustration-anchor:hover .anchor-bubble span {
+    color: #3f715b;
+    box-shadow:
+      0 0 0 2px #3f715b55,
+      0 1px 4px #20372a44;
+  }
 }
 .illustration-anchor:is(.is-selected, :focus-visible) .anchor-bubble span {
   background: #3f715b;
@@ -91,9 +93,11 @@
   fill: #fff;
   font-weight: 800;
 }
-.facility-icon:hover .facility-dot {
-  stroke: #3f715b;
-  stroke-width: 2;
+@media (hover: hover) {
+  .facility-icon:hover .facility-dot {
+    stroke: #3f715b;
+    stroke-width: 2;
+  }
 }
 .facility-icon:focus-visible {
   outline: none;
@@ -201,9 +205,11 @@
 .facility-icon.is-bus.is-boarding .facility-glyph {
   color: #fff;
 }
-.facility-icon.is-bus.is-boarding:hover .facility-dot {
-  stroke: #fff;
-  stroke-width: 2.5;
+@media (hover: hover) {
+  .facility-icon.is-bus.is-boarding:hover .facility-dot {
+    stroke: #fff;
+    stroke-width: 2.5;
+  }
 }
 /* 停車場（位置為插畫示意）：藍色 P */
 .facility-icon.is-parking .facility-glyph {
@@ -279,9 +285,11 @@
   font-weight: 800;
   letter-spacing: 0.02em;
 }
-.illustration-anchor.is-pin:hover .pin-body {
-  stroke: #3f715b;
-  stroke-width: 2;
+@media (hover: hover) {
+  .illustration-anchor.is-pin:hover .pin-body {
+    stroke: #3f715b;
+    stroke-width: 2;
+  }
 }
 .illustration-anchor.is-pin:focus-visible .pin-body {
   stroke: #1d6fd8;

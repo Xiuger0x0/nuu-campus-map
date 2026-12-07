@@ -203,8 +203,10 @@
 .map-source-details summary::-webkit-details-marker {
   display: none;
 }
-.map-source-details summary:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .map-source-details summary:hover {
+    text-decoration: underline;
+  }
 }
 .map-source-panel {
   position: absolute;
@@ -702,9 +704,13 @@
   border-radius: 10px;
   cursor: pointer;
 }
-.suggest-item[aria-selected='true'],
-.suggest-item:hover {
+.suggest-item[aria-selected='true'] {
   background: color-mix(in srgb, var(--green) 10%, var(--surface));
+}
+@media (hover: hover) {
+  .suggest-item:hover {
+    background: color-mix(in srgb, var(--green) 10%, var(--surface));
+  }
 }
 .suggest-main {
   display: flex;
@@ -892,9 +898,11 @@
   font-weight: 600;
   cursor: pointer;
 }
-.share-button:hover {
-  border-color: var(--green);
-  color: var(--green);
+@media (hover: hover) {
+  .share-button:hover {
+    border-color: var(--green);
+    color: var(--green);
+  }
 }
 .share-button[data-copied='true'] {
   background: var(--green);
@@ -1235,8 +1243,10 @@
   color: var(--green);
   cursor: pointer;
 }
-.immersive .illustration-controls button:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--green) 10%, transparent);
+@media (hover: hover) {
+  .immersive .illustration-controls button:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--green) 10%, transparent);
+  }
 }
 .immersive .illustration-controls button:disabled {
   opacity: 0.35;
@@ -1634,8 +1644,10 @@
   cursor: pointer;
   transition: color 0.15s;
 }
-.campus-toggle button:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .campus-toggle button:hover {
+    color: var(--text);
+  }
 }
 .campus-toggle button[aria-pressed='true'] {
   color: var(--green);
@@ -1716,8 +1728,10 @@
     background 0.15s,
     color 0.15s;
 }
-.view-toggle button:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .view-toggle button:hover {
+    color: var(--text);
+  }
 }
 .view-toggle button[aria-pressed='true'] {
   background: var(--green);
@@ -2207,8 +2221,10 @@
   line-height: 1;
   cursor: pointer;
 }
-.arrival-close:hover {
-  background: var(--green-soft);
+@media (hover: hover) {
+  .arrival-close:hover {
+    background: var(--green-soft);
+  }
 }
 .arrival-next {
   margin: 10px 0 0;

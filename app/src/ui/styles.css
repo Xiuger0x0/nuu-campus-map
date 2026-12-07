@@ -69,8 +69,10 @@ button {
   background: var(--raised);
   border-radius: 8px;
 }
-button:hover:not(:disabled) {
-  background: var(--hover);
+@media (hover: hover) {
+  button:hover:not(:disabled) {
+    background: var(--hover);
+  }
 }
 button:focus-visible,
 a:focus-visible,
@@ -261,9 +263,11 @@ ol {
   display: flex;
   gap: 22px;
 }
-.search-form button:hover:not(:disabled) {
-  filter: brightness(1.1);
-  background: var(--green);
+@media (hover: hover) {
+  .search-form button:hover:not(:disabled) {
+    filter: brightness(1.1);
+    background: var(--green);
+  }
 }
 :root[data-theme='light'] .search-form button {
   color: #fff;
@@ -1241,7 +1245,11 @@ ol {
   letter-spacing: 0.3px;
 }
 .code-chip {
-  font: 12px/1 monospace;
+  /* 與清單卡片的 .code-tag 同字體（中文 Windows 的 monospace 會落到細明體類的襯線字） */
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
   background: var(--raised);
   border: 1px solid var(--line);

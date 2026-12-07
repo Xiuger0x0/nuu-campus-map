@@ -116,3 +116,20 @@ test.describe('詳情與搜尋的互動', () => {
     await expect(page.locator('form.search-form')).toHaveAttribute('inert', '');
   });
 });
+
+// UI 瑕疵盤點 CSS 組的回歸測試
+test.describe('版面', () => {
+  test('U20 桌面清單的詳情：內容再長，動作列也在畫面內', async ({ page }, info) => {
+    test.skip(info.project.name === 'mobile', '手機的詳情是抽屜');
+    await page.goto('/?campus=bajia&view=list&poi=BJ-A1');
+    await expect(page.getByRole('button', { name: /複製.*連結/ })).toBeInViewport();
+  });
+
+  test('U10 英文介面的 Logo 不換行', async ({ page }) => {
+    await page.goto('/?campus=bajia&view=map');
+    await page.locator('.language-toggle').click();
+    await expect(page.locator('html')).toHaveAttribute('lang', /^en/);
+    const height = await page.locator('.wordmark').evaluate(el => el.getBoundingClientRect().height);
+    expect(height).toBeLessThan(48);
+  });
+});
