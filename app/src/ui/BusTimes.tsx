@@ -3,7 +3,7 @@ import { departuresAt, isWeekend, minutesUntil, upcomingDepartures } from '../da
 import type { Timetable } from '../data/timetable';
 import { BUS_LIVE_ENABLED, DIRECTION_LABEL, fetchLive, liveLabel, summarizeLive } from '../data/busLive';
 import type { LiveResult } from '../data/busLive';
-import { Button } from '@heroui/react';
+import { Button, Chip, Table } from '@heroui/react';
 import { useLanguage } from './i18n';
 import { MoreSection } from './MoreSection';
 
@@ -73,9 +73,9 @@ export function BusTimes({
     <section className="bus-times" aria-label={t('發車時間', 'Departures')}>
       <h3>
         {t('下一班', 'Next departures')}
-        <span className="bus-badge">
+        <Chip size="sm" className="bus-badge">
           {stopRef === timetable.baseStop ? t('表定', 'Scheduled') : t('表定・圓環站時刻', 'Scheduled · roundabout')}
-        </span>
+        </Chip>
       </h3>
       {next.length ? (
         <ol className="bus-next">
@@ -102,7 +102,9 @@ export function BusTimes({
       )}
       {has5815 && live && (
         <div className="bus-live" aria-live="polite">
-          <span className="bus-badge is-live">{t('5815 即時', '5815 live')}</span>
+          <Chip size="sm" color="success" className="bus-badge">
+            {t('5815 即時', '5815 live')}
+          </Chip>
           {!live.ok ? (
             <span className="bus-live-off">{t('暫時無法取得', 'Unavailable')}</span>
           ) : (
@@ -157,27 +159,29 @@ export function BusTimesMore({
         level={4}
         title={t(`完整時刻表（${all.length} 班）`, `Full timetable (${all.length})`)}
       >
-        <table>
-          <thead>
-            <tr>
-              <th>{t('發車', 'Time')}</th>
-              <th>{t('班別', 'Service')}</th>
-              <th>{t('目的地', 'To')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {all.map(d => (
-              <tr key={d.time + d.kind} className={`bus-kind-${d.kind}`}>
-                <td>{d.time}</td>
-                <td>{kindName(d.kind)}</td>
-                <td>
-                  {d.to}
-                  {(d.via || d.note) && <small>{[d.via, d.note].filter(Boolean).join('；')}</small>}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <Table className="bus-table">
+          <Table.ScrollContainer>
+            <Table.Content aria-label={t('完整時刻表', 'Full timetable')}>
+              <Table.Header>
+                <Table.Column isRowHeader>{t('發車', 'Time')}</Table.Column>
+                <Table.Column>{t('班別', 'Service')}</Table.Column>
+                <Table.Column>{t('目的地', 'To')}</Table.Column>
+              </Table.Header>
+              <Table.Body>
+                {all.map(d => (
+                  <Table.Row key={d.time + d.kind} id={d.time + d.kind}>
+                    <Table.Cell>{d.time}</Table.Cell>
+                    <Table.Cell>{kindName(d.kind)}</Table.Cell>
+                    <Table.Cell>
+                      {d.to}
+                      {(d.via || d.note) && <small>{[d.via, d.note].filter(Boolean).join('；')}</small>}
+                    </Table.Cell>
+                  </Table.Row>
+                ))}
+              </Table.Body>
+            </Table.Content>
+          </Table.ScrollContainer>
+        </Table>
         <ul className="bus-notes">
           {timetable.notes.map(n => (
             <li key={n}>{n}</li>

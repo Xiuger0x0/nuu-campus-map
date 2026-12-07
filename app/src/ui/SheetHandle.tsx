@@ -42,7 +42,7 @@ export function SheetHandle({
   };
   return (
     <div
-      className="sheet-handle"
+      className="sheet-handle sheet__handle"
       role="button"
       tabIndex={0}
       aria-label={level === 2 ? t('收合地點詳情', 'Collapse details') : t('展開地點詳情', 'Expand details')}
@@ -83,7 +83,7 @@ export function SheetHandle({
         }
       }}
     >
-      <span aria-hidden="true" />
+      <span className="sheet__handle-bar" aria-hidden="true" />
     </div>
   );
 }

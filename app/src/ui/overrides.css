@@ -118,6 +118,32 @@
   margin: 0 0 4px;
 }
 
+/* 地點詳情面板：位置與抽屜高度沿用原本的版面，外觀用 HeroUI 的 surface（同 Card） */
+.detail-panel {
+  border-radius: min(32px, var(--radius-3xl));
+  background: var(--surface);
+  box-shadow: var(--surface-shadow);
+}
+/* 浮在地圖上時用彈出層的陰影 */
+.immersive .detail-panel {
+  box-shadow: var(--overlay-shadow);
+}
+/* 詳情裡的提示（Alert）與上下內容的間距 */
+.pick-note,
+.match-callout {
+  margin-top: 12px;
+}
+/* 完整時刻表（Table）：經由站與附註換行顯示 */
+.bus-table small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+/* 抽屜拉把（Sheet 的拉把外觀）只在手機出現 */
+.sheet-handle {
+  display: none;
+}
+
 /* 桌面搜尋欄一直展開：不顯示手機的搜尋入口與返回鈕 */
 .search-trigger,
 .search-close {
@@ -132,6 +158,9 @@
 }
 
 @media (max-width: 720px) {
+  .sheet-handle {
+    display: flex;
+  }
   /* 手機展開的搜尋列蓋在頂部列上：要有底色，下面的 Logo 才不會透出來 */
   .search-form {
     border-radius: 22px;

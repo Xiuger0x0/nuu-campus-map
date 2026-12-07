@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Button, CloseButton } from '@heroui/react';
+import { Alert, Button, Chip, CloseButton } from '@heroui/react';
 import { CodeChip } from './CodeChip';
 import { MoreSection } from './MoreSection';
 import type { RefObject } from 'react';
@@ -124,19 +124,24 @@ export function PlaceDetail({
             </p>
           )}
         </div>
-        {pickNote && <p className="pick-note">{pickNote}</p>}
+        {pickNote && (
+          <Alert status="warning" className="pick-note">
+            <Alert.Content>
+              <Alert.Description>{pickNote}</Alert.Description>
+            </Alert.Content>
+          </Alert>
+        )}
         {!!result?.matchedServices.length && (
-          <div className="match-callout">
-            <span>{t('您要找的業務', 'Matching service')}</span>
-            {result.matchedServices.map(s => (
-              <strong key={s.unit}>
-                {unitLabel(s.unit)}{' '}
-                <small>
-                  {t('位於', 'Floor')} {s.floor}
-                </small>
-              </strong>
-            ))}
-          </div>
+          <Alert status="accent" className="match-callout">
+            <Alert.Content>
+              <Alert.Title>{t('您要找的業務', 'Matching service')}</Alert.Title>
+              {result.matchedServices.map(s => (
+                <Alert.Description key={s.unit}>
+                  <strong>{unitLabel(s.unit)}</strong> {t('位於', 'Floor')} {s.floor}
+                </Alert.Description>
+              ))}
+            </Alert.Content>
+          </Alert>
         )}
         {alightNote && timetable ? (
           <AlightOnly
@@ -311,7 +316,9 @@ function PlaceHero({
     return (
       <figure className="place-hero is-photo">
         <img src={`${base}${photo.image}`} alt={photo.alt} loading="lazy" />
-        <figcaption>{t('實景照片', 'Photo')}</figcaption>
+        <figcaption>
+          <Chip size="sm">{t('實景照片', 'Photo')}</Chip>
+        </figcaption>
       </figure>
     );
   const anchor = illustration?.anchors.find(a => a.ref === focusRef);
@@ -333,7 +340,9 @@ function PlaceHero({
         <image href={`${base}${illustration.image}`} width={W} height={H} />
         <circle cx={anchor.x * W} cy={anchor.y * H} r={7} className="place-hero-pin" />
       </svg>
-      <figcaption>{t('插畫示意・實景照片待補', 'Illustration · photo pending')}</figcaption>
+      <figcaption>
+        <Chip size="sm">{t('插畫示意・實景照片待補', 'Illustration · photo pending')}</Chip>
+      </figcaption>
     </figure>
   );
 }

@@ -55,6 +55,9 @@
 @import '@heroui/styles/components/popover.css' layer(components);
 @import '@heroui/styles/components/disclosure.css' layer(components);
 @import '@heroui/styles/components/card.css' layer(components);
+@import '@heroui/styles/components/table.css' layer(components);
+@import '@heroui/styles/components/alert.css' layer(components);
+@import '@heroui/styles/components/sheet.css' layer(components);
 @import '@heroui/styles/components/label.css' layer(components);
 @import '@heroui/styles/components/description.css' layer(components);
 @import '@heroui/styles/components/header.css' layer(components);

@@ -61,12 +61,6 @@
   box-shadow: var(--glass-shadow);
 }
 @media (min-width: 721px) {
-  .immersive .detail-panel.is-floating {
-    background: var(--glass-strong);
-    -webkit-backdrop-filter: var(--glass-blur);
-    backdrop-filter: var(--glass-blur);
-    border-color: var(--glass-border);
-  }
   .immersive .detail-panel.is-floating::before {
     background: rgba(252, 252, 246, 0.92);
   }
@@ -219,17 +213,6 @@
     height: 22px;
     touch-action: none;
     cursor: grab;
-  }
-  .sheet-handle span {
-    width: 40px;
-    height: 5px;
-    border-radius: 3px;
-    background: rgba(32, 55, 42, 0.24);
-  }
-  .sheet-handle:focus-visible {
-    outline: 2px solid var(--green);
-    outline-offset: -4px;
-    border-radius: 12px;
   }
   .place-body {
     padding-top: 0;

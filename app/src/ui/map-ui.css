@@ -270,15 +270,6 @@
 /* Popover 會寫入自動計算的 left／top；設成 static 讓它們失效，清單框 .search-suggest 仍以搜尋欄定位 */
 /* 焦點環畫在整條搜尋欄外（mobile.css U12），輸入框本身不再畫方框 */
 /* 選取提醒與精簡摘要 */
-.pick-note {
-  margin: 10px 0 0;
-  padding: 8px 10px;
-  border-radius: 10px;
-  background: #f6ecd8;
-  color: #7a4f12;
-  font-size: 13px;
-  line-height: 1.55;
-}
 .detail-summary {
   display: none;
 }
@@ -392,12 +383,6 @@
   position: absolute;
   left: 10px;
   bottom: 8px;
-  padding: 2px 8px;
-  border-radius: 10px;
-  background: #fffef9e8;
-  color: #4d6b58;
-  font-size: 11px;
-  line-height: 16px;
 }
 .place-hero-pin {
   fill: #d8402f;
@@ -452,13 +437,6 @@
 }
 .place-facts dd {
   margin: 0;
-}
-.place-body .pick-note {
-  margin: 10px 0 0;
-}
-.place-body .match-callout {
-  margin: 12px 0 0;
-  padding: 10px 12px;
 }
 .place-body .floor-section {
   margin-top: 8px;
@@ -533,7 +511,6 @@
     right: auto;
     bottom: auto;
     overflow: visible;
-    box-shadow: 0 10px 36px #20372a2e;
   }
   .immersive .detail-panel.is-floating .place-actions {
     border-radius: 0 0 19px 19px;
@@ -973,14 +950,6 @@
   margin: 0 0 8px;
   font-size: 14px;
 }
-.bus-badge {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 1px 8px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  color: var(--muted);
-}
 .bus-next {
   list-style: none;
   margin: 0;
@@ -1032,36 +1001,6 @@
   margin-top: 8px;
   font-size: 12.5px;
 }
-.bus-full table {
-  width: 100%;
-  margin-top: 8px;
-  border-collapse: collapse;
-  font-size: 12.5px;
-}
-.bus-full th,
-.bus-full td {
-  padding: 5px 4px;
-  text-align: left;
-  vertical-align: top;
-  border-bottom: 1px solid var(--line);
-}
-.bus-full th {
-  font-weight: 600;
-  color: var(--muted);
-}
-.bus-full td:first-child {
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.bus-full td small {
-  display: block;
-  color: var(--muted);
-  font-size: 11px;
-}
-.bus-full tr[class*='bus-kind-5815'] td:nth-child(2) {
-  color: var(--green-text);
-}
 .bus-notes {
   margin: 8px 0 0;
   padding-left: 18px;
@@ -1081,11 +1020,6 @@
   gap: 8px;
   margin: 0 0 8px;
   font-size: 14px;
-}
-.bus-badge.is-live {
-  color: #fff;
-  background: var(--green);
-  border-color: var(--green);
 }
 /* 站牌詳情收斂：下一班單行、5815 即時一行一方向；說明與完整時刻表移到「其他資訊」 */
 .bus-next li {
@@ -1133,10 +1067,6 @@
 .bus-live-off {
   font-size: 12.5px;
   color: var(--muted);
-}
-.bus-live .bus-badge {
-  flex: none;
-  margin-top: 1px;
 }
 .bus-more .bus-full {
   margin: 6px 0;

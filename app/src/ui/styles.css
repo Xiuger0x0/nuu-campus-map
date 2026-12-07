@@ -250,9 +250,6 @@ ol {
   margin-top: 53px;
   max-height: calc(100vh - 40px);
   overflow-y: auto;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
   scrollbar-width: thin;
   scrollbar-color: var(--line) transparent;
 }
@@ -308,27 +305,6 @@ ol {
   box-shadow:
     12px 0 var(--green-soft),
     -12px 0 var(--green-soft);
-}
-.match-callout {
-  padding: 15px 20px;
-  margin: 0 24px 22px;
-  border-left: 3px solid var(--green);
-  background: var(--green-soft);
-}
-.match-callout > span {
-  display: block;
-  font-size: 12px;
-  color: var(--muted);
-  margin-bottom: 8px;
-}
-.match-callout strong {
-  color: var(--green-text);
-  display: block;
-}
-.match-callout small {
-  font-weight: 400;
-  font-size: 14px;
-  margin-left: 12px;
 }
 .directory-intro {
   padding: 32px 27px 36px;
@@ -775,10 +751,6 @@ ol {
 .map-workspace .results-heading {
   display: none;
 }
-.detail-panel {
-  border-radius: 20px;
-  border-color: var(--line);
-}
 .directory-intro {
   background: var(--surface);
 }
@@ -1035,10 +1007,6 @@ ol {
   width: 340px;
   max-height: none;
   margin: 0;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: var(--surface);
-  box-shadow: 0 12px 42px #243c271a;
   overflow-y: auto;
 }
 .immersive .detail-panel:has(.directory-intro) {
@@ -1092,7 +1060,6 @@ ol {
     width: auto;
     height: 38dvh;
     max-height: 38dvh;
-    border-radius: 20px;
     overscroll-behavior: contain;
   }
   .immersive .detail-panel .floor-list {
