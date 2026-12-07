@@ -382,9 +382,6 @@
 
 /* ---------- 第二批：內容收斂 ---------- */
 /* 搜尋框空白時：最近查詢＋常用地點 */
-.search-start {
-  padding: 10px 12px 12px;
-}
 .start-title {
   margin: 4px 2px 6px;
   font-size: 12px;
