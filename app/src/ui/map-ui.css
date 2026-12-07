@@ -1,7 +1,4 @@
 /* 地圖浮層：左右對稱的校區／搜尋、獨立圖層列與可收合操作。 */
-.categories button svg {
-  flex-shrink: 0;
-}
 .immersive .find-section {
   position: static;
   width: auto;
@@ -168,11 +165,6 @@
   .immersive.has-selection .map-credits {
     display: none;
   }
-}
-
-.categories .category-label {
-  font-size: inherit;
-  color: inherit;
 }
 /* 只鎖住畫布的原生選取/拖圖，不阻擋搜尋或詳情文字複製。 */
 .illustration-stage,
@@ -961,30 +953,6 @@
   flex: 1 1 420px;
   min-width: 0;
 }
-.app-frame:not(.immersive) .find-row .categories {
-  display: flex;
-  gap: 6px;
-  flex-wrap: nowrap;
-  flex: 0 0 auto;
-}
-.app-frame:not(.immersive) .find-row .categories button {
-  min-height: 44px;
-  padding: 0 14px;
-  border-radius: 22px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--muted);
-  font-size: 13px;
-  white-space: nowrap;
-}
-.app-frame:not(.immersive) .find-row .categories button[aria-pressed='true'] {
-  background: var(--green);
-  border-color: var(--green);
-  color: #fff;
-}
-.app-frame:not(.immersive) .find-row .categories button[aria-pressed='true'] svg {
-  color: #fff;
-}
 .app-frame:not(.immersive) .results-heading {
   margin-top: 22px;
 }
@@ -1039,32 +1007,12 @@
   .app-frame:not(.immersive) .find-row > :first-child {
     flex-basis: 100%;
   }
-  .app-frame:not(.immersive) .find-row .categories {
-    width: 100%;
-    overflow-x: auto;
-  }
-  .app-frame:not(.immersive) .find-row .categories button {
-    flex: 1 0 auto;
-    padding: 0 12px;
-  }
   .list-groups .result-grid,
   .app-frame:not(.immersive) .result-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 /* 手機清單：篩選鈕顯示文字（舊規則在窄螢幕把按鈕內文字藏起來，只剩圖示難以辨認） */
-@media (max-width: 720px) {
-  .app-frame:not(.immersive) .find-row .categories button span.category-label {
-    display: inline;
-    font-size: 12px;
-    color: inherit;
-    margin: 0;
-  }
-  .app-frame:not(.immersive) .find-row .categories button {
-    gap: 5px;
-    font-size: 12px;
-  }
-}
 
 /* 2026-11-11 清單模式頂部與地圖模式一致：拿掉標語（保留給螢幕閱讀器），校區只在標誌旁的切換鈕出現一次 */
 .campus-label {
@@ -1143,21 +1091,6 @@
   }
 }
 /* 手機清單：四個篩選鈕等寬排一列（不需橫向捲動），圖示省略 */
-@media (max-width: 720px) {
-  .app-frame:not(.immersive) .find-row .categories {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    overflow: visible;
-  }
-  .app-frame:not(.immersive) .find-row .categories button {
-    padding: 0 4px;
-    justify-content: center;
-    min-height: 40px;
-  }
-  .app-frame:not(.immersive) .find-row .categories button svg {
-    display: none;
-  }
-}
 
 /* 2026-11-11 校區切換改為頂部列中的「八甲 / 二坪」文字切換：目前校區綠色粗體＋底線，另一個淡色；排在校名後面（不再絕對定位，英文校名較長也不重疊） */
 .topbar-start {
@@ -1166,65 +1099,6 @@
   gap: 22px;
   min-width: 0;
   pointer-events: auto;
-}
-.campus-toggle {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-  font-size: 15px;
-  line-height: 1;
-}
-.campus-toggle > span {
-  color: var(--line);
-  font-weight: 300;
-  font-size: 17px;
-}
-.campus-toggle button {
-  position: relative;
-  border: 0;
-  background: transparent;
-  padding: 8px 2px;
-  font: inherit;
-  font-weight: 500;
-  color: var(--muted);
-  cursor: pointer;
-  transition: color 0.15s;
-}
-@media (hover: hover) {
-  .campus-toggle button:hover {
-    color: var(--text);
-  }
-}
-.campus-toggle button[aria-pressed='true'] {
-  color: var(--green);
-  font-weight: 750;
-  cursor: default;
-}
-.campus-toggle button::after {
-  content: '';
-  position: absolute;
-  left: 2px;
-  right: 2px;
-  bottom: 1px;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--green);
-  transform: scaleX(0);
-  transition: transform 0.2s ease;
-}
-.campus-toggle button[aria-pressed='true']::after {
-  transform: scaleX(1);
-}
-.campus-toggle button:focus-visible {
-  outline: 2px solid var(--green);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .campus-toggle button::after {
-    transition: none;
-  }
 }
 /* 原本放校區切換的區塊只剩給螢幕閱讀器的標題 */
 .section-intro {
@@ -1238,9 +1112,6 @@
 @media (max-width: 720px) {
   .topbar-start {
     gap: 14px;
-  }
-  .campus-toggle {
-    font-size: 14px;
   }
 }
 
@@ -1308,12 +1179,6 @@
   flex-wrap: nowrap;
   gap: 10px;
 }
-.app-frame:not(.immersive) .find-row .categories button {
-  height: 44px;
-  box-sizing: border-box;
-  gap: 6px;
-  align-items: center;
-}
 .app-frame:not(.immersive) .workspace {
   flex: 1 1 auto;
   min-height: 0;
@@ -1335,14 +1200,6 @@
   padding: 10px calc(var(--gutter) + var(--list-scrollbar, 0px)) 10px var(--gutter);
   background: var(--bg);
 }
-@media (max-width: 1100px) {
-  .app-frame:not(.immersive) .find-row .categories .category-label {
-    font-size: 12px;
-  }
-  .app-frame:not(.immersive) .find-row .categories button {
-    padding: 0 11px;
-  }
-}
 @media (max-width: 720px) {
   .app-frame:not(.immersive) {
     --gutter: 16px;
@@ -1353,10 +1210,6 @@
   .app-frame:not(.immersive) .find-row {
     flex-wrap: wrap;
     gap: 8px;
-  }
-  .app-frame:not(.immersive) .find-row .categories button {
-    height: 38px;
-    min-height: 38px;
   }
   .app-frame:not(.immersive) .workspace {
     padding-bottom: 16px;
@@ -1386,9 +1239,6 @@
   display: flex;
   justify-content: flex-start;
 }
-.list-mode .find-row .categories {
-  flex: none;
-}
 @media (max-width: 720px) {
   .app-frame.list-mode .topbar {
     height: 108px;
@@ -1397,9 +1247,6 @@
   }
   .app-frame.list-mode .find-section {
     padding: 8px var(--gutter);
-  }
-  .list-mode .find-row .categories {
-    width: 100%;
   }
 }
 @media (min-width: 721px) and (max-width: 1000px) {

@@ -114,7 +114,122 @@
   margin-top: 10px;
 }
 
+/* 校區切換（ToggleButtonGroup 單選）：文字鈕，目前校區綠色粗體＋底線 */
+.campus-toggle {
+  flex: none;
+  gap: 6px;
+  font-size: 15px;
+  line-height: 1;
+}
+.campus-toggle .toggle-button {
+  position: relative;
+  height: auto;
+  padding: 8px 2px;
+  border-radius: 6px;
+  font-size: inherit;
+  line-height: 1;
+  font-weight: 500;
+  --toggle-button-bg: transparent;
+  --toggle-button-bg-hover: transparent;
+  --toggle-button-bg-pressed: transparent;
+  --toggle-button-bg-selected: transparent;
+  --toggle-button-bg-selected-hover: transparent;
+  --toggle-button-bg-selected-pressed: transparent;
+  --toggle-button-fg: var(--muted);
+  --toggle-button-fg-selected: var(--accent);
+}
+.campus-toggle .toggle-button[data-selected] {
+  font-weight: 750;
+}
+@media (hover: hover) {
+  .campus-toggle .toggle-button:not([data-selected]):hover {
+    color: var(--text);
+  }
+}
+.campus-toggle .toggle-button::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 1px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+.campus-toggle .toggle-button[data-selected]::after {
+  transform: scaleX(1);
+}
+.campus-separator {
+  color: var(--line);
+  font-size: 17px;
+  font-weight: 300;
+}
+
+/* 清單的分類篩選（ToggleButtonGroup）：白底膠囊，選中時實心主色 */
+.categories {
+  flex: none;
+  gap: 6px;
+}
+.category-button {
+  height: 44px;
+  padding: 0 14px;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  font-size: 13px;
+  font-weight: 400;
+  --toggle-button-bg: var(--surface);
+  --toggle-button-bg-hover: var(--raised);
+  --toggle-button-bg-pressed: var(--raised);
+  --toggle-button-fg: var(--muted);
+}
+.category-button[data-selected] {
+  border-color: var(--accent);
+}
+.category-button svg {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+}
+
+@media (max-width: 1100px) {
+  .category-button {
+    padding: 0 11px;
+  }
+  .category-button .category-label {
+    font-size: 12px;
+  }
+}
+
 @media (max-width: 720px) {
+  .campus-toggle {
+    gap: 0;
+    font-size: 14px;
+  }
+  .campus-toggle .toggle-button {
+    min-height: 44px;
+    padding: 0 7px;
+  }
+  .campus-toggle .toggle-button::after {
+    left: 7px;
+    right: 7px;
+    bottom: 7px;
+  }
+  /* 手機：四個篩選鈕等寬排一列，不放圖示 */
+  .categories {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+  }
+  .category-button {
+    width: auto;
+    padding: 0 4px;
+  }
+  .category-button svg {
+    display: none;
+  }
   .credits-trigger {
     padding: 0;
     border-radius: 50%;
@@ -147,5 +262,16 @@
   .place-actions .share-button,
   .place-actions .show-on-map {
     height: 40px;
+  }
+}
+
+@media (max-width: 370px) {
+  .campus-toggle .toggle-button {
+    padding: 0 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .campus-toggle .toggle-button::after {
+    transition: none;
   }
 }

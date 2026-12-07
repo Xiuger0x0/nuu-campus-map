@@ -30,7 +30,7 @@ for (const campus of campuses) {
       const errors = collectErrors(page);
       await page.goto(`/?campus=${campus.id}&view=${view}`);
       await expect(page).toHaveTitle(new RegExp(campus.label));
-      await expect(page.getByRole('button', { name: campus.button })).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.getByRole('radio', { name: campus.button })).toBeChecked();
       await page.waitForLoadState('networkidle');
 
       const overflow = await page.evaluate(
@@ -189,6 +189,20 @@ test.describe('HeroUI 元件', () => {
     await expect(page).toHaveURL(/view=list/);
     await expect(group.getByRole('radio', { name: '清單' })).toBeChecked();
   });
+});
+
+test('分類篩選：選一類只留該類，再按一次回到全部', async ({ page }) => {
+  await page.goto('/?campus=bajia&view=list');
+  const toolbar = page.getByRole('toolbar', { name: '地點分類' });
+  const all = await page.locator('.result-card').count();
+  const admin = toolbar.getByRole('button', { name: '行政單位' });
+  await admin.click();
+  await expect(admin).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => page.locator('.result-card').count()).toBeLessThan(all);
+  await toolbar.getByRole('button', { name: '其他' }).click();
+  await expect(admin).toHaveAttribute('aria-pressed', 'false');
+  await toolbar.getByRole('button', { name: '其他' }).click();
+  await expect.poll(() => page.locator('.result-card').count()).toBe(all);
 });
 
 // UI 瑕疵盤點 CSS 組的回歸測試

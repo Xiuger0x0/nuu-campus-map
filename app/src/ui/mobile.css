@@ -113,18 +113,6 @@
   .topbar-start {
     gap: 10px;
   }
-  .campus-toggle {
-    gap: 0;
-  }
-  .campus-toggle button {
-    min-height: 44px;
-    padding: 0 7px;
-  }
-  .campus-toggle button::after {
-    left: 7px;
-    right: 7px;
-    bottom: 7px;
-  }
   .header-actions {
     gap: 2px;
   }
@@ -250,10 +238,6 @@
   .app-frame.list-mode .find-section {
     padding: 8px var(--gutter);
   }
-  .app-frame.list-mode .find-row .categories button {
-    min-height: 44px;
-    height: 44px;
-  }
   /* 清單的捲動區原本以 container-type 建立尺寸容器，會把抽屜（position:fixed）關在裡面 */
   .app-frame.list-mode .workspace {
     container-type: normal;
@@ -374,9 +358,6 @@
   }
   .topbar-start {
     gap: 6px;
-  }
-  .campus-toggle button {
-    padding: 0 5px;
   }
 }
 

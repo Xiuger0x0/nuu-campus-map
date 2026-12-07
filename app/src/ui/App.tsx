@@ -489,17 +489,30 @@ export function App() {
             <span className="sr-only">{t('（首頁）', ' (home)')}</span>
           </a>
           {/* 校區切換：簡單的「八甲 / 二坪」文字切換，目前校區以綠色粗體加底線標示；放在頂部列的排版流中，不會壓到校名 */}
-          <div className="campus-toggle" role="group" aria-label={t('切換校區', 'Switch campus')}>
-            <button aria-pressed={state.campus === 'bajia'} onClick={() => store.setState({ campus: 'bajia' })}>
+          <ToggleButtonGroup
+            className="campus-toggle"
+            aria-label={t('切換校區', 'Switch campus')}
+            selectionMode="single"
+            disallowEmptySelection
+            isDetached
+            selectedKeys={[state.campus]}
+            onSelectionChange={keys => {
+              const next = [...keys][0];
+              if (next === 'bajia' || next === 'erping') store.setState({ campus: next });
+            }}
+          >
+            <ToggleButton id="bajia" variant="ghost">
               {t('八甲', 'Bajia')}
               <span className="sr-only">{t('校區', ' Campus')}</span>
-            </button>
-            <span aria-hidden="true">/</span>
-            <button aria-pressed={state.campus === 'erping'} onClick={() => store.setState({ campus: 'erping' })}>
+            </ToggleButton>
+            <span className="campus-separator" aria-hidden="true">
+              /
+            </span>
+            <ToggleButton id="erping" variant="ghost">
               {t('二坪', 'Erping')}
               <span className="sr-only">{t('山校區', ' Campus')}</span>
-            </button>
-          </div>
+            </ToggleButton>
+          </ToggleButtonGroup>
         </div>
         <div className="header-actions">
           {/* 手機：搜尋欄收起時的入口；點了直接聚焦（同一個手勢內聚焦，手機鍵盤才會跳出），搜尋欄隨之展開 */}
@@ -602,22 +615,26 @@ export function App() {
                   preferPick={state.viewMode === 'map'}
                 />
                 {state.viewMode !== 'map' && (
-                  <div className="categories" role="group" aria-label={t('地點分類', 'Place categories')}>
+                  // 篩選：一次只選一類；再按一次目前的類別回到全部（按鈕維持「按下／未按下」的語意）
+                  <ToggleButtonGroup
+                    className="categories"
+                    aria-label={t('地點分類', 'Place categories')}
+                    selectionMode="multiple"
+                    isDetached
+                    selectedKeys={listCat === 'all' ? [] : [listCat]}
+                    onSelectionChange={keys => {
+                      const next = [...keys].find(k => k !== listCat);
+                      store.setState({ activeCat: (next as ListGroup | undefined) ?? 'all', selectedRef: null });
+                      track('category_select');
+                    }}
+                  >
                     {listGroups.map(group => (
-                      <button
-                        key={group.id}
-                        className={`filter-${group.id}`}
-                        aria-pressed={listCat === group.id}
-                        onClick={() => {
-                          store.setState({ activeCat: listCat === group.id ? 'all' : group.id, selectedRef: null });
-                          track('category_select');
-                        }}
-                      >
+                      <ToggleButton key={group.id} id={group.id} className="category-button">
                         <MapIcon kind={group.id} />
                         <span className="category-label">{t(group.name, group.nameEn)}</span>
-                      </button>
+                      </ToggleButton>
                     ))}
-                  </div>
+                  </ToggleButtonGroup>
                 )}
               </div>
             </>
