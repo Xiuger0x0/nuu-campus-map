@@ -754,7 +754,7 @@ export function App() {
               {t('名錄資料：啟動包 2026.09.11 · 位置待校方複核', 'Directory: 2026.09.11 · Locations pending review')}
             </span>
           )}
-          <span className="local-label">{t('本機開發預覽', 'Local preview')}</span>
+          <span className="local-label">{t('預覽版・資料尚未核實', 'Preview · data unverified')}</span>
         </footer>
       </main>
     </div>

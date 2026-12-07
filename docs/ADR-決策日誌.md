@@ -358,3 +358,12 @@
 - `.local/` 整個不入庫，其中插畫草稿等仍不可當快取刪除。
 
 不改變 2D 為主、release 閘門與 OSM 不回寫等其他決定；部署仍需另行決定。日後若要恢復 3D，從封存區的 bundle 取回，不依舊文件自動恢復。
+
+## ADR-046：公開 repo，以 GitHub Pages 作預覽；即時公車預設停用（2026-12-07）
+
+使用者決定將 repo 改為公開，並用 GitHub Pages 發布預覽版（部分取代 ADR-021、ADR-045 的「尚未部署」；OQ-09 暫以 GitHub Pages 作預覽，正式主機仍待定）。
+
+- **發布方式**：`main` 通過 `check` 與 `e2e` 後，由 GitHub Actions 建置並發布 `dist/`。網址為 `https://<帳號>.github.io/nuu-campus-map/`。
+- **預覽定位**：頁尾標「預覽版・資料尚未核實」，`<meta name="robots" content="noindex">` 暫不讓搜尋引擎收錄。release 閘門仍為 BLOCK，預覽不等於正式上線。
+- **即時公車（5815 TDX）預設停用**：靜態網站沒有 `/api/bus-live` 轉送，金鑰也不能放進前端（ADR-017 不做後端）。畫面只顯示表定時刻；本機開發可在 `.env.local` 設 `VITE_BUS_LIVE=on` 試用。正式上線若要恢復，須另決定轉送方式（OQ-08）。
+- 不改變 2D 為主、不回寫公開 OSM 等其他決定。

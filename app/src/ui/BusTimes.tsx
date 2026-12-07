@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react';
 import { departuresAt, isWeekend, minutesUntil, upcomingDepartures } from '../data/timetable';
 import type { Timetable } from '../data/timetable';
-import { DIRECTION_LABEL, fetchLive, liveLabel, summarizeLive } from '../data/busLive';
+import { BUS_LIVE_ENABLED, DIRECTION_LABEL, fetchLive, liveLabel, summarizeLive } from '../data/busLive';
 import type { LiveResult } from '../data/busLive';
 import { useLanguage } from './i18n';
 
-/** 這個站牌有沒有表定班次；有 5815 的站才查即時動態 */
+/** 這個站牌有沒有表定班次；有 5815 的站才查即時動態（即時功能停用時一律不查，畫面只顯示表定） */
 export const stopHasTimes = (tt: Timetable | null, stopRef: string) => !!tt && departuresAt(tt, stopRef).length > 0;
 const stopHas5815 = (tt: Timetable, stopRef: string) =>
   departuresAt(tt, stopRef).some(d => !tt.kinds[d.kind].schoolDaysOnly);
-export const liveRouteFor = (tt: Timetable | null, stopRef: string) => (tt && stopHas5815(tt, stopRef) ? '5815' : null);
+export const liveRouteFor = (tt: Timetable | null, stopRef: string) =>
+  BUS_LIVE_ENABLED && tt && stopHas5815(tt, stopRef) ? '5815' : null;
 
 /** 5815 即時動態（TDX）：每 30 秒更新；沒有轉送服務時為 null，畫面整層不出現 */
 export function useBusLive(route: string | null): LiveResult | null {

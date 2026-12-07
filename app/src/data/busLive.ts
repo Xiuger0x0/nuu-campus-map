@@ -1,4 +1,10 @@
 // 5815 即時動態（TDX，經本機轉送 /api/bus-live）：只顯示 TDX 實際回傳的內容，拿不到就不顯示，不以表定時間假裝即時。
+/**
+ * 即時動態預設停用（ADR-046）：靜態網站（GitHub Pages）沒有 /api/bus-live 轉送，金鑰也不能進前端。
+ * 本機開發要試用時，在根目錄 .env.local 設 VITE_BUS_LIVE=on 並填 TDX 金鑰。
+ */
+export const BUS_LIVE_ENABLED = import.meta.env?.VITE_BUS_LIVE === 'on';
+
 export type LiveStop = {
   stop: string;
   stopUID: string | null;
