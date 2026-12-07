@@ -1,63 +1,17 @@
 /*
- * 本站對 HeroUI 元件的調整（overrides 層，高於 HeroUI 的 components 層）。
- * 只放 HeroUI 元件的位置、尺寸與本站特有的外觀；顏色、圓角、字級先改 theme.css 的變數。
+ * 本站對 HeroUI 元件的少量調整（overrides 層，高於 HeroUI 的 components 層）。
+ * 外觀以 HeroUI 預設為準，顏色、圓角、字型只改 theme.css 的變數。
+ * 這裡只放 HeroUI 不會知道的事：元件在本站版面裡的位置、依寬度顯示或隱藏、手機的觸控尺寸、
+ * 本站線條圖示的畫法、深色底上的對比。不要在這裡重做元件的外觀。
  */
 
-/* 詳情關閉鈕（CloseButton）：浮在照片右上角的半透明圓鈕 */
-.place-close {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 6;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid var(--glass-border);
-  background: rgba(255, 254, 249, 0.82);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 1px 4px #20372a33;
-  color: var(--text);
-}
-.place-close svg {
-  width: 18px;
-  height: 18px;
-}
-
-/* 切換鈕（ToggleButton）：選中時用實心主色，與本站其他「目前所在」標示一致（HeroUI 預設是淡色） */
-.toggle-button {
-  --toggle-button-bg-selected: var(--accent);
-  --toggle-button-bg-selected-hover: var(--accent-hover);
-  --toggle-button-bg-selected-pressed: var(--accent-hover);
-  --toggle-button-fg-selected: var(--accent-foreground);
-}
-.toggle-button[data-selected] {
-  cursor: default;
-}
-
-/* 頂部列的清單／地圖切換：半透明膠囊外框，裡面兩顆圖示鈕 */
-.view-toggle {
-  padding: 3px;
-  gap: 2px;
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  box-shadow: 0 1px 8px #253d2714;
-  pointer-events: auto;
-}
-.view-toggle .toggle-button {
-  width: 38px;
-  height: 34px;
-  border-radius: 11px;
-  /* 用元件的變數改未選中的顏色；直接設 color 會連選中狀態一起蓋掉 */
-  --toggle-button-fg: var(--muted);
-}
-/* 圖示是線條畫：不填色、跟著文字色 */
-.view-toggle svg {
-  width: 18px;
-  height: 18px;
+/* 本站的圖示是線條畫：不填色、跟著文字色 */
+.view-toggle svg,
+.search-close svg,
+.search-trigger svg {
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.7;
+  stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -66,46 +20,30 @@
   stroke: none;
 }
 
-/* 語言切換（Button ghost）：純文字鈕 */
-.language-toggle {
-  min-width: 40px;
-  padding: 0 8px;
-  font-size: 12px;
-  color: var(--text);
+/* 頂部列在地圖模式下不接收點擊（讓地圖可拖曳），按鈕本身要接收 */
+.view-toggle {
+  pointer-events: auto;
 }
 
-/* 地圖左下的來源聲明（Button ghost＋Popover）：桌面是一行小字連結，手機是一顆 ⓘ 圓鈕（圓鈕樣式在 mobile.css 的 .credits-icon） */
-.credits-trigger {
-  height: auto;
-  padding: 4px 0;
-  border-radius: 4px;
-  font-size: inherit;
-  font-weight: inherit;
-  color: inherit;
-  --button-bg-hover: transparent;
+/* 詳情關閉鈕：浮在照片右上角 */
+.place-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 6;
 }
-@media (hover: hover) {
-  .credits-trigger:hover {
-    text-decoration: underline;
-  }
+
+/* 地圖操作提示是深色膠囊，關閉鈕用白色才看得到 */
+.map-hint-close {
+  background: transparent;
+  color: #fff;
 }
+
+/* 來源聲明的彈出框寬度；內文段落間距 */
 .map-source-panel {
   width: min(330px, calc(100vw - 28px));
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: 0 8px 32px #263c2720;
-  color: var(--muted);
   font-size: 12px;
   line-height: 1.8;
-}
-.map-source-panel .popover__dialog {
-  padding: 18px;
-}
-.map-source-title {
-  margin: 0 0 9px;
-  font-size: 13px;
-  font-weight: 650;
-  color: var(--text);
 }
 .map-source-panel p {
   margin: 0;
@@ -114,368 +52,46 @@
   margin-top: 10px;
 }
 
-/* 校區切換（ToggleButtonGroup 單選）：文字鈕，目前校區綠色粗體＋底線 */
-.campus-toggle {
-  flex: none;
-  gap: 6px;
-  font-size: 15px;
-  line-height: 1;
-}
-.campus-toggle .toggle-button {
-  position: relative;
-  height: auto;
-  padding: 8px 2px;
-  border-radius: 6px;
-  font-size: inherit;
-  line-height: 1;
-  font-weight: 500;
-  --toggle-button-bg: transparent;
-  --toggle-button-bg-hover: transparent;
-  --toggle-button-bg-pressed: transparent;
-  --toggle-button-bg-selected: transparent;
-  --toggle-button-bg-selected-hover: transparent;
-  --toggle-button-bg-selected-pressed: transparent;
-  --toggle-button-fg: var(--muted);
-  --toggle-button-fg-selected: var(--accent);
-}
-.campus-toggle .toggle-button[data-selected] {
-  font-weight: 750;
-}
-@media (hover: hover) {
-  .campus-toggle .toggle-button:not([data-selected]):hover {
-    color: var(--text);
-  }
-}
-.campus-toggle .toggle-button::after {
-  content: '';
-  position: absolute;
-  left: 2px;
-  right: 2px;
-  bottom: 1px;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transition: transform 0.2s ease;
-}
-.campus-toggle .toggle-button[data-selected]::after {
-  transform: scaleX(1);
-}
-.campus-separator {
-  color: var(--line);
-  font-size: 17px;
-  font-weight: 300;
-}
-
-/* 清單的分類篩選（ToggleButtonGroup）：白底膠囊，選中時實心主色 */
-.categories {
-  flex: none;
-  gap: 6px;
-}
-.category-button {
-  height: 44px;
-  padding: 0 14px;
-  gap: 6px;
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  font-size: 13px;
-  font-weight: 400;
-  --toggle-button-bg: var(--surface);
-  --toggle-button-bg-hover: var(--raised);
-  --toggle-button-bg-pressed: var(--raised);
-  --toggle-button-fg: var(--muted);
-}
-.category-button[data-selected] {
-  border-color: var(--accent);
-}
-.category-button svg {
-  width: 22px;
-  height: 22px;
-  margin: 0;
-}
-
-/* 地圖右下的縮放鈕（Button ghost icon-only）：玻璃外框在 map-ui.css 的 .illustration-controls */
-.illustration-controls .button {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  font-size: 19px;
-  line-height: 1;
-  color: var(--accent);
-  --button-bg-hover: color-mix(in srgb, var(--accent) 10%, transparent);
-  --button-bg-pressed: color-mix(in srgb, var(--accent) 16%, transparent);
-}
-.illustration-controls .button:disabled,
-.illustration-controls .button[aria-disabled='true'] {
-  opacity: 0.35;
-}
-.illustration-controls .button svg {
-  width: 17px;
-  height: 17px;
-  margin: 0;
-}
-
-/* 手機頂部列的搜尋入口（Button ghost icon-only）：桌面搜尋欄一直展開，不顯示 */
-.search-trigger {
-  display: none;
-}
-/* 搜尋欄右端的送出鈕（Button primary）：桌面是「放大鏡＋搜尋」膠囊，中寬度與手機只剩圓形放大鏡 */
-.search-submit {
-  flex: none;
-  gap: 6px;
-  height: 36px;
-  padding: 0 16px;
-  border-radius: 18px;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1;
-}
-.search-submit svg {
-  width: 18px;
-  height: 18px;
-  margin: 0;
-}
-/* 手機展開搜尋時左端的返回鈕（Button ghost icon-only）；桌面不顯示 */
-.search-close {
-  display: none;
-}
-/* 文字按鈕（Button ghost sm）：「清除篩選」、只能下車站的「查看鄰站發車時間」 */
-.text-button {
-  height: auto;
-  padding: 8px;
-  border-radius: 8px;
-  color: var(--green-text);
-  font-size: 14px;
-  font-weight: 400;
-  white-space: nowrap;
-}
-.immersive .results-heading .text-button {
-  font-size: 11px;
-}
-.bus-alight .text-button {
-  margin-top: 6px;
-  padding: 0;
-  font-size: 13px;
-}
-/* 空狀態的動作鈕（Button outline）：「回到全部地點」、「重新載入」等 */
-.empty-action {
-  height: auto;
-  margin-top: 25px;
-  padding: 12px 22px;
-}
-/* 「所屬大樓」連結鈕（Button outline sm） */
-.building-links .button {
-  height: auto;
-  padding: 9px 12px;
-  font-size: 14px;
-}
-/* 收起的補充區塊（Disclosure）：標題是灰色小字，箭頭跟在字後面 */
-.more-heading {
-  margin: 0;
-  font-size: inherit;
-}
-.more-trigger {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  width: 100%;
-  padding: 0;
-  background: none;
-  color: var(--muted);
-  font-weight: 600;
-  text-align: left;
-}
-.more-indicator {
-  margin: 0;
-}
-.more-body {
-  padding: 0;
-}
-.place-more .more-trigger {
-  padding: 6px 0;
-  font-size: 13px;
-}
-/* 現場 QR 碼的「你在這裡」提示：關閉鈕（CloseButton）、附近地點（Button outline sm）、底部文字鈕（Button ghost sm） */
-.arrival-close {
-  flex: none;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--muted);
-}
-@media (hover: hover) {
-  .arrival-close:hover {
-    background: var(--green-soft);
-  }
-}
-.arrival-close svg {
-  width: 18px;
-  height: 18px;
-}
+/* 「你在這裡」收起時的標題鈕：佔滿一行，地點名稱太長時省略 */
 .arrival-toggle {
   flex: 1;
   justify-content: flex-start;
   min-width: 0;
-  gap: 6px;
-  height: auto;
-  min-height: 32px;
-  padding: 0;
-  border-radius: 8px;
-  color: var(--text);
-  font-size: 14px;
-  font-weight: 700;
-  text-align: left;
-  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.arrival-toggle span {
-  color: var(--muted);
-  font-size: 12px;
-}
-.arrival-nearby .button {
-  gap: 4px;
-  height: auto;
-  min-height: 30px;
-  padding: 0 10px;
-  background: var(--surface);
-  color: var(--text);
-  font-size: 12.5px;
-  font-weight: 400;
-}
-.arrival-nearby .button small {
-  color: var(--muted);
-  font-size: 10.5px;
-}
-.arrival-view,
-.arrival-collapse {
-  height: auto;
-  padding: 0;
-  border-radius: 6px;
-  background: none;
-}
-.arrival-view {
-  color: var(--green-text);
-  font-size: 13px;
-  font-weight: 600;
-}
-.arrival-collapse {
-  color: var(--muted);
-  font-size: 12.5px;
-  font-weight: 400;
-}
-/* 地圖操作提示的關閉鈕（CloseButton）：深色膠囊上的白色 × */
-.map-hint-close {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  color: #fff;
-  background: transparent;
-}
-.map-hint-close svg {
-  width: 16px;
-  height: 16px;
+
+/* 桌面搜尋欄一直展開：不顯示手機的搜尋入口與返回鈕 */
+.search-trigger,
+.search-close {
+  display: none;
 }
 
 @media (max-width: 1100px) {
-  .search-submit {
-    width: 36px;
-    padding: 0;
-    border-radius: 50%;
-  }
+  /* 中寬度以下，搜尋送出鈕只留放大鏡 */
   .search-submit .search-btn-text {
     display: none;
-  }
-  .category-button {
-    padding: 0 11px;
-  }
-  .category-button .category-label {
-    font-size: 12px;
   }
 }
 
 @media (max-width: 720px) {
-  .immersive .results-heading .text-button {
-    font-size: 10px;
-  }
-  /* 手機詳情的「顯示全部樓層」：綠色文字鈕 */
-  .detail-expand {
-    height: auto;
-    min-height: 44px;
-    padding: 0 4px;
-    color: var(--green-text);
-    font-size: 13px;
-    font-weight: 650;
-  }
-  .place-more .more-trigger {
-    min-height: 44px;
-  }
-  .campus-toggle {
-    gap: 0;
-    font-size: 14px;
-  }
-  .campus-toggle .toggle-button {
-    min-height: 44px;
-    padding: 0 7px;
-  }
-  .campus-toggle .toggle-button::after {
-    left: 7px;
-    right: 7px;
-    bottom: 7px;
-  }
-  .illustration-controls .button {
-    width: 42px;
-    height: 42px;
-  }
+  .search-trigger,
   .search-close {
     display: inline-flex;
-    flex: none;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    color: var(--text);
-  }
-  .search-close svg {
-    width: 22px;
-    height: 22px;
-    margin: 0;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .search-trigger {
-    display: inline-flex;
     position: relative;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    color: var(--text);
   }
-  .search-trigger svg {
-    width: 22px;
-    height: 22px;
-    margin: 0;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-  }
-  /* 有搜尋字時，放大鏡右上角的綠點 */
+  /* 有搜尋字時，放大鏡右上角的提示點 */
   .search-trigger[data-active]::after {
     content: '';
     position: absolute;
-    top: 10px;
-    right: 9px;
+    top: 6px;
+    right: 6px;
     width: 8px;
     height: 8px;
     border-radius: 50%;
     background: var(--accent);
-    box-shadow: 0 0 0 2px #fbfbf6;
   }
-  /* 手機：四個篩選鈕等寬排一列，不放圖示 */
+  /* 手機：四個分類鈕等寬排一列，不放圖示 */
   .categories {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -488,48 +104,8 @@
   .category-button svg {
     display: none;
   }
-  .credits-trigger {
-    padding: 0;
-    border-radius: 50%;
-  }
-  .map-source-panel {
-    background: var(--glass-strong);
-    -webkit-backdrop-filter: var(--glass-blur);
-    backdrop-filter: var(--glass-blur);
-    border-color: var(--glass-border);
-  }
-  .view-toggle {
-    background: rgba(255, 255, 255, 0.55);
-    box-shadow: inset 0 0 0 1px rgba(32, 55, 42, 0.07);
-  }
-  .view-toggle .toggle-button {
-    width: 38px;
-    height: 38px;
-  }
-  .language-toggle {
-    min-height: 44px;
-    padding: 0 4px;
-  }
   .place-close {
     top: 28px;
     right: 10px;
-    width: 40px;
-    height: 40px;
-  }
-  /* 詳情底部動作列：手機加高到 40px，方便點 */
-  .place-actions .share-button,
-  .place-actions .show-on-map {
-    height: 40px;
-  }
-}
-
-@media (max-width: 370px) {
-  .campus-toggle .toggle-button {
-    padding: 0 5px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .campus-toggle .toggle-button::after {
-    transition: none;
   }
 }

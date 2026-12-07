@@ -494,21 +494,18 @@ export function App() {
             aria-label={t('切換校區', 'Switch campus')}
             selectionMode="single"
             disallowEmptySelection
-            isDetached
+            size="sm"
             selectedKeys={[state.campus]}
             onSelectionChange={keys => {
               const next = [...keys][0];
               if (next === 'bajia' || next === 'erping') store.setState({ campus: next });
             }}
           >
-            <ToggleButton id="bajia" variant="ghost">
+            <ToggleButton id="bajia">
               {t('八甲', 'Bajia')}
               <span className="sr-only">{t('校區', ' Campus')}</span>
             </ToggleButton>
-            <span className="campus-separator" aria-hidden="true">
-              /
-            </span>
-            <ToggleButton id="erping" variant="ghost">
+            <ToggleButton id="erping">
               {t('二坪', 'Erping')}
               <span className="sr-only">{t('山校區', ' Campus')}</span>
             </ToggleButton>
@@ -539,14 +536,14 @@ export function App() {
               aria-label={t('檢視方式', 'View')}
               selectionMode="single"
               disallowEmptySelection
-              isDetached
+              size="sm"
               selectedKeys={[state.viewMode]}
               onSelectionChange={keys => {
                 const mode = [...keys][0];
                 if (mode === 'list' || mode === 'map') store.setState({ viewMode: mode });
               }}
             >
-              <ToggleButton id="list" variant="ghost" isIconOnly aria-label={t('清單', 'List')}>
+              <ToggleButton id="list" isIconOnly aria-label={t('清單', 'List')}>
                 <svg viewBox="0 0 20 20" aria-hidden="true">
                   <path d="M7 5h10M7 10h10M7 15h10" />
                   <circle cx="3.5" cy="5" r="1.1" />
@@ -556,7 +553,6 @@ export function App() {
               </ToggleButton>
               <ToggleButton
                 id="map"
-                variant="ghost"
                 isIconOnly
                 aria-label={
                   mapReady || !provider ? t('地圖', 'Map') : t('地圖（插畫製作中）', 'Map (illustration in progress)')
