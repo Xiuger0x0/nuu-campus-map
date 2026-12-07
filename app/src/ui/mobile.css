@@ -359,8 +359,7 @@
   .view-toggle button,
   .credits-trigger,
   .share-button,
-  .show-on-map,
-  .place-note a {
+  .show-on-map {
     position: relative;
   }
   .identity::before,

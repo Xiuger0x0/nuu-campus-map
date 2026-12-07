@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Alert, Button, Chip, CloseButton, Table } from '@heroui/react';
+import { Alert, Button, Chip, CloseButton, Table, Link } from '@heroui/react';
 import { CodeChip } from './CodeChip';
 import { MoreSection } from './MoreSection';
 import type { RefObject } from 'react';
@@ -278,17 +278,17 @@ export function PlaceDetail({
           )}
           {selected.source && !(busStop && selected.source === busStop.source) && (
             <p className="place-note">
-              <a href={selected.source} target="_blank" rel="noreferrer">
+              <Link href={selected.source} target="_blank" rel="noreferrer">
                 {t('資料來源', 'Source')} ↗
-              </a>
+              </Link>
             </p>
           )}
           {photo && (
             <p className="place-note">
               {t('照片', 'Photo')}：
-              <a href={photo.source} target="_blank" rel="noreferrer">
+              <Link href={photo.source} target="_blank" rel="noreferrer">
                 {photo.credit} ↗
-              </a>
+              </Link>
             </p>
           )}
           <p className="place-note place-ref">

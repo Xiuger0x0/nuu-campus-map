@@ -3,7 +3,7 @@ import { departuresAt, isWeekend, minutesUntil, upcomingDepartures } from '../da
 import type { Timetable } from '../data/timetable';
 import { BUS_LIVE_ENABLED, DIRECTION_LABEL, fetchLive, liveLabel, summarizeLive } from '../data/busLive';
 import type { LiveResult } from '../data/busLive';
-import { Button, Chip, Table } from '@heroui/react';
+import { Button, Chip, Table, Link } from '@heroui/react';
 import { useLanguage } from './i18n';
 import { MoreSection } from './MoreSection';
 
@@ -198,10 +198,10 @@ export function BusTimesMore({
         </ul>
       </MoreSection>
       <p className="place-note">
-        <a href={timetable.source} target="_blank" rel="noreferrer">
+        <Link href={timetable.source} target="_blank" rel="noreferrer">
           {t(`時刻表：事務組 ${timetable.term}（${timetable.version} 版）`, `Timetable: official ${timetable.version}`)}{' '}
           ↗
-        </a>
+        </Link>
       </p>
       {stamp && (
         <p className="place-note">

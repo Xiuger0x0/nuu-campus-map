@@ -429,9 +429,6 @@
   line-height: 1.6;
   color: var(--muted);
 }
-.place-note a {
-  color: inherit;
-}
 .place-ref code {
   font-size: 11px;
 }
