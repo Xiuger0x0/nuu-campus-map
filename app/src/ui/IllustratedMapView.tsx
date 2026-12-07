@@ -1,4 +1,5 @@
 import { Button, CloseButton, Popover } from '@heroui/react';
+import { ty } from './typography';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { CampusIllustration, SearchResult, Category } from '../data/types';
 import { useLanguage } from './i18n';
@@ -408,8 +409,8 @@ export function IllustratedMapView({
   if (!illustration || imageError)
     return (
       <div className="empty-state">
-        <h3>{t('插畫暫時無法載入', 'Illustration unavailable')}</h3>
-        <p>
+        <h3 className={ty('h5')}>{t('插畫暫時無法載入', 'Illustration unavailable')}</h3>
+        <p className={ty('body-sm', { muted: true })}>
           {t(
             '請切換清單，仍可搜尋建築、單位與樓層。',
             'The directory and floor information are still available in List view.',

@@ -145,20 +145,9 @@ ol {
   vertical-align: top;
   letter-spacing: 0;
 }
-.identity-text {
-  font-size: 16px;
-  font-weight: 650;
-  border-left: 1px solid var(--line);
-  padding-left: 20px;
-  letter-spacing: 1px;
-}
 .identity-text small {
   display: block;
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 2px;
   margin-top: 7px;
-  color: var(--muted);
 }
 .header-actions {
   display: flex;
@@ -184,12 +173,6 @@ ol {
   justify-content: space-between;
   align-items: flex-end;
   margin-bottom: 26px;
-}
-.eyebrow {
-  font-size: 12px;
-  letter-spacing: 2px;
-  color: var(--green-text);
-  font-weight: 650;
 }
 .section-intro h1 {
   font-size: 34px;
@@ -219,14 +202,9 @@ ol {
   margin-bottom: 18px;
 }
 .results-heading h2 {
-  font-size: 17px;
-  font-weight: 600;
   overflow-wrap: anywhere;
 }
 .results-heading h2 > span {
-  font-size: 13px;
-  color: var(--muted);
-  font-weight: 400;
   margin-left: 13px;
   white-space: nowrap;
 }
@@ -283,19 +261,8 @@ ol {
   padding: 32px 27px 36px;
   background: linear-gradient(145deg, var(--raised), var(--surface) 70%);
 }
-.directory-intro > .eyebrow {
-  font-size: 10px;
-  letter-spacing: 1.5px;
-}
 .directory-intro h2 {
-  font-size: 31px;
-  font-weight: 650;
   margin: 22px 0 13px;
-}
-.directory-intro > p {
-  font-size: 16px;
-  line-height: 1.9;
-  color: var(--muted);
 }
 .directory-stats {
   display: flex;
@@ -303,27 +270,19 @@ ol {
   margin: 35px 0;
 }
 .directory-stats strong {
-  font-size: 40px;
-  font-weight: 500;
   display: block;
-  letter-spacing: -1px;
 }
 .directory-stats span {
   display: block;
   margin-top: 9px;
-  font-size: 13px;
-  color: var(--muted);
 }
 .intro-divider {
-  border-top: 1px solid var(--line);
   margin-bottom: 27px;
 }
 .directory-intro h3 {
-  font-size: 16px;
   margin-bottom: 12px;
 }
 .directory-intro > p.intro-hint {
-  font-size: 13px;
   border-top: 1px solid var(--line);
   padding-top: 23px;
   margin-top: 25px;
@@ -332,8 +291,6 @@ ol {
   border-top: 1px solid var(--line);
   padding-top: 20px;
   margin-top: 30px;
-  font-size: 12px;
-  color: var(--muted);
   display: flex;
   gap: 22px;
   flex-wrap: wrap;
@@ -351,13 +308,7 @@ ol {
 }
 .empty-state h3,
 .empty-state h2 {
-  font-size: 21px;
   margin-bottom: 16px;
-}
-.empty-state p {
-  line-height: 1.9;
-  color: var(--muted);
-  font-size: 15px;
 }
 .empty-mark {
   display: block;
@@ -407,15 +358,6 @@ ol {
   .identity {
     gap: 10px;
   }
-  .identity-text {
-    padding-left: 11px;
-    font-size: 13px;
-    letter-spacing: 0;
-  }
-  .identity-text small {
-    font-size: 8px;
-    letter-spacing: 1px;
-  }
   .header-actions {
     gap: 12px;
   }
@@ -433,9 +375,6 @@ ol {
   }
   .section-intro h1 {
     font-size: 27px;
-  }
-  .eyebrow {
-    font-size: 10px;
   }
   .search-form {
     gap: 8px;
@@ -467,15 +406,8 @@ ol {
   .floor-section {
     padding-bottom: 15px;
   }
-  .results-heading h2 {
-    font-size: 15px;
-  }
-  .results-heading h2 > span {
-    font-size: 12px;
-  }
   .footer {
     gap: 9px;
-    line-height: 1.7;
   }
   .local-label {
     margin-left: 0;
@@ -636,15 +568,8 @@ ol {
   background: var(--bg);
   border-bottom: 0;
 }
-.identity-text {
-  font-size: 14px;
-  letter-spacing: 0.3px;
-}
 .wordmark {
   font-size: 28px;
-}
-.identity-text small {
-  font-size: 9px;
 }
 .header-actions {
   gap: 16px;
@@ -665,10 +590,6 @@ ol {
   font-size: clamp(25px, 3vw, 38px);
   font-weight: 550;
   letter-spacing: 1.5px;
-}
-.eyebrow {
-  letter-spacing: 2.5px;
-  font-size: 10px;
 }
 .search-form {
   max-width: 720px;
@@ -694,7 +615,6 @@ ol {
 }
 /* 頁尾不加透明度：會把文字對比壓到 AA 以下 */
 .footer {
-  font-size: 10px;
   margin-top: 25px;
 }
 .illustrated-map {
@@ -803,9 +723,6 @@ ol {
   .illustration-heading h3 {
     font-size: 15px;
   }
-  .illustration-heading .eyebrow {
-    font-size: 8px;
-  }
   .concept-tag {
     padding: 6px 8px;
     font-size: 9px;
@@ -858,12 +775,6 @@ ol {
 }
 .immersive .campus-label {
   display: none;
-}
-.immersive .identity-text small {
-  font-size: 8px;
-}
-.immersive .identity-text {
-  font-size: 12px;
 }
 .immersive .wordmark {
   font-size: 25px;

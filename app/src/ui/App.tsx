@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { Button, ToggleButton, ToggleButtonGroup } from '@heroui/react';
+import { Button, Chip, Separator, ToggleButton, ToggleButtonGroup } from '@heroui/react';
+import { ty } from './typography';
 import { createDataProvider, loadDataProvider, displayName } from '../data/dataProvider';
 import type { CampusIllustration, Category, Floor } from '../data/types';
 import { campuses } from '../data/campuses';
@@ -429,36 +430,38 @@ export function App() {
         />
       ) : (
         <div className="directory-intro">
-          <span className="eyebrow">{t('國立聯合大學', 'National United University')}</span>
-          <h2>{campusLabel}</h2>
-          <p>
+          <span className={ty('body-xs', { muted: true, weight: 'semibold' })}>
+            {t('國立聯合大學', 'National United University')}
+          </span>
+          <h2 className={ty('h3')}>{campusLabel}</h2>
+          <p className={ty('body-sm', { muted: true })}>
             {t('從建築找到樓層，', 'Find a building and its floors.')}
             <br />
             {t('從需求找到服務。', 'Find the service you need.')}
           </p>
           <div className="directory-stats">
             <div>
-              <strong>{provider?.counts.buildings}</strong>
-              <span>{t('筆建築名錄', 'buildings')}</span>
+              <strong className={ty('h3')}>{provider?.counts.buildings}</strong>
+              <span className={ty('body-xs', { muted: true })}>{t('筆建築名錄', 'buildings')}</span>
             </div>
             <div>
-              <strong>{provider?.counts.sections}</strong>
-              <span>{t('個分區', 'sections')}</span>
+              <strong className={ty('h3')}>{provider?.counts.sections}</strong>
+              <span className={ty('body-xs', { muted: true })}>{t('個分區', 'sections')}</span>
             </div>
             <div>
-              <strong>{provider?.counts.facilities}</strong>
-              <span>{t('個服務點', 'services')}</span>
+              <strong className={ty('h3')}>{provider?.counts.facilities}</strong>
+              <span className={ty('body-xs', { muted: true })}>{t('個服務點', 'services')}</span>
             </div>
           </div>
-          <div className="intro-divider" />
-          <h3>{t('不知道單位名稱？', 'Not sure which office?')}</h3>
-          <p>
+          <Separator className="intro-divider" />
+          <h3 className={ty('h6')}>{t('不知道單位名稱？', 'Not sure which office?')}</h3>
+          <p className={ty('body-sm', { muted: true })}>
             {t(
               '直接搜尋「冷氣壞了」或「報修」，也能找到承辦單位。',
               'Search by service or office name to find the right place.',
             )}
           </p>
-          <p className="intro-hint">
+          <p className={`intro-hint ${ty('body-xs', { muted: true })}`}>
             {t('選擇左側地點，查看位置與樓層明細。', 'Select a place to see its location and floors.')}
           </p>
         </div>
@@ -482,9 +485,12 @@ export function App() {
             <span className="wordmark">
               NUU<span>＋</span>
             </span>
+            <Separator orientation="vertical" className="identity-separator" />
             <span className="identity-text">
-              {t('國立聯合大學', 'National United University')}
-              <small>{t('校園導覽', 'CAMPUS EXPLORER')}</small>
+              <span className={ty('body-sm', { weight: 'semibold' })}>
+                {t('國立聯合大學', 'National United University')}
+              </span>
+              <small className={ty('body-xs', { muted: true })}>{t('校園導覽', 'CAMPUS EXPLORER')}</small>
             </span>
             <span className="sr-only">{t('（首頁）', ' (home)')}</span>
           </a>
@@ -639,8 +645,10 @@ export function App() {
         </section>
         {!campus.available ? (
           <section className="empty-state campus-empty" aria-labelledby="campus-pending-heading">
-            <h2 id="campus-pending-heading">{t('二坪山校區尚未開放', 'Erping Campus is not available yet')}</h2>
-            <p>
+            <h2 id="campus-pending-heading" className={ty('h4')}>
+              {t('二坪山校區尚未開放', 'Erping Campus is not available yet')}
+            </h2>
+            <p className={ty('body-sm', { muted: true })}>
               {t('目前可查詢八甲校區的建築、單位與服務。', 'Explore buildings, offices and services at Bajia Campus.')}
             </p>
             <Button variant="outline" className="empty-action" onPress={() => store.setState({ campus: 'bajia' })}>
@@ -649,8 +657,8 @@ export function App() {
           </section>
         ) : error ? (
           <section className="empty-state" role="alert">
-            <h2>{t('暫時無法開啟名錄', 'Directory unavailable')}</h2>
-            <p>{error}</p>
+            <h2 className={ty('h4')}>{t('暫時無法開啟名錄', 'Directory unavailable')}</h2>
+            <p className={ty('body-sm', { muted: true })}>{error}</p>
             <Button variant="outline" className="empty-action" onPress={() => setAttempt(attempt + 1)}>
               {t('重新載入', 'Retry')}
             </Button>
@@ -666,7 +674,7 @@ export function App() {
               aria-label={state.viewMode === 'list' ? t('地點搜尋結果', 'Search results') : t('校園地圖', 'Campus map')}
             >
               <div className="results-heading">
-                <h2>
+                <h2 className={ty('h5')}>
                   {state.viewMode === 'map'
                     ? t('校園地圖', 'Campus map')
                     : state.query
@@ -677,11 +685,11 @@ export function App() {
                             listGroups.find(g => g.id === listCat)!.name,
                             listGroups.find(g => g.id === listCat)!.nameEn,
                           )}
-                  <span>
+                  <Chip size="sm">
                     {state.viewMode === 'map'
                       ? t('插畫探索', 'Illustrated guide')
                       : t(`${listCount} 筆`, `${listCount} places`)}
-                  </span>
+                  </Chip>
                 </h2>
                 {(state.query || listCat !== 'all') && (
                   <Button variant="ghost" size="sm" className="text-button" onPress={reset}>
@@ -724,9 +732,9 @@ export function App() {
                   <div className="list-groups">
                     {listGroups.map(group => (
                       <section key={group.id} className="list-group" aria-labelledby={`list-${group.id}`}>
-                        <h3 id={`list-${group.id}`}>
+                        <h3 id={`list-${group.id}`} className={ty('h6')}>
                           {t(group.name, group.nameEn)}
-                          <span>{browse.filter(item => item.group === group.id).length}</span>
+                          <Chip size="sm">{browse.filter(item => item.group === group.id).length}</Chip>
                         </h3>
                         <ul className="result-grid">
                           {browse.filter(item => item.group === group.id).map(item => browseCard(item))}
@@ -757,8 +765,8 @@ export function App() {
                     <span className="empty-mark" aria-hidden="true">
                       ⌕
                     </span>
-                    <h3>{t('目前沒有符合的地點', 'No matching places')}</h3>
-                    <p>
+                    <h3 className={ty('h5')}>{t('目前沒有符合的地點', 'No matching places')}</h3>
+                    <p className={ty('body-sm', { muted: true })}>
                       {t(
                         '試試建築代號、單位名稱，或改用其他關鍵字。',
                         'Try a building code, office name or another keyword.',
@@ -775,7 +783,7 @@ export function App() {
             {detailPanel}
           </div>
         )}
-        <footer className="footer">
+        <footer className={`footer ${ty('body-xs', { muted: true })}`}>
           <span>
             {t('國立聯合大學', 'National United University')} · {campusLabel}
           </span>

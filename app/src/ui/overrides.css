@@ -223,6 +223,33 @@
   font-size: 13px;
 }
 
+/* 頂部列的校名（Typography）：兩行；與 Logo 之間用直的 Separator。中寬度以下校名不顯示，分隔線一起收 */
+.identity-separator {
+  align-self: stretch;
+  margin: 4px 12px;
+}
+@media (min-width: 1101px) {
+  .identity-text {
+    display: flex;
+    flex-direction: column;
+  }
+}
+@media (max-width: 1100px) {
+  .identity-separator {
+    display: none;
+  }
+}
+/* 清單分組標題：名稱與筆數 Chip 垂直置中 */
+.list-group h3 {
+  align-items: center;
+}
+.app-frame:not(.immersive) .results-heading h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
 /* 桌面搜尋欄一直展開：不顯示手機的搜尋入口與返回鈕 */
 .search-trigger,
 .search-close {
