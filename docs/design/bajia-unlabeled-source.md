@@ -9,7 +9,7 @@
 
 ## 網站用圖（2026-11-11）
 
-- 網站載入 `app/public/assets/bajia-unlabeled.webp`（Pillow WebP，quality 88，method 6，約 196 KB），由同目錄的 `bajia-unlabeled.png`（約 2.2 MB）轉出；PNG 是母檔，不可刪。
+- 網站載入 `app/public/assets/bajia-unlabeled.webp`（Pillow WebP，quality 88，method 6，約 196 KB），由母檔 `docs/design/bajia-unlabeled.png`（約 2.2 MB）轉出；PNG 是母檔，不可刪，也不放進 `app/public` 以免打包進網站。
 - `app/index.html` 以 `<link rel="preload">` 讓插畫與名錄資料同時下載；插畫載入前顯示骨架，載入後才顯示標籤。
 - 重新轉檔時保持同尺寸（1106×1422），否則 `data/illustration.json` 的比例座標仍可用，但 `width`/`height` 要同步更新。
 

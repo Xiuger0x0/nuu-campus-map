@@ -9,14 +9,13 @@ import { validateTimetable } from './timetable-core.mjs';
 const data = await readJson('data/floors.json');
 const services = await readJson('data/admin-services.json');
 const illustration = await readJson('data/illustration.json');
-const classicIllustration = await readJson('data/illustration-classic.json');
 const namesEn = await readJson('data/names-en.json');
 const photos = await readJson('data/photos.json');
 const timetable = await readJson('data/bus-timetable.json');
 const erpingTimetable = await readJson('data/bus-timetable-erping.json');
 // 二坪山插畫（ADR-043）：底圖到位前可以沒有，網站二坪地圖模式會停用
 const erpingIllustration = existsSync(new URL('../data/illustration-erping.json', import.meta.url)) ? await readJson('data/illustration-erping.json') : null;
-const errors = [...validateDirectory(data), ...validateServices(data, services), ...validateIllustration(data, illustration), ...validateIllustration(data, classicIllustration), ...validateNamesEn(data, namesEn), ...validatePhotos(data, photos, new URL('../app/public/', import.meta.url)), ...validateTimetable(data, timetable), ...validateTimetable(data, erpingTimetable, 'erping'),
+const errors = [...validateDirectory(data), ...validateServices(data, services), ...validateIllustration(data, illustration), ...validateNamesEn(data, namesEn), ...validatePhotos(data, photos, new URL('../app/public/', import.meta.url)), ...validateTimetable(data, timetable), ...validateTimetable(data, erpingTimetable, 'erping'),
   ...(erpingIllustration ? validateIllustration(data, erpingIllustration, 'erping') : [])];
 if (errors.length) throw new Error(errors.join('\n'));
 const output = new URL('../app/public/data/', import.meta.url);

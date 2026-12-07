@@ -4,7 +4,7 @@
 
 模式：全新文字生成，沒有輸入 OSM 幾何、原俯視圖或校方照片。下列空間關係為先前觀察的概括描述，不是已驗收的幾何或現況。
 
-原始輸出：campus-concept-01.png；網站壓縮版本：app/public/assets/campus-concept-01.webp（格式轉換，未重新繪製）。
+原始輸出：campus-concept-01.png；網站壓縮版本 campus-concept-01.webp 與 `data/illustration-classic.json` 已於 2026-12-07 退場（前台早已不載入），可從 git 歷史或封存 bundle 取回。
 
 此稿存在生成的建築細節、植栽、水域島嶼、橋亭及路徑，不應宣稱實際存在。用於驗證視覺與互動方向，需依校方獨立來源校正後才可作正式導覽底圖。沒有因生成而保證位置精度或獲得校方商標／照片授權。
 
