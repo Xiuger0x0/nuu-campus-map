@@ -149,23 +149,6 @@
   text-align: center;
   pointer-events: none;
 }
-.anchor-bubble span {
-  display: inline-block;
-  max-width: 200px;
-  border-radius: 12px;
-  background: #fffef9;
-  color: #355341;
-  padding: 5px 9px;
-  font-size: 14px;
-  line-height: 1.25;
-  font-weight: 700;
-  box-shadow: 0 1px 4px #20372a44;
-  pointer-events: auto;
-}
-.illustration-anchor:is(.is-selected, :focus-visible) .anchor-bubble span {
-  background: #3f715b;
-  color: white;
-}
 /* 標籤：保留原圓角白框，不含圖示、代碼徽章等其他元素 */
 
 /* 2026-11-10 版面：上方控制收成一條實心工具列，地圖從工具列下方開始，搜尋不再蓋到地圖 */

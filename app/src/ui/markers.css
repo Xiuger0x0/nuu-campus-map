@@ -4,30 +4,6 @@
   text-align: center;
   pointer-events: none;
 }
-.illustration-anchor .anchor-bubble span {
-  display: inline-block;
-  white-space: nowrap;
-  border-radius: 12px;
-  background: #fffef9;
-  color: #355341;
-  padding: 4px 10px;
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 700;
-  box-shadow: 0 1px 4px #20372a44;
-}
-@media (hover: hover) {
-  .illustration-anchor:hover .anchor-bubble span {
-    color: #3f715b;
-    box-shadow:
-      0 0 0 2px #3f715b55,
-      0 1px 4px #20372a44;
-  }
-}
-.illustration-anchor:is(.is-selected, :focus-visible) .anchor-bubble span {
-  background: #3f715b;
-  color: white;
-}
 .illustration-anchor:focus-visible {
   outline: none;
 }
@@ -35,32 +11,6 @@
   overflow: visible;
   text-align: center;
   pointer-events: none;
-}
-.illustration-landmark .landmark-bubble span {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  white-space: nowrap;
-  border-radius: 10px;
-  background: #2f4a3cdd;
-  color: #fff;
-  padding: 2px 9px 2px 7px;
-  font-size: 12px;
-  line-height: 20px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-.illustration-landmark .landmark-bubble i {
-  width: 7px;
-  height: 7px;
-  border-radius: 2px;
-  background: #f2c46d;
-  flex: none;
-}
-.illustration-landmark.is-roundabout .landmark-bubble i {
-  border-radius: 50%;
-  background: none;
-  box-shadow: inset 0 0 0 2px #f2c46d;
 }
 .facility-icon {
   cursor: pointer;
@@ -125,8 +75,7 @@
   color: #7a4a2a;
 }
 /* 工作台：拖曳中的標記、前台會因重疊而隱藏的標記 */
-.is-editing .anchor-bubble span,
-.is-editing .landmark-bubble span {
+.is-editing .anchor-bubble span {
   outline: 3px solid #e0a32e;
   outline-offset: 1px;
 }
@@ -141,15 +90,7 @@
   cursor: grab;
 }
 /* 合併氣泡展開後的代碼小標籤 */
-.illustration-anchor.is-chip .anchor-bubble span {
-  font-size: 12px;
-  line-height: 18px;
-  padding: 3px 9px;
-}
 /* 多行系所名與代碼角標：代碼是輔助資訊，小而淡，放在氣泡右上角 */
-.illustration-anchor .anchor-bubble > span {
-  position: relative;
-}
 .illustration-anchor .anchor-line {
   display: block;
 }
@@ -185,12 +126,6 @@
   color: inherit;
 }
 /* 多行氣泡（如 D2 系＋所）：精簡字級與行距，圓角略小 */
-.illustration-anchor.is-multi .anchor-bubble > span {
-  font-size: 13px;
-  line-height: 17px;
-  padding: 3px 10px;
-  border-radius: 10px;
-}
 .illustration-anchor .anchor-bubble span.anchor-line {
   font-size: inherit;
   line-height: inherit;
@@ -235,21 +170,6 @@
     transform: scale(1.9);
     opacity: 0;
   }
-}
-.here-marker .here-label span {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 26px;
-  margin: 0 auto;
-  width: max-content;
-  padding: 0 10px;
-  border-radius: 13px;
-  background: #c8372d;
-  color: #fff;
-  font-size: 13px;
-  font-weight: 700;
-  box-shadow: 0 2px 8px #20372a40;
 }
 @media (prefers-reduced-motion: reduce) {
   .here-marker .here-pulse {

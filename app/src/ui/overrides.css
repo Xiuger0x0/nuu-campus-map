@@ -144,6 +144,56 @@
   display: none;
 }
 
+/*
+ * 地圖上的名稱標籤（Chip）：外觀用 HeroUI；字級、行高、內距沿用原值，
+ * 因為避讓與點擊範圍是依這些尺寸在程式裡算出來的（MapMarkers 的 labelWidth 等）。
+ * 標籤浮在插畫上，加彈出層陰影才看得出邊界。
+ */
+.map-label {
+  position: relative;
+  flex-direction: column;
+  max-width: none;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: var(--overlay-shadow);
+  pointer-events: auto;
+}
+.illustration-anchor.is-chip .map-label {
+  padding: 3px 9px;
+  font-size: 12px;
+  line-height: 18px;
+}
+.illustration-anchor.is-multi .map-label {
+  padding: 3px 10px;
+  font-size: 13px;
+  line-height: 17px;
+}
+.illustration-landmark .map-label {
+  padding: 2px 9px;
+  font-size: 12px;
+  font-weight: 600;
+}
+@media (hover: hover) {
+  .illustration-anchor:hover .map-label {
+    box-shadow:
+      0 0 0 2px var(--accent),
+      var(--overlay-shadow);
+  }
+}
+.illustration-anchor:focus-visible .map-label {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.here-chip {
+  height: 26px;
+  margin: 0 auto;
+  font-size: 13px;
+}
+
 /* 桌面搜尋欄一直展開：不顯示手機的搜尋入口與返回鈕 */
 .search-trigger,
 .search-close {

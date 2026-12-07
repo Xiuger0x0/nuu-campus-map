@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Chip } from '@heroui/react';
 import type { KeyboardEvent, PointerEvent } from 'react';
 import type { CampusIllustration, Category, SearchResult } from '../data/types';
 import { useLanguage } from './i18n';
@@ -513,10 +514,9 @@ export function MapMarkers({
                 height={LM_LINE + 8}
                 className="landmark-bubble"
               >
-                <span>
-                  <i aria-hidden="true" />
+                <Chip color="warning" variant="primary" className="map-label">
                   {label}
-                </span>
+                </Chip>
               </foreignObject>
             </g>
           );
@@ -572,7 +572,7 @@ export function MapMarkers({
                   height={LINE + 8}
                   className="anchor-bubble"
                 >
-                  <span>{label}</span>
+                  <Chip className="map-label">{label}</Chip>
                 </foreignObject>
               </g>
             </g>
@@ -647,7 +647,7 @@ export function MapMarkers({
                     height={lh + 8}
                     className="anchor-bubble"
                   >
-                    <span>
+                    <Chip color={active ? 'accent' : 'default'} variant="primary" className="map-label">
                       {label.split(NL).map((line, i) => (
                         <span key={i} className="anchor-line">
                           {line}
@@ -658,7 +658,7 @@ export function MapMarkers({
                           {badge}
                         </b>
                       )}
-                    </span>
+                    </Chip>
                   </foreignObject>
                 </g>
               </g>
@@ -729,7 +729,9 @@ export function MapMarkers({
             </>
           )}
           <foreignObject x={-60} y={selectedRef === hereRef ? -50 : -58} width={120} height={30} className="here-label">
-            <span>{t('你在這裡', 'You are here')}</span>
+            <Chip color="danger" variant="primary" className="map-label here-chip">
+              {t('你在這裡', 'You are here')}
+            </Chip>
           </foreignObject>
         </g>
       )}
