@@ -3,13 +3,22 @@ import assert from 'node:assert/strict';
 import { createDataProvider } from '../app/src/data/dataProvider.ts';
 import { createStore, stateFromUrl } from '../app/src/store/store.ts';
 import { getAggregateCounts, recordSearch } from '../app/src/analytics/track.ts';
-import { createProjection, inspectBootstrap, readJson, validateDirectory, validateServices, validateBindings } from '../tools/data-core.mjs';
+import {
+  createProjection,
+  inspectBootstrap,
+  readJson,
+  validateDirectory,
+  validateServices,
+  validateBindings,
+} from '../tools/data-core.mjs';
 
 import { normalizeDirectoryV2 } from '../tools/migrate-directory-v2.mjs';
 // 功能回歸使用固定 bootstrap fixture，不能把合法的日常名錄修改當作測試失敗。
 // 現行正本仍由 data:validate 驗證完整性與引用。
 const data = normalizeDirectoryV2(await readJson('data/bootstrap/floors-v1.json'));
-const services = { services: [{ ref: 'BJ-I1', unit: '營繕組', floor: '4F', keywords: ['修繕', '冷氣壞了', '門壞了', '報修'] }] };
+const services = {
+  services: [{ ref: 'BJ-I1', unit: '營繕組', floor: '4F', keywords: ['修繕', '冷氣壞了', '門壞了', '報修'] }],
+};
 const crs = await readJson('data/crs.json');
 const provider = createDataProvider(data, null, services.services);
 
@@ -30,9 +39,18 @@ test('A1 是一個父物件及三個分區，原始樓層只存一份且所有�
   const parent = data.buildings.find(b => b.ref === 'BJ-A1');
   assert.deepEqual(parent.floors, []);
   assert.equal(parent.name, '理工學院一館');
-  assert.deepEqual(provider.sectionsOf(parent.ref).map(s => s.ref), ['BJ-A1a', 'BJ-A1b', 'BJ-A1c']);
+  assert.deepEqual(
+    provider.sectionsOf(parent.ref).map(s => s.ref),
+    ['BJ-A1a', 'BJ-A1b', 'BJ-A1c'],
+  );
   assert.ok(data.sections.every(s => s.name === null && s.buildingRef === parent.ref));
-  assert.deepEqual(provider.getPOI(parent.ref).floors.filter(f => f.sectionRef === 'BJ-A1b').map(({ sectionRef, sectionCode, ...f }) => f), old.buildings.find(b => b.ref === 'BJ-A1b').floors);
+  assert.deepEqual(
+    provider
+      .getPOI(parent.ref)
+      .floors.filter(f => f.sectionRef === 'BJ-A1b')
+      .map(({ sectionRef, sectionCode, ...f }) => f),
+    old.buildings.find(b => b.ref === 'BJ-A1b').floors,
+  );
   assert.equal(provider.search('A1')[0].poi.ref, 'BJ-A1');
   assert.equal(provider.search('A1-a')[0].poi.ref, 'BJ-A1a');
   assert.equal(provider.getPOI('BJ-A1a').buildingRef, 'BJ-A1');
@@ -50,12 +68,24 @@ test('建築名稱去掉代碼但保留正式名稱中的數字，A2 不被猜�
 
 test('拒絕孤兒分區、跨校區、自指/分區鏈、重複分區與跨類別重複 ref', () => {
   for (const patch of [
-    s => { s.buildingRef = 'BJ-NOT-FOUND'; },
-    s => { s.buildingRef = 'EP-C1'; },
-    s => { s.buildingRef = s.ref; },
-    s => { s.buildingRef = 'BJ-A1b'; },
-    s => { s.sectionCode = 'b'; },
-    s => { s.ref = 'BJ-A1'; },
+    s => {
+      s.buildingRef = 'BJ-NOT-FOUND';
+    },
+    s => {
+      s.buildingRef = 'EP-C1';
+    },
+    s => {
+      s.buildingRef = s.ref;
+    },
+    s => {
+      s.buildingRef = 'BJ-A1b';
+    },
+    s => {
+      s.sectionCode = 'b';
+    },
+    s => {
+      s.ref = 'BJ-A1';
+    },
   ]) {
     const bad = structuredClone(data);
     patch(bad.sections[0]);
@@ -162,8 +192,8 @@ test('EPSG:3826 原點歸零，向東 X 正、向北 Z 負', () => {
   const project = createProjection(crs);
   const origin = crs.campuses.bajia.anchorWGS84;
   assert.deepEqual(project(origin.lng, origin.lat), [0, 0]);
-  assert.ok(project(origin.lng + .001, origin.lat)[0] > 90);
-  assert.ok(project(origin.lng, origin.lat + .001)[1] < -100);
+  assert.ok(project(origin.lng + 0.001, origin.lat)[0] > 90);
+  assert.ok(project(origin.lng, origin.lat + 0.001)[1] < -100);
 });
 test('bootstrap 決定性投影，保留來源，27 棟未綁定不得宣告 cutover', async () => {
   const first = await inspectBootstrap(data, crs);
@@ -185,7 +215,11 @@ test('本地綁定：暫定進預覽不放行，全部核實＋座標可讓 cuto
   const facilityRefs = data.facilities.filter(p => p.campus === 'bajia').map(p => p.ref);
   const anchor = crs.campuses.bajia.anchorWGS84;
   // 暫定綁定：地圖顯示 ref 與狀態，計入未綁定盤點，但不放行 cutover。
-  const provisional = { schemaVersion: 1, bindings: [{ osmId: outlineIds[0], ref: spatialRefs[0], levels: 5, status: 'provisional', source: '' }], points: [] };
+  const provisional = {
+    schemaVersion: 1,
+    bindings: [{ osmId: outlineIds[0], ref: spatialRefs[0], levels: 5, status: 'provisional', source: '' }],
+    points: [],
+  };
   const p = await inspectBootstrap(data, crs, provisional);
   const feature = p.map.features.find(row => row.id === outlineIds[0]);
   assert.equal(feature.ref, spatialRefs[0]);
@@ -195,9 +229,23 @@ test('本地綁定：暫定進預覽不放行，全部核實＋座標可讓 cuto
   assert.equal(p.audit.readyForCutover, false);
   assert.equal(p.audit.unboundDirectoryRefs.length, spatialRefs.length + facilityRefs.length - 1);
   // 全部核實綁定 + 每個設施座標 → cutover 就緒；證明維護者可核實放行。
-  const full = { schemaVersion: 1,
-    bindings: spatialRefs.map((ref, i) => ({ osmId: outlineIds[i], ref, levels: 3, status: 'confirmed', source: '總務處清冊' })),
-    points: facilityRefs.map(ref => ({ ref, purpose: 'service', lng: anchor.lng, lat: anchor.lat, status: 'confirmed', source: '總務處清冊' })),
+  const full = {
+    schemaVersion: 1,
+    bindings: spatialRefs.map((ref, i) => ({
+      osmId: outlineIds[i],
+      ref,
+      levels: 3,
+      status: 'confirmed',
+      source: '總務處清冊',
+    })),
+    points: facilityRefs.map(ref => ({
+      ref,
+      purpose: 'service',
+      lng: anchor.lng,
+      lat: anchor.lat,
+      status: 'confirmed',
+      source: '總務處清冊',
+    })),
   };
   assert.deepEqual(validateBindings(data, full, crs), []);
   const r = await inspectBootstrap(data, crs, full);
@@ -208,18 +256,64 @@ test('本地綁定：暫定進預覽不放行，全部核實＋座標可讓 cuto
 test('綁定驗證拒絕未知 ref、核實缺來源/樓層、越界座標與無效輪廓', async () => {
   const base = { schemaVersion: 1, bindings: [], points: [] };
   const anchor = crs.campuses.bajia.anchorWGS84;
-  assert.ok(validateBindings(data, { ...base, bindings: [{ osmId: 'way/1', ref: 'BJ-NONE', status: 'confirmed', source: 'x', levels: 3 }] }, crs).some(e => e.includes('不在')));
-  assert.ok(validateBindings(data, { ...base, bindings: [{ osmId: 'way/1', ref: 'BJ-A1', status: 'confirmed', source: '', levels: 3 }] }, crs).some(e => e.includes('來源')));
-  assert.ok(validateBindings(data, { ...base, bindings: [{ osmId: 'way/1', ref: 'BJ-A1', status: 'confirmed', source: 'x' }] }, crs).some(e => e.includes('樓層')));
-  assert.ok(validateBindings(data, { ...base, points: [{ ref: 'BJ-AED-1', purpose: 'service', lng: 0, lat: 0, status: 'provisional', source: '' }] }, crs).some(e => e.includes('範圍')));
-  assert.deepEqual(validateBindings(data, { ...base, bindings: [{ osmId: 'way/1', ref: 'BJ-A1', status: 'provisional', source: '' }], points: [{ ref: 'BJ-AED-1', purpose: 'service', lng: anchor.lng, lat: anchor.lat, status: 'provisional', source: '' }] }, crs), []);
+  assert.ok(
+    validateBindings(
+      data,
+      { ...base, bindings: [{ osmId: 'way/1', ref: 'BJ-NONE', status: 'confirmed', source: 'x', levels: 3 }] },
+      crs,
+    ).some(e => e.includes('不在')),
+  );
+  assert.ok(
+    validateBindings(
+      data,
+      { ...base, bindings: [{ osmId: 'way/1', ref: 'BJ-A1', status: 'confirmed', source: '', levels: 3 }] },
+      crs,
+    ).some(e => e.includes('來源')),
+  );
+  assert.ok(
+    validateBindings(
+      data,
+      { ...base, bindings: [{ osmId: 'way/1', ref: 'BJ-A1', status: 'confirmed', source: 'x' }] },
+      crs,
+    ).some(e => e.includes('樓層')),
+  );
+  assert.ok(
+    validateBindings(
+      data,
+      { ...base, points: [{ ref: 'BJ-AED-1', purpose: 'service', lng: 0, lat: 0, status: 'provisional', source: '' }] },
+      crs,
+    ).some(e => e.includes('範圍')),
+  );
+  assert.deepEqual(
+    validateBindings(
+      data,
+      {
+        ...base,
+        bindings: [{ osmId: 'way/1', ref: 'BJ-A1', status: 'provisional', source: '' }],
+        points: [
+          { ref: 'BJ-AED-1', purpose: 'service', lng: anchor.lng, lat: anchor.lat, status: 'provisional', source: '' },
+        ],
+      },
+      crs,
+    ),
+    [],
+  );
   // 綁定到不存在的輪廓，inspectBootstrap 會擋下。
-  await assert.rejects(inspectBootstrap(data, crs, { schemaVersion: 1, bindings: [{ osmId: 'way/999999999', ref: 'BJ-A1', status: 'provisional', source: '' }], points: [] }), /有效建物輪廓/);
+  await assert.rejects(
+    inspectBootstrap(data, crs, {
+      schemaVersion: 1,
+      bindings: [{ osmId: 'way/999999999', ref: 'BJ-A1', status: 'provisional', source: '' }],
+      points: [],
+    }),
+    /有效建物輪廓/,
+  );
 });
 test('Store 不依賴 React，取消訂閱後不再收到更新', () => {
   const store = createStore();
   let calls = 0;
-  const unsubscribe = store.subscribe(() => { calls++; });
+  const unsubscribe = store.subscribe(() => {
+    calls++;
+  });
   store.setState({ selectedRef: 'BJ-I1' });
   assert.equal(store.getState().selectedRef, 'BJ-I1');
   unsubscribe();
@@ -242,7 +336,14 @@ test('切換校區清除搜尋與詳情，不能選取另一校區的地點', ()
   const state = createStore();
   state.setState({ query: '機械', activeCat: 'teaching', selectedRef: 'BJ-A1' });
   state.setState({ campus: 'erping' });
-  assert.deepEqual(state.getState(), { campus: 'erping', query: '', activeCat: 'all', selectedRef: null, viewMode: 'map', hereRef: null });
+  assert.deepEqual(state.getState(), {
+    campus: 'erping',
+    query: '',
+    activeCat: 'all',
+    selectedRef: null,
+    viewMode: 'map',
+    hereRef: null,
+  });
   state.setState({ selectedRef: 'BJ-A1' });
   assert.equal(state.getState().selectedRef, null, '二坪山不能選八甲地點');
   state.setState({ selectedRef: 'EP-C1', query: '管理學院' });
@@ -257,16 +358,29 @@ test('切換校區清除搜尋與詳情，不能選取另一校區的地點', ()
 test('樓層使用屬性：選填、繼承整棟、覆寫時併入多分類', () => {
   const mixed = {
     schemaVersion: 2,
-    buildings: [{ ref: 'BJ-Z1', campus: 'bajia', code: 'Z1', name: '測試行政大樓', kind: 'building', cat: 'admin', keywords: [], floors: [
-      { f: '1F', units: ['出納組'] },
-      { f: '3F', units: ['資訊工程學系'], cat: 'teaching' },
-    ] }],
-    sections: [], facilities: [],
+    buildings: [
+      {
+        ref: 'BJ-Z1',
+        campus: 'bajia',
+        code: 'Z1',
+        name: '測試行政大樓',
+        kind: 'building',
+        cat: 'admin',
+        keywords: [],
+        floors: [
+          { f: '1F', units: ['出納組'] },
+          { f: '3F', units: ['資訊工程學系'], cat: 'teaching' },
+        ],
+      },
+    ],
+    sections: [],
+    facilities: [],
   };
   // 合法：樓層 cat 選填，未填繼承整棟，填了要合法。
   assert.equal(validateDirectory(mixed).length, 0);
   // 非法樓層分類要被擋。
-  const bad = structuredClone(mixed); bad.buildings[0].floors[1].cat = 'bogus';
+  const bad = structuredClone(mixed);
+  bad.buildings[0].floors[1].cat = 'bogus';
   assert.ok(validateDirectory(bad).some(e => e.includes('樓層分類錯誤')));
   // 衍生：行政大樓內有教學樓層 → 同時可被「找行政」與「找教室」命中。
   const poi = createDataProvider(mixed).getPOI('BJ-Z1');

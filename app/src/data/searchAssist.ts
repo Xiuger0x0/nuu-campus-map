@@ -6,11 +6,11 @@ import CLASSROOMS from '../../../data/classrooms.json';
 type Provider = { pois: POI[]; search: (query: string) => SearchResult[]; getPOI: (ref: string) => POI | undefined };
 
 export type Suggestion = {
-  ref: string;          // 要選取的名錄 ref
-  label: string;        // 主要文字
-  code?: string;        // 建築或分區代碼
-  detail: string;       // 次要說明：命中的業務、樓層或所在建築
-  note?: string;        // 選取後顯示在詳情的提醒
+  ref: string; // 要選取的名錄 ref
+  label: string; // 主要文字
+  code?: string; // 建築或分區代碼
+  detail: string; // 次要說明：命中的業務、樓層或所在建築
+  note?: string; // 選取後顯示在詳情的提醒
   kind: 'classroom' | 'result';
 };
 
@@ -30,8 +30,10 @@ export function classroomCode(query: string, provider: Provider): { poi: POI; ro
   const m = query.normalize('NFKC').trim().match(CODE);
   if (!m) return null;
   const code = m[1].toLowerCase();
-  const poi = provider.pois.find(p => (p.kind === 'building' || p.kind === 'building_section') && p.code?.toLowerCase() === code)
-    ?? provider.pois.find(p => p.kind === 'building' && p.code?.toLowerCase() === code.replace(/[a-z]$/, ''));
+  const poi =
+    provider.pois.find(
+      p => (p.kind === 'building' || p.kind === 'building_section') && p.code?.toLowerCase() === code,
+    ) ?? provider.pois.find(p => p.kind === 'building' && p.code?.toLowerCase() === code.replace(/[a-z]$/, ''));
   return poi ? { poi, room: m[2] } : null;
 }
 
@@ -55,7 +57,8 @@ function abbrevFloor(poi: POI, text: string): { f: string; unit: string } | null
   return hits.find(h => OFFICE_UNIT.test(h.unit)) ?? hits[0] ?? null;
 }
 
-const parentName =(poi: POI, provider: Provider) => poi.kind === 'building_section' && poi.buildingRef ? provider.getPOI(poi.buildingRef)?.name ?? poi.name : poi.name;
+const parentName = (poi: POI, provider: Provider) =>
+  poi.kind === 'building_section' && poi.buildingRef ? (provider.getPOI(poi.buildingRef)?.name ?? poi.name) : poi.name;
 
 export function suggestions(query: string, provider: Provider, limit = 8): Suggestion[] {
   const text = query.trim();
@@ -67,39 +70,80 @@ export function suggestions(query: string, provider: Provider, limit = 8): Sugge
     const info = roomInfo(room.poi.code ?? '', room.room);
     const label = `${room.poi.code}-${room.room}`;
     const floorText = info.floor ? `${info.floor}（依課務組教室代碼規則）` : '樓層無法由代碼判斷';
-    out.push({ kind: 'classroom', ref: room.poi.ref, label, code: room.poi.code,
-      detail: info.floor ? `${where}・${info.floor}${info.listed ? '' : '（開課表未見此教室）'}` : `帶到 ${where}${info.listed ? '' : '（開課表未見此教室）'}`,
-      note: `教室 ${label}：${floorText}。${info.listed ? `${CLASSROOMS.courseList.semester} 開課表有此教室；` : `${CLASSROOMS.courseList.semester} 開課表沒有這個代碼，請再核對課表；`}房間在樓層中的位置尚未建檔。` });
+    out.push({
+      kind: 'classroom',
+      ref: room.poi.ref,
+      label,
+      code: room.poi.code,
+      detail: info.floor
+        ? `${where}・${info.floor}${info.listed ? '' : '（開課表未見此教室）'}`
+        : `帶到 ${where}${info.listed ? '' : '（開課表未見此教室）'}`,
+      note: `教室 ${label}：${floorText}。${info.listed ? `${CLASSROOMS.courseList.semester} 開課表有此教室；` : `${CLASSROOMS.courseList.semester} 開課表沒有這個代碼，請再核對課表；`}房間在樓層中的位置尚未建檔。`,
+    });
   }
   for (const r of provider.search(text)) {
     if (out.length >= limit) break;
     if (out.some(s => s.ref === r.poi.ref)) continue;
     const poi = r.poi;
-    const service = r.matchedServices[0], floor = r.matchedFloors[0];
+    const service = r.matchedServices[0],
+      floor = r.matchedFloors[0];
     // 業務、樓層都沒直接命中時，看是不是系所簡稱，找出對應的單位與樓層
     const abbrev = !service && !floor ? abbrevFloor(poi, text) : null;
-    const located = poi.kind === 'facility' && poi.location?.buildingRef ? provider.getPOI(poi.location.buildingRef) : null;
-    const detail = service ? `${service.unit}・${service.floor}`
-      : floor ? `${floor.f}・${floor.units.find(u => normalizeQuery(u).includes(normalizeQuery(text))) ?? floor.units.join('、')}`
-      : abbrev ? `${abbrev.f}・${abbrev.unit}`
-      : poi.kind === 'facility' ? (located ? `位於 ${located.name}${poi.location?.floor ? '・' + poi.location.floor : ''}` : '位置待核')
-      : r.keywordMatch ? '關鍵字相符' : '';
-    const note = service ? `${service.unit}在 ${service.floor}。` : floor ? `${floor.f}：${floor.units.join('、')}` : abbrev ? `${abbrev.unit}在 ${abbrev.f}。` : undefined;
-    out.push({ kind: 'result', ref: poi.ref, label: poi.kind === 'building_section' ? parentName(poi, provider) : poi.name, code: poi.code, detail, note });
+    const located =
+      poi.kind === 'facility' && poi.location?.buildingRef ? provider.getPOI(poi.location.buildingRef) : null;
+    const detail = service
+      ? `${service.unit}・${service.floor}`
+      : floor
+        ? `${floor.f}・${floor.units.find(u => normalizeQuery(u).includes(normalizeQuery(text))) ?? floor.units.join('、')}`
+        : abbrev
+          ? `${abbrev.f}・${abbrev.unit}`
+          : poi.kind === 'facility'
+            ? located
+              ? `位於 ${located.name}${poi.location?.floor ? '・' + poi.location.floor : ''}`
+              : '位置待核'
+            : r.keywordMatch
+              ? '關鍵字相符'
+              : '';
+    const note = service
+      ? `${service.unit}在 ${service.floor}。`
+      : floor
+        ? `${floor.f}：${floor.units.join('、')}`
+        : abbrev
+          ? `${abbrev.unit}在 ${abbrev.f}。`
+          : undefined;
+    out.push({
+      kind: 'result',
+      ref: poi.ref,
+      label: poi.kind === 'building_section' ? parentName(poi, provider) : poi.name,
+      code: poi.code,
+      detail,
+      note,
+    });
   }
   return out;
 }
 
 // 查無結果：以兩字片段重疊找相近的地點（名稱、關鍵字、樓層單位），最多 3 筆。
-const bigrams = (value: string) => { const s = normalizeQuery(value); const set = new Set<string>(); for (let i = 0; i < s.length - 1; i++) set.add(s.slice(i, i + 2)); if (s.length === 1) set.add(s); return set; };
+const bigrams = (value: string) => {
+  const s = normalizeQuery(value);
+  const set = new Set<string>();
+  for (let i = 0; i < s.length - 1; i++) set.add(s.slice(i, i + 2));
+  if (s.length === 1) set.add(s);
+  return set;
+};
 export function similar(query: string, provider: Provider, limit = 3): POI[] {
   const q = bigrams(query);
   if (!q.size) return [];
-  const scored = provider.pois.filter(p => p.kind !== 'building_section').map(p => {
-    const hay = bigrams([p.name, p.code ?? '', ...p.keywords, ...p.floors.flatMap(f => f.units)].join(' '));
-    let hit = 0; for (const g of q) if (hay.has(g)) hit++;
-    return { p, score: hit / q.size };
-  // 至少三成的兩字片段重疊才算相近，避免英文只因一個片段（library／parking 的 ar）就被推薦
-  }).filter(x => x.score >= 0.3).sort((a, b) => b.score - a.score);
+  const scored = provider.pois
+    .filter(p => p.kind !== 'building_section')
+    .map(p => {
+      const hay = bigrams([p.name, p.code ?? '', ...p.keywords, ...p.floors.flatMap(f => f.units)].join(' '));
+      let hit = 0;
+      for (const g of q) if (hay.has(g)) hit++;
+      return { p, score: hit / q.size };
+      // 至少三成的兩字片段重疊才算相近，避免英文只因一個片段（library／parking 的 ar）就被推薦
+    })
+    .filter(x => x.score >= 0.3)
+    .sort((a, b) => b.score - a.score);
   return scored.slice(0, limit).map(x => x.p);
 }

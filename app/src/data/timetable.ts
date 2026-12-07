@@ -2,11 +2,24 @@
 export type DepartureKind = { name: string; nameEn: string; schoolDaysOnly: boolean; stops: string[] };
 export type Departure = { time: string; kind: string; to: string; via?: string; note?: string };
 export type Timetable = {
-  schemaVersion: 1; title: string; term: string; version: string; source: string; sourceFile: string; sourceUpdated: string;
-  baseStop: string; alightOnly?: Record<string, string>; kinds: Record<string, DepartureKind>; departures: Departure[]; notes: string[];
+  schemaVersion: 1;
+  title: string;
+  term: string;
+  version: string;
+  source: string;
+  sourceFile: string;
+  sourceUpdated: string;
+  baseStop: string;
+  alightOnly?: Record<string, string>;
+  kinds: Record<string, DepartureKind>;
+  departures: Departure[];
+  notes: string[];
 };
 
-const minutesOf = (time: string) => { const [h, m] = time.split(':').map(Number); return h * 60 + m; };
+const minutesOf = (time: string) => {
+  const [h, m] = time.split(':').map(Number);
+  return h * 60 + m;
+};
 
 /** 這個站牌會出現的班次（依各班別的停靠站） */
 export function departuresAt(tt: Timetable, stopRef: string): Departure[] {

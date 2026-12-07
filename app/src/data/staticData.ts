@@ -27,7 +27,9 @@ export function fetchDataFile<T>(name: DataFile): Promise<T | null> {
     pending = fetch(`${base}data/${name}.json`).then(r => (r.ok ? r.json() : null));
     cache.set(name, pending);
     pending.then(
-      value => { if (value == null) cache.delete(name); },
+      value => {
+        if (value == null) cache.delete(name);
+      },
       () => cache.delete(name),
     );
   }
@@ -47,6 +49,8 @@ export async function loadPhotos(): Promise<PlacePhoto[]> {
 
 /** 站牌表定時刻（選填）：八甲 bus-timetable、二坪山 bus-timetable-erping；讀不到回 null，不影響其他功能。 */
 export async function loadTimetable(campus: Campus): Promise<Timetable | null> {
-  const value = await fetchDataFile<Timetable>(campus === 'erping' ? 'bus-timetable-erping' : 'bus-timetable').catch(() => null);
+  const value = await fetchDataFile<Timetable>(campus === 'erping' ? 'bus-timetable-erping' : 'bus-timetable').catch(
+    () => null,
+  );
   return value?.schemaVersion === 1 && Array.isArray(value.departures) ? value : null;
 }

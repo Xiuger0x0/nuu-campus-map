@@ -11,6 +11,9 @@ test('現場 QR 網址帶入「你在這裡」，只認八甲 ref', () => {
 });
 
 test('QR 內容只帶校區與 here；分享網址不帶 here', () => {
-  assert.equal(hereUrl('BJ-BUS-4', 'http://example.test/map/?poi=BJ-L1#x'), 'http://example.test/map/?campus=bajia&here=BJ-BUS-4');
+  assert.equal(
+    hereUrl('BJ-BUS-4', 'http://example.test/map/?poi=BJ-L1#x'),
+    'http://example.test/map/?campus=bajia&here=BJ-BUS-4',
+  );
   assert.ok(!shareUrl('BJ-L1', 'http://example.test/?here=BJ-BUS-1').includes('here='));
 });

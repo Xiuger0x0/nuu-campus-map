@@ -3,7 +3,8 @@
 import { readFileSync, existsSync } from 'node:fs';
 
 const TOKEN_URL = 'https://tdx.transportdata.tw/auth/realms/TDXConnect/protocol/openid-connect/token';
-const ETA_URL = route => `https://tdx.transportdata.tw/api/basic/v2/Bus/EstimatedTimeOfArrival/InterCity/${encodeURIComponent(route)}?%24format=JSON`;
+const ETA_URL = route =>
+  `https://tdx.transportdata.tw/api/basic/v2/Bus/EstimatedTimeOfArrival/InterCity/${encodeURIComponent(route)}?%24format=JSON`;
 // 只轉送校內的站：八甲校區1、八甲校區2，以及二坪山的「聯合大學」站（ADR-043）
 const CAMPUS_STOP = /^(八甲校區|聯合大學$)/;
 const CACHE_MS = 20_000;
@@ -39,22 +40,36 @@ export function simplifyEta(rows) {
 }
 
 export function tdxProxy({ envFile = new URL('../.env.local', import.meta.url) } = {}) {
-  let token = null, tokenUntil = 0;
+  let token = null,
+    tokenUntil = 0;
   const cache = new Map();
   async function getToken(env) {
     if (token && Date.now() < tokenUntil) return token;
-    const res = await fetch(TOKEN_URL, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({ grant_type: 'client_credentials', client_id: env.TDX_CLIENT_ID, client_secret: env.TDX_CLIENT_SECRET }) });
+    const res = await fetch(TOKEN_URL, {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        grant_type: 'client_credentials',
+        client_id: env.TDX_CLIENT_ID,
+        client_secret: env.TDX_CLIENT_SECRET,
+      }),
+    });
     if (!res.ok) throw new Error('token ' + res.status);
     const json = await res.json();
-    token = json.access_token; tokenUntil = Date.now() + Math.max(60, (json.expires_in ?? 3600) - 120) * 1000;
+    token = json.access_token;
+    tokenUntil = Date.now() + Math.max(60, (json.expires_in ?? 3600) - 120) * 1000;
     return token;
   }
   return {
     name: 'nuu-tdx-proxy',
     configureServer(server) {
       server.middlewares.use('/api/bus-live', async (req, res) => {
-        const send = (status, body) => { res.statusCode = status; res.setHeader('content-type', 'application/json; charset=utf-8'); res.setHeader('cache-control', 'no-store'); res.end(JSON.stringify(body)); };
+        const send = (status, body) => {
+          res.statusCode = status;
+          res.setHeader('content-type', 'application/json; charset=utf-8');
+          res.setHeader('cache-control', 'no-store');
+          res.end(JSON.stringify(body));
+        };
         const route = new URL(req.url ?? '', 'http://local').searchParams.get('route') ?? '5815';
         if (!/^\d{3,5}$/.test(route)) return send(400, { ok: false, reason: 'bad-route' });
         const env = readEnv(envFile);
@@ -62,10 +77,18 @@ export function tdxProxy({ envFile = new URL('../.env.local', import.meta.url) }
         const hit = cache.get(route);
         if (hit && Date.now() - hit.at < CACHE_MS) return send(200, hit.body);
         try {
-          const r = await fetch(ETA_URL(route), { headers: { authorization: `Bearer ${await getToken(env)}`, 'accept-encoding': 'gzip' } });
+          const r = await fetch(ETA_URL(route), {
+            headers: { authorization: `Bearer ${await getToken(env)}`, 'accept-encoding': 'gzip' },
+          });
           if (r.status === 401) token = null;
           if (!r.ok) return send(200, { ok: false, reason: 'tdx-' + r.status });
-          const body = { ok: true, route, source: 'TDX 運輸資料流通服務', fetchedAt: new Date().toISOString(), stops: simplifyEta(await r.json()) };
+          const body = {
+            ok: true,
+            route,
+            source: 'TDX 運輸資料流通服務',
+            fetchedAt: new Date().toISOString(),
+            stops: simplifyEta(await r.json()),
+          };
           cache.set(route, { at: Date.now(), body });
           send(200, body);
         } catch (error) {

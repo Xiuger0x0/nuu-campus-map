@@ -1,0 +1,12 @@
+# 只格式化程式與樣式；資料、文件與產物維持原樣（部分以雜湊鎖定）
+*
+!*/
+!app/src/**/*.ts
+!app/src/**/*.tsx
+!app/src/**/*.css
+!app/vite.config.ts
+!tools/**/*.mjs
+!tools/editor/src/**
+!tests/*.mjs
+node_modules/
+dist/

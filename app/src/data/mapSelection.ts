@@ -6,6 +6,8 @@ export function mapFocus(map: ReferenceMap, ref: string): Point | null {
   if (anchor) return anchor.point;
   const points = map.features.filter(f => f.ref === ref).flatMap(f => f.points);
   if (!points.length) return null;
-  return [(Math.min(...points.map(p => p[0])) + Math.max(...points.map(p => p[0]))) / 2,
-    (Math.min(...points.map(p => p[1])) + Math.max(...points.map(p => p[1]))) / 2];
+  return [
+    (Math.min(...points.map(p => p[0])) + Math.max(...points.map(p => p[0]))) / 2,
+    (Math.min(...points.map(p => p[1])) + Math.max(...points.map(p => p[1]))) / 2,
+  ];
 }

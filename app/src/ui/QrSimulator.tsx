@@ -6,7 +6,8 @@ type Stop = { ref: string; name: string; near?: string };
 /** 現場 QR 碼內容：只帶校區與「你在這裡」，不帶其他狀態 */
 export function hereUrl(ref: string, base: string) {
   const url = new URL(base);
-  url.search = ''; url.hash = '';
+  url.search = '';
+  url.hash = '';
   url.searchParams.set('campus', 'bajia');
   url.searchParams.set('here', ref);
   return url.href;
@@ -21,33 +22,61 @@ export function QrSimulator() {
   const [codes, setCodes] = useState<Record<string, string>>({});
   const base = `${window.location.origin}${window.location.pathname}`;
   useEffect(() => {
-    fetchDataFile<{ facilities: (Stop & { type: string; campus: string })[] }>('floors')
-      .then(d => setStops((d?.facilities ?? []).filter(f => f.campus === 'bajia' && f.type === 'bus')));
+    fetchDataFile<{ facilities: (Stop & { type: string; campus: string })[] }>('floors').then(d =>
+      setStops((d?.facilities ?? []).filter(f => f.campus === 'bajia' && f.type === 'bus')),
+    );
   }, []);
   useEffect(() => {
     if (!stops.length) return;
     // QR 產生器只在這一頁載入，不進主程式首屏
     import('qrcode').then(async ({ default: QRCode }) => {
-      const entries = await Promise.all(stops.map(async s => [s.ref, await QRCode.toDataURL(hereUrl(s.ref, base), { margin: 1, width: 360, errorCorrectionLevel: 'M', color: { dark: '#20372a', light: '#ffffff' } })] as const));
+      const entries = await Promise.all(
+        stops.map(
+          async s =>
+            [
+              s.ref,
+              await QRCode.toDataURL(hereUrl(s.ref, base), {
+                margin: 1,
+                width: 360,
+                errorCorrectionLevel: 'M',
+                color: { dark: '#20372a', light: '#ffffff' },
+              }),
+            ] as const,
+        ),
+      );
       setCodes(Object.fromEntries(entries));
     });
   }, [stops, base]);
-  return <main className="qr-sim">
-    <header>
-      <h1>現場 QR 牌面模擬</h1>
-      <p>每個站牌旁張貼一張。掃描後開啟校園地圖，顯示「你在這裡」、下一班車與附近建築。</p>
-      <p className="qr-sim-warn">目前 QR 碼指向本機開發網址（{base}），手機掃不到；請用「模擬掃描」。正式張貼前須改為正式網域並重新產生。</p>
-    </header>
-    <div className="qr-sim-grid">
-      {stops.map(s => <article key={s.ref} className="qr-card">
-        <p className="qr-card-eyebrow">國立聯合大學・八甲校區</p>
-        <h2>你在：{s.name}</h2>
-        {codes[s.ref] ? <img src={codes[s.ref]} alt={`${s.name} 的 QR 碼`} width={180} height={180} /> : <div className="qr-card-loading" />}
-        {/* 只能下車的站（名錄註明）：牌面改提示附近搭車處，不寫下一班 */}
-        <p className="qr-card-cta">{s.near?.includes('只能下車') ? '掃描看校園地圖與附近搭車處' : '掃描看校園地圖與下一班車'}</p>
-        <code>{s.ref}</code>
-        <a className="qr-card-sim" href={hereUrl(s.ref, base)}>模擬掃描 →</a>
-      </article>)}
-    </div>
-  </main>;
+  return (
+    <main className="qr-sim">
+      <header>
+        <h1>現場 QR 牌面模擬</h1>
+        <p>每個站牌旁張貼一張。掃描後開啟校園地圖，顯示「你在這裡」、下一班車與附近建築。</p>
+        <p className="qr-sim-warn">
+          目前 QR 碼指向本機開發網址（{base}），手機掃不到；請用「模擬掃描」。正式張貼前須改為正式網域並重新產生。
+        </p>
+      </header>
+      <div className="qr-sim-grid">
+        {stops.map(s => (
+          <article key={s.ref} className="qr-card">
+            <p className="qr-card-eyebrow">國立聯合大學・八甲校區</p>
+            <h2>你在：{s.name}</h2>
+            {codes[s.ref] ? (
+              <img src={codes[s.ref]} alt={`${s.name} 的 QR 碼`} width={180} height={180} />
+            ) : (
+              <div className="qr-card-loading" />
+            )}
+            {/* 只能下車的站（名錄註明）：牌面改提示附近搭車處，不寫下一班 */}
+            <p className="qr-card-cta">
+              {s.near?.includes('只能下車') ? '掃描看校園地圖與附近搭車處' : '掃描看校園地圖與下一班車'}
+            </p>
+            <code>{s.ref}</code>
+            <a className="qr-card-sim" href={hereUrl(s.ref, base)}>
+              模擬掃描 →
+            </a>
+          </article>
+        ))}
+      </div>
+    </main>
+  );
 }

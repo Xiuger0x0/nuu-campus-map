@@ -15,7 +15,9 @@
     "build": "node tools/prepare-data.mjs && tsc --noEmit && vite build --config app/vite.config.ts",
     "preview": "vite preview --config app/vite.config.ts",
     "test": "tsx --test tests/*.test.mjs",
-    "check": "pnpm data:validate && pnpm test && pnpm build"
+    "check": "pnpm data:validate && pnpm format:check && pnpm test && pnpm build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "fast-xml-parser": "5.11.1",
@@ -29,6 +31,7 @@
     "@types/qrcode": "1.5.5",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
+    "prettier": "3.10.2",
     "tsx": "4.23.13",
     "typescript": "7.0.2",
     "vite": "8.2.2"

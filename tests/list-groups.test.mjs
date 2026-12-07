@@ -10,8 +10,13 @@ const items = browseItems(provider.pois, provider.services);
 
 test('清單瀏覽四類：宿舍、AED、站牌等歸到「其他」，每個建築與設施都至少出現一次', () => {
   assert.deepEqual([...new Set(items.map(i => i.group))], ['admin', 'teaching', 'dining', 'other']);
-  for (const ref of ['BJ-M6', 'BJ-AED-1', 'BJ-BUS-1', 'BJ-Q1']) assert.equal(items.find(i => i.ref === ref)?.group, 'other', ref);
-  for (const p of provider.pois.filter(p => p.kind !== 'building_section')) assert.ok(items.some(i => i.ref === p.ref), p.ref);
+  for (const ref of ['BJ-M6', 'BJ-AED-1', 'BJ-BUS-1', 'BJ-Q1'])
+    assert.equal(items.find(i => i.ref === ref)?.group, 'other', ref);
+  for (const p of provider.pois.filter(p => p.kind !== 'building_section'))
+    assert.ok(
+      items.some(i => i.ref === p.ref),
+      p.ref,
+    );
 });
 
 test('系所・教室：一個系所一張卡，標題是系名而不是院館名，點選帶到所在建築', () => {
@@ -21,8 +26,15 @@ test('系所・教室：一個系所一張卡，標題是系名而不是院館�
   assert.deepEqual(cs.label, ['學系', 'Department']);
   // 分區裡的系辦也要列出，但帶到整棟（前端不顯示分區）
   assert.equal(items.find(i => i.title === '化學工程學系').ref, 'BJ-A2');
-  assert.ok(items.some(i => i.group === 'teaching' && i.label[0] === '教室' && i.code === 'G1'), '共教大樓的共同教室');
-  assert.equal(new Set(items.filter(i => i.group === 'teaching').map(i => i.title)).size, items.filter(i => i.group === 'teaching').length, '不重複');
+  assert.ok(
+    items.some(i => i.group === 'teaching' && i.label[0] === '教室' && i.code === 'G1'),
+    '共教大樓的共同教室',
+  );
+  assert.equal(
+    new Set(items.filter(i => i.group === 'teaching').map(i => i.title)).size,
+    items.filter(i => i.group === 'teaching').length,
+    '不重複',
+  );
 });
 
 test('圖卡摘要是服務示意（業務詞），不條列樓層單位，也不含分區代碼或資料核對註記', () => {

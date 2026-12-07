@@ -8,7 +8,10 @@ import { moveUnit, convertToSection, promoteToBuilding } from '../tools/editor/s
 import { normalizeDirectoryV2 } from '../tools/migrate-directory-v2.mjs';
 import { readJson } from '../tools/data-core.mjs';
 
-const fixture = { directory: normalizeDirectoryV2(await readJson('data/bootstrap/floors-v1.json')), services: { services: [{ ref: 'BJ-I1', floor: '4F', unit: '營繕組', keywords: ['冷氣壞了'] }] } };
+const fixture = {
+  directory: normalizeDirectoryV2(await readJson('data/bootstrap/floors-v1.json')),
+  services: { services: [{ ref: 'BJ-I1', floor: '4F', unit: '營繕組', keywords: ['冷氣壞了'] }] },
+};
 async function setup(options) {
   const root = await mkdtemp(join(tmpdir(), 'nuu-editor-test-'));
   await mkdir(join(root, 'data'));
@@ -25,7 +28,10 @@ test('名錄搬遷同步業務詞，維持來源名稱與兩校區資料', () =>
   assert.deepEqual(moveUnit(bundle, 'BJ-I1', '4F', '營繕組', 'BJ-A1b', '6F'), { services: 1, facilities: 0 });
   assert.deepEqual(bundle.services.services[0], { ref: 'BJ-A1b', floor: '6F', unit: '營繕組', keywords: ['冷氣壞了'] });
   assert.deepEqual(validateBundle(bundle), []);
-  assert.deepEqual(bundle.directory.buildings.filter(b => b.campus === 'erping'), beforeErping);
+  assert.deepEqual(
+    bundle.directory.buildings.filter(b => b.campus === 'erping'),
+    beforeErping,
+  );
 });
 test('搬遷只更新明確相符的設施，不從整棟位置猜子區，跨校區不允許', () => {
   const bundle = structuredClone(fixture);
@@ -35,8 +41,15 @@ test('搬遷只更新明確相符的設施，不從整棟位置猜子區，跨�
   const source = bundle.directory.sections.find(s => s.ref === 'BJ-A1a');
   const nurse = structuredClone(bundle.directory.facilities.find(f => f.ref === 'BJ-NURSE-1'));
   moveUnit(bundle, source.ref, '7F', '哺乳室（A1-711 室）', 'BJ-A1b', '7F');
-  assert.deepEqual(bundle.directory.facilities.find(f => f.ref === nurse.ref), nurse);
-  assert.throws(() => moveUnit(bundle, 'BJ-I1', '4F', '營繕組', bundle.directory.buildings.find(b => b.campus === 'erping').ref, '1F'), /跨校區/);
+  assert.deepEqual(
+    bundle.directory.facilities.find(f => f.ref === nurse.ref),
+    nurse,
+  );
+  assert.throws(
+    () =>
+      moveUnit(bundle, 'BJ-I1', '4F', '營繕組', bundle.directory.buildings.find(b => b.campus === 'erping').ref, '1F'),
+    /跨校區/,
+  );
 });
 test('儲存拒絕孤兒關聯、保留正本；來源 metadata 不可被介面覆蓋', async () => {
   const { repository } = await setup();
@@ -51,7 +64,11 @@ test('儲存拒絕孤兒關聯、保留正本；來源 metadata 不可被介面�
 });
 test('儲存有差異、備份及可審閱的還原草稿，不允許舊版本覆蓋', async () => {
   let prepared = 0;
-  const { repository } = await setup({ afterSave: async () => { prepared++; } });
+  const { repository } = await setup({
+    afterSave: async () => {
+      prepared++;
+    },
+  });
   const original = await repository.snapshot();
   const changed = structuredClone(original);
   changed.directory.buildings[0].name = '測試用名稱';
@@ -74,12 +91,19 @@ test('同時儲存只允許一份基於目前 revision 的草稿成功', async (
   const { repository } = await setup();
   const snapshot = await repository.snapshot();
   snapshot.directory.buildings[0].name = '測試同時儲存';
-  const results = await Promise.allSettled([repository.save({ ...snapshot, note: '甲' }), repository.save({ ...snapshot, note: '乙' })]);
+  const results = await Promise.allSettled([
+    repository.save({ ...snapshot, note: '甲' }),
+    repository.save({ ...snapshot, note: '乙' }),
+  ]);
   assert.equal(results.filter(result => result.status === 'fulfilled').length, 1);
   assert.equal(results.filter(result => result.status === 'rejected').length, 1);
 });
 test('第二個檔案寫入失敗時，兩個正本都恢復原始位元內容', async () => {
-  const { root, repository } = await setup({ beforeWrite: async key => { if (key === 'services') throw new Error('模擬磁碟寫入失敗'); } });
+  const { root, repository } = await setup({
+    beforeWrite: async key => {
+      if (key === 'services') throw new Error('模擬磁碟寫入失敗');
+    },
+  });
   const original = await repository.snapshot();
   const raw = await readFile(join(root, 'data/floors.json'), 'utf8');
   const draft = structuredClone(original);
@@ -91,8 +115,14 @@ test('第二個檔案寫入失敗時，兩個正本都恢復原始位元內容',
 test('重啟可恢復中斷交易；未知外部修改時停止，避免自動覆蓋', async () => {
   const { root, repository } = await setup();
   await repository.snapshot();
-  const before = { directory: await readFile(join(root, 'data/floors.json'), 'utf8'), services: await readFile(join(root, 'data/admin-services.json'), 'utf8') };
-  const after = { ...before, directory: JSON.stringify({ ...fixture.directory, meta: { ...fixture.directory.meta, title: '中斷測試' } }) };
+  const before = {
+    directory: await readFile(join(root, 'data/floors.json'), 'utf8'),
+    services: await readFile(join(root, 'data/admin-services.json'), 'utf8'),
+  };
+  const after = {
+    ...before,
+    directory: JSON.stringify({ ...fixture.directory, meta: { ...fixture.directory.meta, title: '中斷測試' } }),
+  };
   await writeFile(join(root, '.local/data-editor/pending.json'), JSON.stringify({ before, after }));
   await writeFile(join(root, 'data/floors.json'), after.directory);
   await createRepository(root).initialize();
@@ -107,10 +137,35 @@ test('結構調整：三棟同名建築可正規化為一棟三區，ref/樓層/
   const a2a = bundle.directory.buildings.find(row => row.ref === 'BJ-A2a');
   const floors = structuredClone(a2a.floors);
   // 掛一個設施在 A2a，驗證轉換後會改掛父建築＋分區。
-  bundle.directory.facilities.push({ ref: 'BJ-TEST-A2', campus: 'bajia', type: 'aed', name: 'AED 測試', near: '二館', keywords: [], location: { environment: 'indoor', buildingRef: 'BJ-A2a' } });
-  bundle.directory.buildings.push({ ref: 'BJ-A2', campus: 'bajia', code: 'A2', name: '理工學院二館', kind: 'building', cat: 'teaching', floors: [], keywords: [] });
-  for (const [ref, sc] of [['BJ-A2a', 'a'], ['BJ-A2b', 'b'], ['BJ-A2c', 'c']]) convertToSection(bundle, ref, 'BJ-A2', sc);
-  assert.equal(bundle.directory.buildings.find(row => row.ref === 'BJ-A2a'), undefined);
+  bundle.directory.facilities.push({
+    ref: 'BJ-TEST-A2',
+    campus: 'bajia',
+    type: 'aed',
+    name: 'AED 測試',
+    near: '二館',
+    keywords: [],
+    location: { environment: 'indoor', buildingRef: 'BJ-A2a' },
+  });
+  bundle.directory.buildings.push({
+    ref: 'BJ-A2',
+    campus: 'bajia',
+    code: 'A2',
+    name: '理工學院二館',
+    kind: 'building',
+    cat: 'teaching',
+    floors: [],
+    keywords: [],
+  });
+  for (const [ref, sc] of [
+    ['BJ-A2a', 'a'],
+    ['BJ-A2b', 'b'],
+    ['BJ-A2c', 'c'],
+  ])
+    convertToSection(bundle, ref, 'BJ-A2', sc);
+  assert.equal(
+    bundle.directory.buildings.find(row => row.ref === 'BJ-A2a'),
+    undefined,
+  );
   const section = bundle.directory.sections.find(row => row.ref === 'BJ-A2a');
   assert.equal(section.kind, 'building_section');
   assert.equal(section.buildingRef, 'BJ-A2');
@@ -131,7 +186,16 @@ test('結構調整：三棟同名建築可正規化為一棟三區，ref/樓層/
 test('結構調整守衛：有子分區的建築不可直接轉分區、分區代碼不可同棟重複', () => {
   const bundle = structuredClone(fixture);
   assert.throws(() => convertToSection(bundle, 'BJ-A1', 'BJ-A2a', 'x'), /分區/); // A1 底下有 a/b/c
-  bundle.directory.buildings.push({ ref: 'BJ-A2', campus: 'bajia', code: 'A2', name: '理工學院二館', kind: 'building', cat: 'teaching', floors: [], keywords: [] });
+  bundle.directory.buildings.push({
+    ref: 'BJ-A2',
+    campus: 'bajia',
+    code: 'A2',
+    name: '理工學院二館',
+    kind: 'building',
+    cat: 'teaching',
+    floors: [],
+    keywords: [],
+  });
   convertToSection(bundle, 'BJ-A2a', 'BJ-A2', 'a');
   assert.throws(() => convertToSection(bundle, 'BJ-A2b', 'BJ-A2', 'a'), /相同分區代碼/);
 });
@@ -174,7 +238,8 @@ test('只變更排版不會出現名錄內容差異，結構毀損不會被接�
 test('插畫定位：可存氣泡與地標位置並保留欄位，地標其他欄位不可改', async () => {
   const root = await mkdtemp(join(tmpdir(), 'nuu-editor-illustration-'));
   await mkdir(join(root, 'data'));
-  for (const name of ['floors.json', 'admin-services.json', 'illustration.json', 'crs.json']) await writeFile(join(root, 'data', name), await readFile(join('data', name), 'utf8'));
+  for (const name of ['floors.json', 'admin-services.json', 'illustration.json', 'crs.json'])
+    await writeFile(join(root, 'data', name), await readFile(join('data', name), 'utf8'));
   const repository = createRepository(root);
   await repository.initialize();
   const snap = await repository.snapshot();
@@ -195,7 +260,10 @@ test('插畫定位：可存氣泡與地標位置並保留欄位，地標其他�
   again.illustration.landmarks[0].name = '北門';
   const renamed = await repository.review(again);
   assert.deepEqual(renamed.errors, []);
-  assert.deepEqual(renamed.changes.map(c => c.field), ['地標名稱']);
+  assert.deepEqual(
+    renamed.changes.map(c => c.field),
+    ['地標名稱'],
+  );
   again.illustration.landmarks[0].source = '亂改';
   assert.ok((await repository.review(again)).errors.some(e => e.includes('地標只能調整位置與名稱')));
 });
@@ -203,10 +271,23 @@ test('插畫定位：可存氣泡與地標位置並保留欄位，地標其他�
 test('英文名稱、照片、班車時刻、教室代碼：可在工作台維護，沿用共用驗證', async () => {
   const root = await mkdtemp(join(tmpdir(), 'nuu-editor-extra-'));
   await mkdir(join(root, 'data'));
-  for (const name of ['floors.json', 'admin-services.json', 'crs.json', 'names-en.json', 'photos.json', 'bus-timetable.json', 'bus-timetable-erping.json', 'classrooms.json']) await writeFile(join(root, 'data', name), await readFile(join('data', name), 'utf8'));
+  for (const name of [
+    'floors.json',
+    'admin-services.json',
+    'crs.json',
+    'names-en.json',
+    'photos.json',
+    'bus-timetable.json',
+    'bus-timetable-erping.json',
+    'classrooms.json',
+  ])
+    await writeFile(join(root, 'data', name), await readFile(join('data', name), 'utf8'));
   // 照片檔需存在才能通過檢查
   const photos = JSON.parse(await readFile('data/photos.json', 'utf8'));
-  for (const p of photos.photos) { await mkdir(join(root, 'app/public', p.image, '..'), { recursive: true }); await writeFile(join(root, 'app/public', p.image), ''); }
+  for (const p of photos.photos) {
+    await mkdir(join(root, 'app/public', p.image, '..'), { recursive: true });
+    await writeFile(join(root, 'app/public', p.image), '');
+  }
   const repository = createRepository(root);
   await repository.initialize();
   const snap = await repository.snapshot();
@@ -214,7 +295,13 @@ test('英文名稱、照片、班車時刻、教室代碼：可在工作台維�
   const draft = structuredClone(snap);
   draft.directory.facilities.find(f => f.ref === 'BJ-STORE-1').hours = '07:00–22:00';
   // 英文名稱：非校方網址會被擋
-  draft.namesEn.names.push({ ref: 'BJ-G1', nameEn: 'General Education Building', basis: 'place', source: 'https://example.com/x', confidence: 'official' });
+  draft.namesEn.names.push({
+    ref: 'BJ-G1',
+    nameEn: 'General Education Building',
+    basis: 'place',
+    source: 'https://example.com/x',
+    confidence: 'official',
+  });
   assert.ok((await repository.review(draft)).errors.some(e => e.includes('校方來源')));
   draft.namesEn.names.at(-1).source = 'https://www.nuu.edu.tw/p/412-1000-1.php?Lang=en';
   // 班車：改班次但沒更新轉錄日期 → 擋
@@ -233,18 +320,35 @@ test('英文名稱、照片、班車時刻、教室代碼：可在工作台維�
   draft.classrooms.rooms.A1 = [...draft.classrooms.rooms.A1, '999'];
   const review = await repository.review(draft);
   assert.deepEqual(review.errors, []);
-  assert.deepEqual([...new Set(review.changes.map(c => c.field))].sort(), ['hours', 'transcribed', '班次內容', '教室代碼', '英文名稱'].sort());
+  assert.deepEqual(
+    [...new Set(review.changes.map(c => c.field))].sort(),
+    ['hours', 'transcribed', '班次內容', '教室代碼', '英文名稱'].sort(),
+  );
   await repository.save({ ...draft, note: '測試：補資料' });
   const saved = JSON.parse(await readFile(join(root, 'data/bus-timetable.json'), 'utf8'));
   assert.equal(saved.departures[0].to, '二坪山校區（測試）');
-  assert.equal(JSON.parse(await readFile(join(root, 'data/names-en.json'), 'utf8')).names.at(-1).nameEn, 'General Education Building');
-  assert.equal(JSON.parse(await readFile(join(root, 'data/floors.json'), 'utf8')).facilities.find(f => f.ref === 'BJ-STORE-1').hours, '07:00–22:00');
+  assert.equal(
+    JSON.parse(await readFile(join(root, 'data/names-en.json'), 'utf8')).names.at(-1).nameEn,
+    'General Education Building',
+  );
+  assert.equal(
+    JSON.parse(await readFile(join(root, 'data/floors.json'), 'utf8')).facilities.find(f => f.ref === 'BJ-STORE-1')
+      .hours,
+    '07:00–22:00',
+  );
 });
 
 test('二坪山插畫定位（ADR-043）：存到 illustration-erping.json，八甲檔不動，熱區不可指向八甲地點', async () => {
   const root = await mkdtemp(join(tmpdir(), 'nuu-editor-erping-'));
   await mkdir(join(root, 'data'));
-  for (const name of ['floors.json', 'admin-services.json', 'illustration.json', 'illustration-erping.json', 'crs.json']) await writeFile(join(root, 'data', name), await readFile(join('data', name), 'utf8'));
+  for (const name of [
+    'floors.json',
+    'admin-services.json',
+    'illustration.json',
+    'illustration-erping.json',
+    'crs.json',
+  ])
+    await writeFile(join(root, 'data', name), await readFile(join('data', name), 'utf8'));
   const bajiaBefore = await readFile(join(root, 'data/illustration.json'), 'utf8');
   const repository = createRepository(root);
   await repository.initialize();
@@ -252,28 +356,60 @@ test('二坪山插畫定位（ADR-043）：存到 illustration-erping.json，八
   draft.illustrationErping.anchors.find(a => a.ref === 'EP-C1').x = 0.45;
   const review = await repository.review(draft);
   assert.deepEqual(review.errors, []);
-  assert.deepEqual(review.changes.map(c => c.field), ['二坪山插畫氣泡定位']);
+  assert.deepEqual(
+    review.changes.map(c => c.field),
+    ['二坪山插畫氣泡定位'],
+  );
   await repository.save({ ...draft, note: '測試：調整二坪氣泡' });
   const saved = JSON.parse(await readFile(join(root, 'data/illustration-erping.json'), 'utf8'));
   assert.equal(saved.anchors.find(a => a.ref === 'EP-C1').x, 0.45);
   assert.equal(await readFile(join(root, 'data/illustration.json'), 'utf8'), bajiaBefore, '八甲插畫檔不受影響');
   const wrong = structuredClone(await repository.snapshot());
-  wrong.illustrationErping.anchors.push({ ref: 'BJ-L1', x: .5, y: .5, status: 'draft', source: 'illustration-layout' });
+  wrong.illustrationErping.anchors.push({
+    ref: 'BJ-L1',
+    x: 0.5,
+    y: 0.5,
+    status: 'draft',
+    source: 'illustration-layout',
+  });
   assert.ok((await repository.review(wrong)).errors.some(e => e.includes('BJ-L1')));
 });
 
 test('工作台模式（2026-11-23）：只放行插畫定位與照片清單，其他正本的變更一律擋下', async () => {
   const root = await mkdtemp(join(tmpdir(), 'nuu-editor-manual-'));
   await mkdir(join(root, 'data'));
-  for (const name of ['floors.json', 'admin-services.json', 'crs.json', 'illustration.json', 'names-en.json', 'photos.json', 'bus-timetable.json']) await writeFile(join(root, 'data', name), await readFile(join('data', name), 'utf8'));
+  for (const name of [
+    'floors.json',
+    'admin-services.json',
+    'crs.json',
+    'illustration.json',
+    'names-en.json',
+    'photos.json',
+    'bus-timetable.json',
+  ])
+    await writeFile(join(root, 'data', name), await readFile(join('data', name), 'utf8'));
   const photos = JSON.parse(await readFile('data/photos.json', 'utf8'));
-  for (const p of photos.photos) { await mkdir(join(root, 'app/public', p.image, '..'), { recursive: true }); await writeFile(join(root, 'app/public', p.image), ''); }
+  for (const p of photos.photos) {
+    await mkdir(join(root, 'app/public', p.image, '..'), { recursive: true });
+    await writeFile(join(root, 'app/public', p.image), '');
+  }
   const repository = createRepository(root, { editable: MANUAL_EDITABLE });
   await repository.initialize();
   const snap = await repository.snapshot();
   // 名錄、英文名稱、班車時刻：擋下並說明改走 AI／資料流程
-  for (const change of [d => { d.directory.facilities[0].hours = '測試'; }, d => { d.namesEn.names[0].nameEn = 'Test'; }, d => { d.timetable.transcribed = '2026-11-23'; }]) {
-    const draft = structuredClone(snap); change(draft);
+  for (const change of [
+    d => {
+      d.directory.facilities[0].hours = '測試';
+    },
+    d => {
+      d.namesEn.names[0].nameEn = 'Test';
+    },
+    d => {
+      d.timetable.transcribed = '2026-11-23';
+    },
+  ]) {
+    const draft = structuredClone(snap);
+    change(draft);
     assert.ok((await repository.review(draft)).errors.some(e => e.includes('只開放插畫定位與實景照片')));
   }
   // 插畫定位與照片：可以（二坪山地點也能登記照片）
@@ -281,7 +417,14 @@ test('工作台模式（2026-11-23）：只放行插畫定位與照片清單，�
   draft.illustration.anchors[0].x = 0.5;
   await mkdir(join(root, 'app/public/assets/photos'), { recursive: true });
   await writeFile(join(root, 'app/public/assets/photos/ep-j1-20261123.jpg'), '');
-  draft.photos.photos.push({ ref: 'EP-J1', image: 'assets/photos/ep-j1-20261123.jpg', alt: '活動中心正面', credit: '測試', source: 'https://www.nuu.edu.tw/', license: '本校授權' });
+  draft.photos.photos.push({
+    ref: 'EP-J1',
+    image: 'assets/photos/ep-j1-20261123.jpg',
+    alt: '活動中心正面',
+    credit: '測試',
+    source: 'https://www.nuu.edu.tw/',
+    license: '本校授權',
+  });
   const review = await repository.review(draft);
   assert.deepEqual(review.errors, []);
   assert.deepEqual([...new Set(review.changes.map(c => c.field))].sort(), ['插畫氣泡定位', '實景照片'].sort());
