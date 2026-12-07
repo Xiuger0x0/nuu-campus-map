@@ -1,5 +1,6 @@
 import type { AdminService, Building, BuildingCategory, Category, DirectoryData, Floor, POI, ReferenceMap, SearchResult, CampusIllustration } from './types';
 import type { Campus } from './campuses';
+import { fetchDataFile } from './staticData';
 
 // 「台」與「臺」視為同字（名錄寫臺灣、臺文，學生常打台）
 export const normalizeQuery = (value: string) => value.normalize('NFKC').toLocaleLowerCase('zh-TW').replace(/[\s\-／/（）()]+/g, '').replace(/台/g, '臺').trim();
@@ -100,28 +101,32 @@ export function createDataProvider(data: DirectoryData, map: ReferenceMap | null
 export type DataProvider = ReturnType<typeof createDataProvider>;
 
 export async function loadDataProvider(campus: Campus = 'bajia'): Promise<DataProvider> {
-  const base = import.meta.env?.BASE_URL ?? '/';
-  const response = await fetch(`${base}data/floors.json`);
-  if (!response.ok) throw new Error('校園名錄暫時無法載入，請重試。');
-  const data: DirectoryData = await response.json();
-  if (data.schemaVersion !== 2 || !Array.isArray(data.buildings) || !Array.isArray(data.sections) || !Array.isArray(data.facilities)) throw new Error('校園資料格式不完整。');
-  let illustration: CampusIllustration | null = null;
-  const servicesResponse = await fetch(`${base}data/admin-services.json`);
-  if (!servicesResponse.ok) throw new Error('業務名錄暫時無法載入，請重試。');
-  const services: { services: AdminService[] } = await servicesResponse.json();
-  try {
+  // 三份同時下載；名錄與業務兩校區共用，切換校區時由快取直接取用。
+  const [data, services, art] = await Promise.all([
+    fetchDataFile<DirectoryData>('floors'),
+    fetchDataFile<{ services: AdminService[] }>('admin-services'),
     // 八甲 illustration.json；二坪山 illustration-erping.json（底圖到位前不存在，地圖模式停用）
-    const artResponse = await fetch(`${base}data/${campus === 'bajia' ? 'illustration' : 'illustration-erping'}.json`);
-    if (artResponse.ok) {
-      const candidate = await artResponse.json();
-      if (candidate.schemaVersion === 1 && candidate.status === 'concept' && candidate.width > 0 && candidate.height > 0 && Array.isArray(candidate.anchors) && candidate.anchors.every((a: unknown) => {
-        if (!a || typeof a !== 'object') return false;
-        const anchor = a as { ref?: string; x?: number; y?: number; status?: string };
-        return anchor.status === 'draft' && typeof anchor.ref === 'string' && [anchor.x, anchor.y].every(v => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 1);
-      }) && /^assets\/[a-z0-9-]+\.(webp|png)$/.test(candidate.image)) illustration = candidate;
-    }
-  } catch { /* 插畫缺漏時仍能使用名錄。 */ }
+    fetchDataFile<unknown>(campus === 'bajia' ? 'illustration' : 'illustration-erping').catch(() => null),
+  ]);
+  if (!data) throw new Error('校園名錄暫時無法載入，請重試。');
+  if (data.schemaVersion !== 2 || !Array.isArray(data.buildings) || !Array.isArray(data.sections) || !Array.isArray(data.facilities)) throw new Error('校園資料格式不完整。');
+  if (!services) throw new Error('業務名錄暫時無法載入，請重試。');
+  // 插畫缺漏或不合格時仍能使用名錄
+  const illustration = isValidIllustration(art) ? art : null;
   return createDataProvider(data, null, services.services, illustration, campus);
+}
+
+/** 只接受概念稿、草稿熱區且比例座標在 0–1、圖片限站內 assets/ 的插畫設定。 */
+function isValidIllustration(value: unknown): value is CampusIllustration {
+  if (!value || typeof value !== 'object') return false;
+  const candidate = value as { schemaVersion?: number; status?: string; width?: number; height?: number; anchors?: unknown; image?: unknown };
+  return candidate.schemaVersion === 1 && candidate.status === 'concept' && (candidate.width ?? 0) > 0 && (candidate.height ?? 0) > 0
+    && Array.isArray(candidate.anchors) && candidate.anchors.every((a: unknown) => {
+      if (!a || typeof a !== 'object') return false;
+      const anchor = a as { ref?: string; x?: number; y?: number; status?: string };
+      return anchor.status === 'draft' && typeof anchor.ref === 'string' && [anchor.x, anchor.y].every(v => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 1);
+    })
+    && typeof candidate.image === 'string' && /^assets\/[a-z0-9-]+\.(webp|png)$/.test(candidate.image);
 }
 
 /** 依介面語言取地點名稱：英文介面優先用校方英文名；學院名不是館名，帶棟別代碼。查無英文名時沿用中文。 */

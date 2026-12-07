@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { fetchDataFile } from '../data/staticData';
 
 type Stop = { ref: string; name: string; near?: string };
 
@@ -20,8 +21,8 @@ export function QrSimulator() {
   const [codes, setCodes] = useState<Record<string, string>>({});
   const base = `${window.location.origin}${window.location.pathname}`;
   useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}data/floors.json`).then(r => r.json())
-      .then(d => setStops((d.facilities as (Stop & { type: string; campus: string })[]).filter(f => f.campus === 'bajia' && f.type === 'bus')));
+    fetchDataFile<{ facilities: (Stop & { type: string; campus: string })[] }>('floors')
+      .then(d => setStops((d?.facilities ?? []).filter(f => f.campus === 'bajia' && f.type === 'bus')));
   }, []);
   useEffect(() => {
     if (!stops.length) return;

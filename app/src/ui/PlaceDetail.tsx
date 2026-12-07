@@ -9,7 +9,8 @@ import type { Timetable } from '../data/timetable';
 import { categoryNames, categoryNamesEn, categoryShort, categoryShortEn } from './ResultCard';
 import { FACILITY_LABEL } from '../data/listGroups';
 
-export type PlacePhoto = { ref: string; image: string; alt: string; credit: string; source: string };
+import type { PlacePhoto } from '../data/staticData';
+export type { PlacePhoto };
 type FloorGroup = { f: string; entries: Floor[] };
 
 /**

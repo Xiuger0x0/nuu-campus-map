@@ -16,7 +16,8 @@ import { ArrivalHint } from './ArrivalHint';
 import { ResultCard, categoryNames, categoryNamesEn, categoryShort, categoryShortEn } from './ResultCard';
 import { SearchBox } from './SearchBox';
 import { PlaceDetail } from './PlaceDetail';
-import type { PlacePhoto } from './PlaceDetail';
+import type { PlacePhoto } from '../data/staticData';
+import { loadPhotos, loadTimetable } from '../data/staticData';
 import { SheetHandle } from './SheetHandle';
 import type { SheetLevel } from './SheetHandle';
 import type { Suggestion } from '../data/searchAssist';
@@ -74,10 +75,12 @@ export function App() {
   // 站牌表定時刻（八甲 bus-timetable.json、二坪山 bus-timetable-erping.json，選填）：讀不到就不顯示，不影響其他功能
   const [timetable, setTimetable] = useState<Timetable | null>(null);
   useEffect(() => {
+    let active = true;
     setTimetable(null);
-    fetch(`${import.meta.env.BASE_URL}data/${state.campus === 'erping' ? 'bus-timetable-erping' : 'bus-timetable'}.json`).then(r => r.ok ? r.json() : null).then(v => { if (v?.schemaVersion === 1 && Array.isArray(v.departures)) setTimetable(v); }).catch(() => {});
+    loadTimetable(state.campus).then(value => { if (active) setTimetable(value); });
+    return () => { active = false; };
   }, [state.campus]);
-  useEffect(() => { fetch(`${import.meta.env.BASE_URL}data/photos.json`).then(r => r.ok ? r.json() : null).then(v => { if (Array.isArray(v?.photos)) setPhotos(v.photos); }).catch(() => {}); }, []);
+  useEffect(() => { loadPhotos().then(setPhotos); }, []);
   useEffect(() => { setSheet(0); }, [state.selectedRef]);
   const lastTrigger = useRef<HTMLElement | null>(null);
   useEffect(() => connectUrl(), []);
