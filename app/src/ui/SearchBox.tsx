@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { FormEvent } from 'react';
 import type { POI, SearchResult } from '../data/types';
 import { suggestions, similar, erpingCode } from '../data/searchAssist';
@@ -14,6 +14,30 @@ const QUICK: Record<string, string[]> = {
   erping: ['EP-BUS-1', 'EP-J1', 'EP-K2', 'EP-DINE-M2', 'EP-STORE-1', 'EP-HEALTH-1'],
 };
 type Recent = { ref: string; label: string; code?: string };
+
+// 手機寬度（與 mobile.css 同一斷點）：搜尋欄平常收起
+const MOBILE_QUERY = '(max-width: 720px)';
+const subscribeMobile = (onChange: () => void) => {
+  const mq = window.matchMedia(MOBILE_QUERY);
+  mq.addEventListener('change', onChange);
+  return () => mq.removeEventListener('change', onChange);
+};
+const useMobile = () =>
+  useSyncExternalStore(
+    subscribeMobile,
+    () => window.matchMedia(MOBILE_QUERY).matches,
+    () => false,
+  );
+
+/**
+ * 頂部列放大鏡的點擊處理：收起的搜尋欄是 inert（不能聚焦），
+ * 要在同一個點擊手勢內先解除再聚焦，手機鍵盤才會跳出。
+ */
+export function openSearch() {
+  const field = document.getElementById('campus-search');
+  field?.closest('form')?.removeAttribute('inert');
+  field?.focus();
+}
 const recentKey = (campus: string) => `nuu-recent-${campus}`;
 // 最近查詢只存在這台裝置的瀏覽器；無痕或封鎖儲存時就不顯示
 function readRecent(campus: string): Recent[] {
@@ -90,7 +114,10 @@ export function SearchBox({
   const [expanded, setExpanded] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const form = useRef<HTMLFormElement>(null);
-  const mobile = () => typeof window !== 'undefined' && window.matchMedia('(max-width: 720px)').matches;
+  const isMobile = useMobile();
+  const mobile = () => isMobile;
+  // 手機收起時整個搜尋欄看不見：設 inert，鍵盤 Tab 與螢幕閱讀器都不會停在透明的輸入框上
+  const hidden = isMobile && !expanded;
   const collapse = () => {
     setOpen(false);
     setActive(-1);
@@ -163,6 +190,7 @@ export function SearchBox({
     <form
       ref={form}
       className={`search-form${expanded ? ' is-open' : ''}`}
+      inert={hidden || undefined}
       role="search"
       onSubmit={submit}
       // 焦點離開整個搜尋欄（不是移到欄內按鈕）才收起

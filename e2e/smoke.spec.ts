@@ -53,6 +53,9 @@ for (const campus of campuses) {
 test('搜尋圖書館：清單出現圖書館並可開啟詳情', async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto('/?campus=bajia&view=list');
+  // 手機的搜尋欄平常收起，要先點頂部列的放大鏡
+  const trigger = page.locator('.search-trigger');
+  if (await trigger.isVisible()) await trigger.click();
   const search = page.getByRole('combobox', { name: /搜尋/ });
   await search.fill('圖書館');
   await search.press('Enter');
@@ -61,4 +64,55 @@ test('搜尋圖書館：清單出現圖書館並可開啟詳情', async ({ page 
   await result.click();
   await expect(page.getByRole('heading', { name: /圖書館/ }).first()).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+// UI 瑕疵盤點 U1–U3 的回歸測試（docs/UI瑕疵盤點-20261207.md）
+test.describe('詳情與搜尋的互動', () => {
+  test('U2 返回鍵只關詳情，留在原本的清單', async ({ page }) => {
+    await page.goto('/?campus=bajia&view=list');
+    await page.locator('.result-card').first().click();
+    await expect(page).toHaveURL(/poi=/);
+    await page.goBack();
+    await expect(page).not.toHaveURL(/poi=/);
+    await expect(page).toHaveURL(/view=list/);
+    await expect(page.locator('.result-card').first()).toBeVisible();
+    // 用關閉鈕關詳情後，返回鍵不該又打開它
+    await page.locator('.result-card').first().click();
+    await page.getByRole('button', { name: '關閉地點詳情' }).click();
+    await expect(page).not.toHaveURL(/poi=/);
+  });
+
+  test('U1 手機清單的全屏詳情：關閉鈕與拉把點得到', async ({ page }, info) => {
+    test.skip(info.project.name !== 'mobile', '只有手機有抽屜');
+    await page.goto('/?campus=bajia&view=list&poi=BJ-A1');
+    const handle = page.locator('.sheet-handle');
+    await handle.click();
+    await handle.click();
+    await expect(page.locator('.detail-panel.sheet-2')).toBeVisible();
+    await page.waitForTimeout(400); // 等抽屜高度動畫結束
+    const hits = await page.evaluate(() =>
+      ['.place-close', '.sheet-handle'].map(sel => {
+        const r = document.querySelector(sel)!.getBoundingClientRect();
+        return !!document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)?.closest(sel);
+      }),
+    );
+    expect(hits).toEqual([true, true]);
+    await page.getByRole('button', { name: '關閉地點詳情' }).click();
+    await expect(page).not.toHaveURL(/poi=/);
+  });
+
+  test('U3 手機收起的搜尋欄不能被聚焦；點放大鏡才展開並聚焦', async ({ page }, info) => {
+    test.skip(info.project.name !== 'mobile', '桌面搜尋欄一直展開');
+    await page.goto('/?campus=bajia&view=map');
+    await expect(page.locator('form.search-form')).toHaveAttribute('inert', '');
+    for (let i = 0; i < 12; i++) {
+      await page.keyboard.press('Tab');
+      expect(await page.evaluate(() => document.activeElement?.id)).not.toBe('campus-search');
+    }
+    await page.getByRole('button', { name: '搜尋', exact: true }).first().click();
+    await expect(page.locator('#campus-search')).toBeFocused();
+    await expect(page.locator('form.search-form')).not.toHaveAttribute('inert');
+    await page.getByRole('button', { name: '收起搜尋' }).click();
+    await expect(page.locator('form.search-form')).toHaveAttribute('inert', '');
+  });
 });

@@ -72,25 +72,76 @@ export function shareUrl(ref: string, base = window.location.href) {
   return url.href;
 }
 
-// 搜尋原文只在當前記憶體；分享網址與瀏覽器歷史不保存 query。
-export function connectUrl() {
+/** 網址只帶校區、檢視、地點與「你在這裡」；搜尋原文不進網址。 */
+export function urlFor(state: AppState, base: string) {
+  const url = new URL(base);
+  url.search = '';
+  url.searchParams.set('campus', state.campus);
+  url.searchParams.set('view', state.viewMode);
+  if (state.selectedRef) url.searchParams.set('poi', state.selectedRef);
+  // 「你在這裡」保留在網址，重新整理仍在；分享網址（shareUrl）不帶
+  if (state.hereRef) url.searchParams.set('here', state.hereRef);
+  return url;
+}
+
+// 開詳情時推一筆歷史紀錄的標記：瀏覽器「上一頁」（手機返回鍵）只關詳情，不離開目前的檢視
+const DETAIL_ENTRY = 'nuu-detail';
+type HistoryLike = Pick<History, 'state' | 'pushState' | 'replaceState' | 'back'>;
+type UrlStore = Pick<ReturnType<typeof createStore>, 'getState' | 'setState' | 'subscribe'>;
+
+/**
+ * 狀態與網址同步。搜尋原文只在當前記憶體；分享網址與瀏覽器歷史不保存 query。
+ * - 從「沒開詳情」到「開詳情」：pushState，返回鍵即可關閉。
+ * - 用畫面上的關閉鈕關掉自己推的那筆：history.back()，歷史不會越疊越多。
+ * - 其他變化（換地點、切檢視、校區）：replaceState。
+ * 返回時只取網址帶的欄位，保留搜尋字與分類篩選。
+ */
+export function connectUrl(
+  target: UrlStore = store,
+  win: { location: { href: string }; history: HistoryLike } & Pick<
+    Window,
+    'addEventListener' | 'removeEventListener'
+  > = window,
+) {
+  let lastRef = target.getState().selectedRef;
+  // 自己呼叫 back() 引起的 popstate：不採用上一筆網址的內容，只把那一筆改寫成目前狀態
+  let selfBack = false;
   const update = () => {
-    const state = store.getState();
-    const url = new URL(window.location.href);
-    url.search = '';
-    url.searchParams.set('campus', state.campus);
-    url.searchParams.set('view', state.viewMode);
-    if (state.selectedRef) url.searchParams.set('poi', state.selectedRef);
-    // 「你在這裡」保留在網址，重新整理仍在；分享網址（shareUrl）不帶
-    if (state.hereRef) url.searchParams.set('here', state.hereRef);
-    if (url.href !== window.location.href) window.history.replaceState(null, '', url);
+    const state = target.getState();
+    const prev = lastRef;
+    lastRef = state.selectedRef;
+    const url = urlFor(state, win.location.href);
+    if (url.href === win.location.href) return;
+    if (!prev && state.selectedRef) {
+      win.history.pushState({ [DETAIL_ENTRY]: true }, '', url);
+    } else if (prev && !state.selectedRef && win.history.state?.[DETAIL_ENTRY]) {
+      selfBack = true;
+      win.history.back();
+    } else {
+      win.history.replaceState(win.history.state, '', url);
+    }
   };
-  const pop = () => store.setState(stateFromUrl(new URL(window.location.href)));
-  const unsubscribe = store.subscribe(update);
-  window.addEventListener('popstate', pop);
+  const pop = () => {
+    if (selfBack) {
+      selfBack = false;
+      const url = urlFor(target.getState(), win.location.href);
+      if (url.href !== win.location.href) win.history.replaceState(win.history.state, '', url);
+      return;
+    }
+    const next = stateFromUrl(new URL(win.location.href));
+    lastRef = next.selectedRef;
+    target.setState({
+      campus: next.campus,
+      viewMode: next.viewMode,
+      selectedRef: next.selectedRef,
+      hereRef: next.hereRef,
+    });
+  };
+  const unsubscribe = target.subscribe(update);
+  win.addEventListener('popstate', pop);
   update();
   return () => {
     unsubscribe();
-    window.removeEventListener('popstate', pop);
+    win.removeEventListener('popstate', pop);
   };
 }

@@ -14,7 +14,7 @@ import type { Timetable } from '../data/timetable';
 import { departuresAt, upcomingDepartures } from '../data/timetable';
 import { ArrivalHint } from './ArrivalHint';
 import { ResultCard, categoryNames, categoryNamesEn, categoryShort, categoryShortEn } from './ResultCard';
-import { SearchBox } from './SearchBox';
+import { SearchBox, openSearch } from './SearchBox';
 import { PlaceDetail } from './PlaceDetail';
 import type { PlacePhoto } from '../data/staticData';
 import { loadPhotos, loadTimetable } from '../data/staticData';
@@ -509,7 +509,7 @@ export function App() {
               aria-label={t('搜尋', 'Search')}
               aria-controls="campus-search"
               data-active={!!state.query || undefined}
-              onClick={() => document.getElementById('campus-search')?.focus()}
+              onClick={openSearch}
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="11" cy="11" r="6.5" />
