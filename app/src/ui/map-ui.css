@@ -839,38 +839,10 @@
   box-shadow: 0 2px 10px #20372a26;
   z-index: 6;
 }
-.immersive .illustration-controls button {
-  width: 38px;
-  height: 38px;
-  font-size: 19px;
-  line-height: 1;
-  display: grid;
-  place-items: center;
-  color: var(--green);
-  cursor: pointer;
-}
-@media (hover: hover) {
-  .immersive .illustration-controls button:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--green) 10%, transparent);
-  }
-}
-.immersive .illustration-controls button:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-.immersive .illustration-controls .zoom-all svg {
-  width: 17px;
-  height: 17px;
-  cursor: inherit;
-}
 @media (max-width: 720px) {
   .immersive .illustration-controls {
     right: 14px;
     bottom: calc(34px + env(safe-area-inset-bottom));
-  }
-  .immersive .illustration-controls button {
-    width: 42px;
-    height: 42px;
   }
   .immersive.has-selection .illustration-controls {
     display: none;

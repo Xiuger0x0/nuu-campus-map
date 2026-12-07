@@ -517,19 +517,20 @@ export function App() {
         <div className="header-actions">
           {/* 手機：搜尋欄收起時的入口；點了直接聚焦（同一個手勢內聚焦，手機鍵盤才會跳出），搜尋欄隨之展開 */}
           {campus.available && (
-            <button
-              type="button"
+            <Button
+              variant="ghost"
+              isIconOnly
               className="search-trigger"
               aria-label={t('搜尋', 'Search')}
               aria-controls="campus-search"
               data-active={!!state.query || undefined}
-              onClick={openSearch}
+              onPress={openSearch}
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="11" cy="11" r="6.5" />
                 <path d="M16 16l4.5 4.5" />
               </svg>
-            </button>
+            </Button>
           )}
           {/* 清單／地圖切換：頂部列的兩個圖示鈕（原本在左下角） */}
           {campus.available && (

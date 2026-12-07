@@ -1,4 +1,4 @@
-import { Button, Popover } from '@heroui/react';
+import { Button, CloseButton, Popover } from '@heroui/react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { CampusIllustration, SearchResult, Category } from '../data/types';
 import { useLanguage } from './i18n';
@@ -651,41 +651,41 @@ export function IllustratedMapView({
         {hint && mobile && loaded && (
           <p className="map-hint" role="note">
             {t('拖曳看更多・雙指縮放', 'Drag to explore · pinch to zoom')}
-            <button type="button" aria-label={t('知道了', 'Got it')} onClick={dismissHint}>
-              ×
-            </button>
+            <CloseButton className="map-hint-close" aria-label={t('知道了', 'Got it')} onPress={dismissHint} />
           </p>
         )}
         <div className="illustration-controls" role="group" aria-label={t('地圖縮放', 'Map zoom')}>
-          <button
-            type="button"
+          <Button
+            variant="ghost"
+            isIconOnly
             aria-label={t('放大', 'Zoom in')}
-            disabled={zoom >= limits.max - 0.01}
-            onClick={() => {
+            isDisabled={zoom >= limits.max - 0.01}
+            onPress={() => {
               markUserMove();
               smoothZoom(zoom * 1.4);
             }}
           >
             ＋
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
+            variant="ghost"
+            isIconOnly
             aria-label={t('縮小', 'Zoom out')}
-            disabled={zoom <= limits.min + 0.01}
-            onClick={() => {
+            isDisabled={zoom <= limits.min + 0.01}
+            onPress={() => {
               markUserMove();
               smoothZoom(zoom / 1.4);
             }}
           >
             －
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
+            variant="ghost"
+            isIconOnly
             className="zoom-all"
             aria-label={t('看全圖', 'Show whole map')}
-            title={t('看全圖', 'Show whole map')}
-            disabled={zoom <= limits.min + 0.01}
-            onClick={() => {
+            isDisabled={zoom <= limits.min + 0.01}
+            onPress={() => {
               markUserMove();
               smoothZoom(limits.min);
             }}
@@ -699,7 +699,7 @@ export function IllustratedMapView({
                 strokeLinecap="round"
               />
             </svg>
-          </button>
+          </Button>
         </div>
       </div>
       <div className="map-credits">

@@ -1061,15 +1061,6 @@ ol {
   border: 1px solid #e5e9e0;
   border-radius: 24px;
 }
-.illustration-controls button {
-  width: 40px;
-  height: 40px;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: #405a48;
-  font-size: 22px;
-}
 @media (max-width: 1000px) {
   .map-workspace {
     grid-template-columns: minmax(0, 1fr) 300px;
@@ -1139,10 +1130,6 @@ ol {
   }
   .result-card {
     border-radius: 16px;
-  }
-  .illustration-controls button {
-    width: 44px;
-    height: 44px;
   }
 }
 .map-workspace .results-heading:has(.text-button) {
@@ -1268,10 +1255,6 @@ ol {
   bottom: 52px;
   box-shadow: 0 4px 20px #243c2710;
   z-index: 4;
-}
-.immersive .illustration-controls button {
-  width: 44px;
-  height: 44px;
 }
 .immersive .footer {
   display: none;

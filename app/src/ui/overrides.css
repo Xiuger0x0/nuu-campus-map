@@ -194,6 +194,44 @@
   margin: 0;
 }
 
+/* 地圖右下的縮放鈕（Button ghost icon-only）：玻璃外框在 map-ui.css 的 .illustration-controls */
+.illustration-controls .button {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 19px;
+  line-height: 1;
+  color: var(--accent);
+  --button-bg-hover: color-mix(in srgb, var(--accent) 10%, transparent);
+  --button-bg-pressed: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.illustration-controls .button:disabled,
+.illustration-controls .button[aria-disabled='true'] {
+  opacity: 0.35;
+}
+.illustration-controls .button svg {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+}
+
+/* 手機頂部列的搜尋入口（Button ghost icon-only）：桌面搜尋欄一直展開，不顯示 */
+.search-trigger {
+  display: none;
+}
+/* 地圖操作提示的關閉鈕（CloseButton）：深色膠囊上的白色 × */
+.map-hint-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: #fff;
+  background: transparent;
+}
+.map-hint-close svg {
+  width: 16px;
+  height: 16px;
+}
+
 @media (max-width: 1100px) {
   .category-button {
     padding: 0 11px;
@@ -216,6 +254,39 @@
     left: 7px;
     right: 7px;
     bottom: 7px;
+  }
+  .illustration-controls .button {
+    width: 42px;
+    height: 42px;
+  }
+  .search-trigger {
+    display: inline-flex;
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: var(--text);
+  }
+  .search-trigger svg {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  /* 有搜尋字時，放大鏡右上角的綠點 */
+  .search-trigger[data-active]::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    right: 9px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 2px #fbfbf6;
   }
   /* 手機：四個篩選鈕等寬排一列，不放圖示 */
   .categories {
