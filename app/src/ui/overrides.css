@@ -239,6 +239,62 @@
 .search-close {
   display: none;
 }
+/* 文字按鈕（Button ghost sm）：「清除篩選」、只能下車站的「查看鄰站發車時間」 */
+.text-button {
+  height: auto;
+  padding: 8px;
+  border-radius: 8px;
+  color: var(--green-text);
+  font-size: 14px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.immersive .results-heading .text-button {
+  font-size: 11px;
+}
+.bus-alight .text-button {
+  margin-top: 6px;
+  padding: 0;
+  font-size: 13px;
+}
+/* 空狀態的動作鈕（Button outline）：「回到全部地點」、「重新載入」等 */
+.empty-action {
+  height: auto;
+  margin-top: 25px;
+  padding: 12px 22px;
+}
+/* 「所屬大樓」連結鈕（Button outline sm） */
+.building-links .button {
+  height: auto;
+  padding: 9px 12px;
+  font-size: 14px;
+}
+/* 收起的補充區塊（Disclosure）：標題是灰色小字，箭頭跟在字後面 */
+.more-heading {
+  margin: 0;
+  font-size: inherit;
+}
+.more-trigger {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 0;
+  background: none;
+  color: var(--muted);
+  font-weight: 600;
+  text-align: left;
+}
+.more-indicator {
+  margin: 0;
+}
+.more-body {
+  padding: 0;
+}
+.place-more .more-trigger {
+  padding: 6px 0;
+  font-size: 13px;
+}
 /* 地圖操作提示的關閉鈕（CloseButton）：深色膠囊上的白色 × */
 .map-hint-close {
   width: 30px;
@@ -270,6 +326,21 @@
 }
 
 @media (max-width: 720px) {
+  .immersive .results-heading .text-button {
+    font-size: 10px;
+  }
+  /* 手機詳情的「顯示全部樓層」：綠色文字鈕 */
+  .detail-expand {
+    height: auto;
+    min-height: 44px;
+    padding: 0 4px;
+    color: var(--green-text);
+    font-size: 13px;
+    font-weight: 650;
+  }
+  .place-more .more-trigger {
+    min-height: 44px;
+  }
   .campus-toggle {
     gap: 0;
     font-size: 14px;

@@ -3,7 +3,9 @@ import { departuresAt, isWeekend, minutesUntil, upcomingDepartures } from '../da
 import type { Timetable } from '../data/timetable';
 import { BUS_LIVE_ENABLED, DIRECTION_LABEL, fetchLive, liveLabel, summarizeLive } from '../data/busLive';
 import type { LiveResult } from '../data/busLive';
+import { Button } from '@heroui/react';
 import { useLanguage } from './i18n';
+import { MoreSection } from './MoreSection';
 
 /** 這個站牌有沒有表定班次；有 5815 的站才查即時動態（即時功能停用時一律不查，畫面只顯示表定） */
 export const stopHasTimes = (tt: Timetable | null, stopRef: string) => !!tt && departuresAt(tt, stopRef).length > 0;
@@ -150,8 +152,11 @@ export function BusTimesMore({
         {stopRef !== timetable.baseStop &&
           t('時刻以八甲圓環站為基準，本站經過時間未公告。', ' Times are for the roundabout stop.')}
       </p>
-      <details className="bus-full">
-        <summary>{t(`完整時刻表（${all.length} 班）`, `Full timetable (${all.length})`)}</summary>
+      <MoreSection
+        className="bus-full"
+        level={4}
+        title={t(`完整時刻表（${all.length} 班）`, `Full timetable (${all.length})`)}
+      >
         <table>
           <thead>
             <tr>
@@ -178,7 +183,7 @@ export function BusTimesMore({
             <li key={n}>{n}</li>
           ))}
         </ul>
-      </details>
+      </MoreSection>
       <p className="place-note">
         <a href={timetable.source} target="_blank" rel="noreferrer">
           {t(`時刻表：事務組 ${timetable.term}（${timetable.version} 版）`, `Timetable: official ${timetable.version}`)}{' '}
@@ -214,9 +219,9 @@ export function AlightOnly({
       <p className="bus-empty">
         {t(`${note}，請至鄰近的${boardAt.name}搭乘。`, `${note}. Board at ${boardAt.name} nearby.`)}
       </p>
-      <button type="button" className="text-button" onClick={() => onSelect(boardAt.ref)}>
+      <Button variant="ghost" size="sm" className="text-button" onPress={() => onSelect(boardAt.ref)}>
         {t(`查看${boardAt.name}發車時間`, `Departures at ${boardAt.name}`)} →
-      </button>
+      </Button>
     </section>
   );
 }

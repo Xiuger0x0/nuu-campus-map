@@ -256,14 +256,6 @@ ol {
   margin-left: 13px;
   white-space: nowrap;
 }
-.text-button {
-  background: transparent;
-  border: 0;
-  color: var(--green-text);
-  padding: 8px;
-  font-size: 14px;
-  white-space: nowrap;
-}
 .result-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -493,10 +485,6 @@ ol {
   line-height: 1.9;
   color: var(--muted);
   font-size: 15px;
-}
-.empty-state button {
-  padding: 12px 22px;
-  margin-top: 25px;
 }
 .empty-mark {
   display: block;
@@ -739,10 +727,6 @@ ol {
   font-size: 13px;
   color: var(--muted);
   margin-bottom: 3px;
-}
-.building-links > button {
-  padding: 9px 12px;
-  font-size: 14px;
 }
 .floor-number small {
   display: block;
@@ -1211,9 +1195,6 @@ ol {
 }
 .immersive .results-heading h2 {
   display: none;
-}
-.immersive .results-heading .text-button {
-  font-size: 11px;
 }
 .immersive .illustration-controls {
   right: 26px;

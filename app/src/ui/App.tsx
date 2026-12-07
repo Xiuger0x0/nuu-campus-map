@@ -647,15 +647,17 @@ export function App() {
             <p>
               {t('目前可查詢八甲校區的建築、單位與服務。', 'Explore buildings, offices and services at Bajia Campus.')}
             </p>
-            <button onClick={() => store.setState({ campus: 'bajia' })}>
+            <Button variant="outline" className="empty-action" onPress={() => store.setState({ campus: 'bajia' })}>
               {t('前往八甲校區', 'Go to Bajia Campus')}
-            </button>
+            </Button>
           </section>
         ) : error ? (
           <section className="empty-state" role="alert">
             <h2>{t('暫時無法開啟名錄', 'Directory unavailable')}</h2>
             <p>{error}</p>
-            <button onClick={() => setAttempt(attempt + 1)}>{t('重新載入', 'Retry')}</button>
+            <Button variant="outline" className="empty-action" onPress={() => setAttempt(attempt + 1)}>
+              {t('重新載入', 'Retry')}
+            </Button>
           </section>
         ) : !provider ? (
           <p className="loading" role="status">
@@ -686,9 +688,9 @@ export function App() {
                   </span>
                 </h2>
                 {(state.query || listCat !== 'all') && (
-                  <button className="text-button" onClick={reset}>
+                  <Button variant="ghost" size="sm" className="text-button" onPress={reset}>
                     {t('清除篩選', 'Clear filters')}
-                  </button>
+                  </Button>
                 )}
               </div>
               <p className="sr-only" role="status">
@@ -768,7 +770,9 @@ export function App() {
                       <br />
                       {t('未收錄的服務不代表校內沒有提供。', 'Some campus services may not be listed yet.')}
                     </p>
-                    <button onClick={reset}>{t('回到全部地點', 'Show all places')}</button>
+                    <Button variant="outline" className="empty-action" onPress={reset}>
+                      {t('回到全部地點', 'Show all places')}
+                    </Button>
                   </div>
                 ))}
             </section>

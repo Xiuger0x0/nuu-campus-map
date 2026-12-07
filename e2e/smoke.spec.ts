@@ -181,6 +181,23 @@ test.describe('HeroUI 元件', () => {
     await expect(dialog).toBeHidden();
   });
 
+  test('詳情的「其他資訊」與完整時刻表：按標題展開、狀態有標示、展開後無嚴重無障礙問題', async ({ page }) => {
+    await page.goto('/?campus=bajia&view=list&poi=BJ-BUS-1');
+    const more = page.getByRole('button', { name: '其他資訊' });
+    await expect(more).toHaveAttribute('aria-expanded', 'false');
+    await more.click();
+    await expect(more).toHaveAttribute('aria-expanded', 'true');
+    const full = page.getByRole('button', { name: /完整時刻表/ });
+    await full.click();
+    await expect(full).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('.bus-full table')).toBeVisible();
+    const { violations } = await new AxeBuilder({ page })
+      .include('.detail-panel')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
+    expect(violations.filter(v => v.impact === 'serious' || v.impact === 'critical').map(v => v.id)).toEqual([]);
+  });
+
   test('清單／地圖切換是單選群組，選中的那一個有標示', async ({ page }) => {
     await page.goto('/?campus=bajia&view=map');
     const group = page.getByRole('radiogroup', { name: '檢視方式' });

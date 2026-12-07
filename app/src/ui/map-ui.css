@@ -123,9 +123,6 @@
     top: 112px;
     right: 14px;
   }
-  .immersive .results-heading .text-button {
-    font-size: 10px;
-  }
   .immersive .detail-panel {
     top: auto;
   }
@@ -443,16 +440,6 @@
     font-size: 12.5px;
     color: var(--muted);
   }
-  .detail-expand {
-    border: 0;
-    background: none;
-    color: var(--green-text);
-    font-weight: 650;
-    font-size: 13px;
-    min-height: 36px;
-    padding: 0 4px;
-    cursor: pointer;
-  }
   :is(.immersive, .list-mode) .search-suggest {
     max-height: 50dvh;
   }
@@ -661,25 +648,6 @@
   margin-top: 10px;
   padding-top: 6px;
   border-top: 1px solid var(--line);
-}
-.place-more summary {
-  list-style: none;
-  cursor: pointer;
-  padding: 6px 0;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--muted);
-}
-.place-more summary::-webkit-details-marker {
-  display: none;
-}
-.place-more summary::before {
-  content: '▸';
-  display: inline-block;
-  width: 14px;
-}
-.place-more[open] summary::before {
-  content: '▾';
 }
 .place-more .building-links {
   margin: 6px 0 0;
@@ -1247,11 +1215,6 @@
   margin-top: 8px;
   font-size: 12.5px;
 }
-.bus-full summary {
-  cursor: pointer;
-  color: var(--muted);
-  font-weight: 600;
-}
 .bus-full table {
   width: 100%;
   margin-top: 8px;
@@ -1364,11 +1327,6 @@
 .bus-more .place-note strong {
   color: var(--text);
   font-weight: 600;
-}
-.bus-alight .text-button {
-  margin-top: 6px;
-  padding: 0;
-  font-size: 13px;
 }
 /* 地圖模式左下聲明與右下縮放鈕貼角一致：桌機距邊 26px、底 20px；手機 14px */
 .immersive .map-credits {

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Button, CloseButton } from '@heroui/react';
 import { CodeChip } from './CodeChip';
+import { MoreSection } from './MoreSection';
 import type { RefObject } from 'react';
 import type { CampusIllustration, Floor, POI, SearchResult } from '../data/types';
 import { displayName } from '../data/dataProvider';
@@ -167,9 +168,15 @@ export function PlaceDetail({
             {floorCount > 3 && (
               <p className="detail-summary">
                 {t(`共 ${floorCount} 個樓層有登錄單位`, `${floorCount} floors listed`)}
-                <button type="button" className="detail-expand" aria-expanded={expanded} onClick={onToggleExpanded}>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="detail-expand"
+                  aria-expanded={expanded}
+                  onPress={onToggleExpanded}
+                >
                   {expanded ? t('收合', 'Collapse') : t('顯示全部樓層', 'Show all floors')}
-                </button>
+                </Button>
               </p>
             )}
             <section className="floor-section" aria-label={t('樓層與單位', 'Floors & offices')}>
@@ -220,14 +227,13 @@ export function PlaceDetail({
             </section>
           </>
         )}
-        <details className="place-more">
-          <summary>{t('其他資訊', 'More info')}</summary>
+        <MoreSection className="place-more" title={t('其他資訊', 'More info')}>
           {parent && (
             <div className="building-links">
               <span>{t('所屬大樓', 'Building')}</span>
-              <button onClick={() => onSelect(parent.ref)}>
+              <Button variant="outline" size="sm" onPress={() => onSelect(parent.ref)}>
                 {parent.name} · {parent.code}
-              </button>
+              </Button>
             </div>
           )}
           {busStop && <BusTimesMore timetable={busStop} stopRef={selected.ref} live={live} near={selected.near} />}
@@ -268,7 +274,7 @@ export function PlaceDetail({
           <p className="place-note place-ref">
             {t('資料代碼', 'Reference')} <code>{selected.ref}</code>
           </p>
-        </details>
+        </MoreSection>
       </div>
       {/* 底部操作列：之後要加的動作（例如導航、回報錯誤）都放這裡 */}
       <div className="place-actions">
