@@ -139,6 +139,14 @@
   color: var(--muted);
   font-size: 11px;
 }
+/* 「其他資訊」「完整時刻表」的展開鈕（Disclosure）預設只有一行字高，手指不好點 */
+.more-trigger {
+  min-height: 36px;
+}
+/* 詳情裡的表格欄名都很短，不要被窄欄擠成兩行（如「樓／層」） */
+.detail-panel th {
+  white-space: nowrap;
+}
 /* 下一班與樓層清單（Table）：時間等寬數字；樓層欄的標籤疊在樓層下方；單位清單不要項目符號 */
 .bus-time {
   font-variant-numeric: tabular-nums;
