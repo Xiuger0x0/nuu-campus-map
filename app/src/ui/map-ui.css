@@ -17,15 +17,7 @@
   right: 26px;
   width: min(400px, calc(100vw - 260px));
   height: 44px;
-  padding: 4px 5px 4px 16px;
   z-index: 22;
-}
-:is(.immersive, .list-mode) .search-form input {
-  height: 34px;
-  font-size: 12px;
-}
-:is(.immersive, .list-mode) .search-symbol {
-  font-size: 25px;
 }
 .immersive .results-heading {
   top: 138px;
@@ -106,18 +98,10 @@
     right: 14px;
     width: calc(100vw - 198px);
     height: 40px;
-    padding-left: 10px;
     gap: 5px;
   }
   :is(.immersive, .list-mode) .search-form:focus-within {
     width: calc(100vw - 28px);
-  }
-  :is(.immersive, .list-mode) .search-form input {
-    font-size: 12px;
-    min-width: 0;
-  }
-  :is(.immersive, .list-mode) .search-symbol {
-    display: none;
   }
   .immersive .results-heading {
     top: 112px;
@@ -269,47 +253,12 @@
   align-items: center;
   gap: 8px;
   height: 44px;
-  padding: 4px 4px 4px 14px;
-  border-radius: 22px;
   box-sizing: border-box;
-}
-:is(.immersive, .list-mode) .search-symbol {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: 18px;
-  height: 18px;
-  font-size: 0;
-  line-height: 0;
-  color: var(--muted);
-}
-:is(.immersive, .list-mode) .search-form input {
-  flex: 1;
-  min-width: 0;
-  height: 36px;
-  margin: 0;
-  padding: 0;
-  line-height: 36px;
-  font-size: 14px;
-  border: 0;
-  background: transparent;
-}
-:is(.immersive, .list-mode) .search-form input::-webkit-search-cancel-button {
-  margin: 0 2px 0 6px;
-  cursor: pointer;
 }
 @media (max-width: 720px) {
   :is(.immersive, .list-mode) .search-form,
   :is(.immersive, .list-mode) .search-form:focus-within {
     height: 42px;
-    padding: 3px 3px 3px 14px;
-  }
-  :is(.immersive, .list-mode) .search-symbol {
-    display: none;
-  }
-  :is(.immersive, .list-mode) .search-form input {
-    font-size: 13px;
   }
 }
 
@@ -317,97 +266,9 @@
 .search-form {
   position: relative;
 }
-.search-suggest {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(100% + 6px);
-  z-index: 30;
-  max-height: min(60dvh, 420px);
-  overflow: auto;
-  padding: 6px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  box-shadow: 0 10px 32px #243c2724;
-  text-align: left;
-}
-.suggest-item {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-height: 44px;
-  justify-content: center;
-  padding: 7px 12px;
-  border-radius: 10px;
-  cursor: pointer;
-}
 /* React Aria 的 ComboBox：外層不影響搜尋欄的 flex 排版；鍵盤停住的選項以 data-focused 標示 */
-.search-combo {
-  display: contents;
-}
 /* Popover 會寫入自動計算的 left／top；設成 static 讓它們失效，清單框 .search-suggest 仍以搜尋欄定位 */
-.search-popover {
-  position: static !important;
-}
 /* 焦點環畫在整條搜尋欄外（mobile.css U12），輸入框本身不再畫方框 */
-.app-frame .search-form input {
-  outline: none;
-}
-.search-listbox {
-  outline: none;
-}
-.suggest-item {
-  cursor: pointer;
-  outline: none;
-}
-.suggest-item[data-focused] {
-  background: color-mix(in srgb, var(--green) 10%, var(--surface));
-}
-@media (hover: hover) {
-  .suggest-item:hover {
-    background: color-mix(in srgb, var(--green) 10%, var(--surface));
-  }
-}
-.suggest-main {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 650;
-  color: var(--text);
-}
-.suggest-detail {
-  font-size: 12px;
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.suggest-item.is-classroom .suggest-detail {
-  color: #8a5a14;
-}
-.suggest-empty {
-  padding: 8px 12px;
-  font-size: 12.5px;
-  color: var(--muted);
-  line-height: 1.6;
-}
-.suggest-empty p {
-  margin: 0 0 6px;
-}
-.suggest-empty strong {
-  color: var(--text);
-  font-size: 14px;
-}
-.suggest-near-title {
-  margin-top: 8px !important;
-  font-weight: 650;
-  color: var(--text);
-}
-.suggest-empty .suggest-item {
-  padding-left: 6px;
-}
 /* 選取提醒與精簡摘要 */
 .pick-note {
   margin: 10px 0 0;
@@ -440,37 +301,14 @@
     font-size: 12.5px;
     color: var(--muted);
   }
-  :is(.immersive, .list-mode) .search-suggest {
-    max-height: 50dvh;
-  }
 }
 /* 中寬度（721–1100px）：搜尋按鈕改圓形圖示、建議清單至少 320px 並靠右對齊，讓輸入框保有空間 */
 @media (min-width: 721px) and (max-width: 1100px) {
-  :is(.immersive, .list-mode) .search-symbol {
-    display: none;
-  }
-  :is(.immersive, .list-mode) .search-form {
-    padding-left: 14px;
-  }
-  :is(.immersive, .list-mode) .search-suggest {
-    left: auto;
-    right: 0;
-    width: max(100%, 340px);
-  }
   :is(.immersive, .list-mode) .search-form {
     left: auto;
     right: 130px;
     width: clamp(200px, calc(100vw - 640px), 360px);
   }
-}
-.suggest-main {
-  white-space: nowrap;
-}
-.suggest-erping {
-  color: #7a4f12 !important;
-  background: #f6ecd8;
-  border-radius: 8px;
-  padding: 6px 8px;
 }
 
 /* 2026-11-11 頂部只留識別、校區、搜尋、語言與主題；檢視切換移到地圖左下角，搜尋欄因此加寬 */

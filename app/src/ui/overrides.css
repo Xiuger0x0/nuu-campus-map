@@ -96,6 +96,28 @@
   box-shadow: 0 0 0 2px var(--accent);
 }
 
+/* 搜尋欄（ComboBox＋InputGroup）：輸入框佔滿送出鈕以外的寬度 */
+.search-combo {
+  flex: 1;
+  min-width: 0;
+}
+/* 建議清單（ComboBox.Popover＋ListBox）：名稱與說明一欄、代碼靠右；清單上下的說明文字 */
+.suggest-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.search-note {
+  margin: 0;
+  padding: 8px 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.search-note p {
+  margin: 0 0 4px;
+}
+
 /* 桌面搜尋欄一直展開：不顯示手機的搜尋入口與返回鈕 */
 .search-trigger,
 .search-close {
@@ -110,6 +132,18 @@
 }
 
 @media (max-width: 720px) {
+  /* 手機展開的搜尋列蓋在頂部列上：要有底色，下面的 Logo 才不會透出來 */
+  .search-form {
+    border-radius: 22px;
+    background: var(--background);
+  }
+  .search-popover {
+    max-width: calc(100vw - 16px);
+  }
+  /* 手機展開搜尋時，後面的畫面加一層淡色遮罩 */
+  .app-frame:has(.search-form.is-open)::after {
+    background: color-mix(in srgb, var(--foreground) 16%, transparent);
+  }
   .search-trigger,
   .search-close {
     display: inline-flex;

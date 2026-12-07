@@ -24,7 +24,23 @@
 
 /* HeroUI 元件依賴 preflight 的歸零；只對 HeroUI 的元件做，:where() 不增加權重，元件自己的規則仍優先 */
 @layer components {
-  :where(.button, .close-button, .toggle-button, .chip, .popover, .card, .disclosure__heading, .disclosure__trigger) {
+  :where(
+    .button,
+    .close-button,
+    .toggle-button,
+    .chip,
+    .popover,
+    .card,
+    .input,
+    .input-group,
+    .list-box,
+    .list-box-item,
+    .header,
+    .label,
+    .description,
+    .disclosure__heading,
+    .disclosure__trigger
+  ) {
     margin: 0;
     border: 0 solid;
     font: inherit;
@@ -39,6 +55,15 @@
 @import '@heroui/styles/components/popover.css' layer(components);
 @import '@heroui/styles/components/disclosure.css' layer(components);
 @import '@heroui/styles/components/card.css' layer(components);
+@import '@heroui/styles/components/label.css' layer(components);
+@import '@heroui/styles/components/description.css' layer(components);
+@import '@heroui/styles/components/header.css' layer(components);
+@import '@heroui/styles/components/input.css' layer(components);
+@import '@heroui/styles/components/input-group.css' layer(components);
+@import '@heroui/styles/components/combo-box.css' layer(components);
+@import '@heroui/styles/components/list-box.css' layer(components);
+@import '@heroui/styles/components/list-box-item.css' layer(components);
+@import '@heroui/styles/components/list-box-section.css' layer(components);
 
 @import './overrides.css' layer(overrides);
 @import './theme.css';

@@ -1,21 +1,10 @@
 import { useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { FormEvent, KeyboardEvent, ReactNode, Ref } from 'react';
-import {
-  ComboBox,
-  ComboBoxStateContext,
-  Header,
-  I18nProvider,
-  Input,
-  Label,
-  ListBox,
-  ListBoxItem,
-  ListBoxSection,
-  Popover,
-} from 'react-aria-components';
+import { ComboBoxStateContext, I18nProvider } from 'react-aria-components';
+import { Button, ComboBox, Description, Header, Input, Label, ListBox } from '@heroui/react';
 import type { POI, SearchResult } from '../data/types';
 import { suggestions, similar, erpingCode } from '../data/searchAssist';
 import type { Suggestion } from '../data/searchAssist';
-import { Button } from '@heroui/react';
 import { useLanguage } from './i18n';
 import { CodeChip } from './CodeChip';
 import { displayName } from '../data/dataProvider';
@@ -127,8 +116,6 @@ export function SearchBox({
   const [expanded, setExpanded] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const form = useRef<HTMLFormElement | null>(null);
-  // 建議清單畫在搜尋欄裡（而不是 body 底下）：沿用搜尋欄的定位樣式，手機收起時的 inert 也一併涵蓋
-  const [portal, setPortal] = useState<HTMLFormElement | null>(null);
   const isMobile = useMobile();
   // 手機收起時整個搜尋欄看不見：設 inert，鍵盤 Tab 與螢幕閱讀器都不會停在透明的輸入框上
   const hidden = isMobile && !expanded;
@@ -184,40 +171,26 @@ export function SearchBox({
   useEffect(() => {
     const onDown = (e: PointerEvent) => {
       const target = e.target as Node | null;
-      if (target && form.current?.contains(target)) return;
+      // 搜尋欄本身與建議清單（彈出框畫在 body 底下）裡的點擊不算
+      if (target && (form.current?.contains(target) || (target as Element).closest?.('.search-popover'))) return;
       if (document.activeElement === input.current) input.current?.blur();
     };
     document.addEventListener('pointerdown', onDown, true);
     return () => document.removeEventListener('pointerdown', onDown, true);
   }, []);
 
-  const chip = (p: { ref: string; label: string; code?: string }, id: string) => (
-    <ListBoxItem
-      key={id}
-      id={id}
-      className="start-chip"
-      textValue={p.code ? `${p.label} ${p.code}` : p.label}
-      onAction={() => choose({ kind: 'result', ref: p.ref, label: p.label, code: p.code, detail: '' })}
-    >
-      {p.label}
-      {p.code && <small>{p.code}</small>}
-    </ListBoxItem>
-  );
+  // 每個選項：名稱（Label）＋代碼（Chip）＋說明（Description），都是 HeroUI ListBox 的預設排法
   const option = (s: Suggestion, id: string, label: string) => (
-    <ListBoxItem
-      key={id}
-      id={id}
-      className={`suggest-item${s.kind === 'classroom' ? ' is-classroom' : ''}`}
-      textValue={s.code ? `${label} ${s.code}` : label}
-      onAction={() => choose(s)}
-    >
-      <span className="suggest-main">
-        {label}
-        {s.code && <CodeChip code={s.code} className="suggest-code" />}
-      </span>
-      {s.detail && <span className="suggest-detail">{s.detail}</span>}
-    </ListBoxItem>
+    <ListBox.Item key={id} id={id} textValue={s.code ? `${label} ${s.code}` : label} onAction={() => choose(s)}>
+      <div className="suggest-text">
+        <Label>{label}</Label>
+        {s.detail && <Description>{s.detail}</Description>}
+      </div>
+      {s.code && <CodeChip code={s.code} />}
+    </ListBox.Item>
   );
+  const pick = (p: { ref: string; label: string; code?: string }, id: string) =>
+    option({ kind: 'result', ref: p.ref, label: p.label, code: p.code, detail: '' }, id, p.label);
 
   let list: ReactNode = null;
   let before: ReactNode = null;
@@ -227,22 +200,22 @@ export function SearchBox({
     // 區塊都帶 key：同一位置換成另一個區塊時，React 不能沿用舊的（ListBox 不允許改既有項目的 id）
     list = [
       !!recent.length && (
-        <ListBoxSection key="recent" id="recent" className="start-chips">
-          <Header className="start-title">{t('最近查詢', 'Recent')}</Header>
-          {recent.map((r, i) => chip(r, `recent-${i}`))}
-        </ListBoxSection>
+        <ListBox.Section key="recent" id="recent">
+          <Header>{t('最近查詢', 'Recent')}</Header>
+          {recent.map((r, i) => pick(r, `recent-${i}`))}
+        </ListBox.Section>
       ),
       !!quick.length && (
-        <ListBoxSection key="quick" id="quick" className="start-chips">
-          <Header className="start-title">{t('常用地點', 'Popular')}</Header>
+        <ListBox.Section key="quick" id="quick">
+          <Header>{t('常用地點', 'Popular')}</Header>
           {quick.map(p =>
-            chip({ ref: p.ref, label: displayName(p, language).split('／')[0], code: p.code }, `quick-${p.ref}`),
+            pick({ ref: p.ref, label: displayName(p, language).split('／')[0], code: p.code }, `quick-${p.ref}`),
           )}
-        </ListBoxSection>
+        </ListBox.Section>
       ),
     ];
     after = (
-      <p className="start-hint">
+      <p className="search-note">
         {t(
           '也可以輸入單位、要辦的事（如「冷氣壞了」）或課表上的教室代碼。',
           'You can also type an office, a task, or a room code from your timetable.',
@@ -253,12 +226,12 @@ export function SearchBox({
     list = items.map((s, i) => option(s, `s-${i}-${s.kind}-${s.ref}`, nameFor(s)));
   } else {
     before = (
-      <div className="suggest-empty" role="note">
+      <div className="search-note" role="note">
         <p>
           <strong>{t(`找不到「${text}」`, `No match for “${text}”`)}</strong>
         </p>
         {erpingCode(text) && (
-          <p className="suggest-erping">
+          <p>
             {t(
               `${erpingCode(text)} 開頭是二坪山校區的教室，二坪山校區的地圖尚未開放。`,
               `${erpingCode(text)} rooms are on Erping Campus, which is not available yet.`,
@@ -275,21 +248,18 @@ export function SearchBox({
     );
     if (near.length)
       list = (
-        <ListBoxSection key="near" id="near" className="suggest-near">
-          <Header className="suggest-near-title">{t('相近的地點', 'Similar places')}</Header>
+        <ListBox.Section key="near" id="near">
+          <Header>{t('相近的地點', 'Similar places')}</Header>
           {near.map(p =>
             option({ kind: 'result', ref: p.ref, label: p.name, code: p.code, detail: '' }, `near-${p.ref}`, p.name),
           )}
-        </ListBoxSection>
+        </ListBox.Section>
       );
   }
 
   return (
     <form
-      ref={el => {
-        form.current = el;
-        setPortal(el);
-      }}
+      ref={form}
       className={`search-form${expanded ? ' is-open' : ''}`}
       inert={hidden || undefined}
       role="search"
@@ -319,6 +289,7 @@ export function SearchBox({
       <I18nProvider locale={language === 'en' ? 'en-US' : 'zh-TW'}>
         <ComboBox
           className="search-combo"
+          fullWidth
           inputValue={draft}
           onInputChange={setDraft}
           selectedKey={null}
@@ -333,9 +304,7 @@ export function SearchBox({
           }}
         >
           <Label className="sr-only">{t('搜尋建築、單位或要辦的事', 'Search buildings, offices or services')}</Label>
-          <span className="search-symbol" aria-hidden="true">
-            {searchIcon}
-          </span>
+
           <SearchInput
             inputRef={input}
             placeholder={t('搜尋建築、單位或教室代碼', 'Search buildings, offices or room codes')}
@@ -344,22 +313,11 @@ export function SearchBox({
               if (isMobile) collapse();
             }}
           />
-          {portal && (
-            // 位置交給 CSS（貼在搜尋欄下方；手機、中寬度各有規則），不用 Popover 自動算的座標：
-            // Popover 本身設成不定位的外框（.search-popover），可見的清單框是裡面的 .search-suggest
-            <Popover className="search-popover" UNSTABLE_portalContainer={portal} isNonModal>
-              <div className="search-suggest">
-                {before}
-                <ListBox
-                  className="search-listbox"
-                  aria-label={text ? t('搜尋建議', 'Suggestions') : t('快速前往', 'Quick picks')}
-                >
-                  {list}
-                </ListBox>
-                {after}
-              </div>
-            </Popover>
-          )}
+          <ComboBox.Popover className="search-popover" placement="bottom start" isNonModal>
+            {before}
+            <ListBox aria-label={text ? t('搜尋建議', 'Suggestions') : t('快速前往', 'Quick picks')}>{list}</ListBox>
+            {after}
+          </ComboBox.Popover>
         </ComboBox>
       </I18nProvider>
       <Button
