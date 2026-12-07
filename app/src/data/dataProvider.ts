@@ -226,7 +226,7 @@ export async function loadDataProvider(campus: Campus = 'bajia'): Promise<DataPr
   return createDataProvider(data, null, services.services, illustration, campus);
 }
 
-/** 只接受概念稿、草稿熱區且比例座標在 0–1、圖片限站內 assets/ 的插畫設定。 */
+/** 只接受概念稿或定稿、熱區為草稿或已確認且比例座標在 0–1、圖片限站內 assets/ 的插畫設定。 */
 function isValidIllustration(value: unknown): value is CampusIllustration {
   if (!value || typeof value !== 'object') return false;
   const candidate = value as {
@@ -239,7 +239,7 @@ function isValidIllustration(value: unknown): value is CampusIllustration {
   };
   return (
     candidate.schemaVersion === 1 &&
-    candidate.status === 'concept' &&
+    (candidate.status === 'concept' || candidate.status === 'final') &&
     (candidate.width ?? 0) > 0 &&
     (candidate.height ?? 0) > 0 &&
     Array.isArray(candidate.anchors) &&
@@ -247,7 +247,7 @@ function isValidIllustration(value: unknown): value is CampusIllustration {
       if (!a || typeof a !== 'object') return false;
       const anchor = a as { ref?: string; x?: number; y?: number; status?: string };
       return (
-        anchor.status === 'draft' &&
+        (anchor.status === 'draft' || anchor.status === 'confirmed') &&
         typeof anchor.ref === 'string' &&
         [anchor.x, anchor.y].every(v => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 1)
       );

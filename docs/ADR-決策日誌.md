@@ -367,3 +367,14 @@
 - **預覽定位**：頁尾標「預覽版・資料尚未核實」，`<meta name="robots" content="noindex">` 暫不讓搜尋引擎收錄。release 閘門仍為 BLOCK，預覽不等於正式上線。
 - **即時公車（5815 TDX）預設停用**：靜態網站沒有 `/api/bus-live` 轉送，金鑰也不能放進前端（ADR-017 不做後端）。畫面只顯示表定時刻；本機開發可在 `.env.local` 設 `VITE_BUS_LIVE=on` 試用。正式上線若要恢復，須另決定轉送方式（OQ-08）。
 - 不改變 2D 為主、不回寫公開 OSM 等其他決定。
+
+## ADR-047：release 閘門改為純 2D 條件；熱區可經人工確認（2026-12-07）
+
+使用者同意：舊的 OSM 幾何綁定（ADR-003／ADR-026）是 3D／地理圖釘時代的條件，純 2D 網站不使用，改為只列出、不阻擋。`node tools/validate-data.mjs --release` 改以兩校區插畫判定：
+
+- 底圖為定稿：`illustration*.json` 的 `status` 由 `concept` 改為 `final`，由使用者認定（換上定稿底圖時手動改）。
+- 每個熱區與地標都經人工確認：狀態 `draft`／`confirmed`，`confirmed` 須附 `confirmedAt`（YYYY-MM-DD）。由維護者在工作台按「確認位置正確」，意思是「插畫上這個位置對應到正確的建築或設施」，不是地理或導航定位；移動後自動回到 `draft`。來源仍只能是 `illustration-layout`。
+- 校區每棟建築都有熱區。
+- 名錄、業務、英文名、照片、班車與教室代碼照舊由 `pnpm run check` 驗證。
+
+這延伸 ADR-044「人工只做插畫定位」：確認位置也是人工的事，AI 不代為確認。前台對已確認的熱區不再加註「示範熱區，位置待校正」，但插畫仍標 AI 草稿聲明直到底圖定稿。

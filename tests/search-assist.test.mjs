@@ -126,7 +126,8 @@ test('分享連結只帶校區與地點，不帶搜尋原文', async () => {
   assert.equal(url.hash, '');
 });
 
-test('插畫地標必須是草稿並附校方來源', async () => {
+// ADR-047：地標可經人工確認插畫位置（confirmed），但來源仍只能是插畫排版，不可宣稱地理定位
+test('插畫地標只能是草稿或已確認、來源為插畫排版，並附校方來源', async () => {
   const { validateIllustration } = await import('../tools/illustration-core.mjs');
   const dir = read('data/floors.json'),
     ill = read('data/illustration.json');
@@ -135,9 +136,11 @@ test('插畫地標必須是草稿並附校方來源', async () => {
   const bad = structuredClone(ill);
   bad.landmarks[0].evidence = ['https://example.com/map.pdf'];
   bad.landmarks[1].status = 'verified';
+  bad.landmarks[2].source = 'survey';
   const errors = validateIllustration(dir, bad);
   assert.ok(errors.some(e => e.includes('校方來源')));
-  assert.ok(errors.some(e => e.includes('不可宣稱')));
+  assert.ok(errors.some(e => e.includes('狀態只能是 draft 或 confirmed')));
+  assert.ok(errors.some(e => e.includes('不可宣稱地理定位')));
 });
 
 test('教室代碼：依課務組規則推樓層，並標示是否在開課表', () => {

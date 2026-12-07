@@ -10,6 +10,17 @@ import type { CampusIllustration } from '../../../app/src/data/types';
 type Key = string; // a:<ref> 為建築或設施、l:<id> 為地標
 type Drag = { key: Key; pointer: number; x: number; y: number; moved: boolean; offset: [number, number] };
 const clamp = (v: number) => Math.min(1, Math.max(0, Number(v.toFixed(4))));
+// 確認日期用本地日期（YYYY-MM-DD）
+const today = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+type Point = { x: number; y: number; status: 'draft' | 'confirmed'; confirmedAt?: string };
+// 位置一變就回到草稿：確認的是「這個位置對應到正確的建築」，移動後要重新確認
+const unconfirm = (p: Point) => {
+  p.status = 'draft';
+  delete p.confirmedAt;
+};
 // 預覽裝置：前台標記大小依視窗比例而變（markerMetrics），工作台以同樣的算法模擬，讓這裡看到的大小與重疊結果和用戶一致。
 // 視窗高度已扣掉前台頂部工具列（桌面 64px、手機 108px）。
 const DEVICES = {
@@ -94,8 +105,22 @@ export function IllustrationEditor({
   const changed = (key: Key) => {
     const p = pointOf(key),
       b = baseOf(key);
-    return !!p !== !!b || (!!p && !!b && (p.x !== b.x || p.y !== b.y));
+    return !!p !== !!b || (!!p && !!b && (p.x !== b.x || p.y !== b.y || p.status !== b.status));
   };
+  const isConfirmed = (key: Key) => pointOf(key)?.status === 'confirmed';
+  function setConfirmed(key: Key, confirmed: boolean) {
+    edit(copy => {
+      const ill = copy[artKey]!;
+      const p: Point | undefined = key.startsWith('a:')
+        ? ill.anchors.find(a => a.ref === key.slice(2))
+        : ill.landmarks?.find(l => l.id === key.slice(2));
+      if (!p) return;
+      if (confirmed) {
+        p.status = 'confirmed';
+        p.confirmedAt = today();
+      } else unconfirm(p);
+    });
+  }
 
   function move(key: Key, x: number, y: number) {
     if (![x, y].every(v => Number.isFinite(v))) return;
@@ -105,9 +130,10 @@ export function IllustrationEditor({
       const ill = copy[artKey]!;
       if (key.startsWith('l:')) {
         const mark = ill.landmarks?.find(l => l.id === key.slice(2));
-        if (mark) {
+        if (mark && (mark.x !== nx || mark.y !== ny)) {
           mark.x = nx;
           mark.y = ny;
+          unconfirm(mark);
         }
         return;
       }
@@ -117,7 +143,10 @@ export function IllustrationEditor({
       else {
         // 保留既有欄位；自動排的初始位置一經手動調整，就拿掉「待調整」說明
         const { note, ...rest } = ill.anchors[index];
-        ill.anchors[index] = { ...(note?.startsWith('初始位置') ? rest : ill.anchors[index]), x: nx, y: ny };
+        if (ill.anchors[index].x === nx && ill.anchors[index].y === ny) return;
+        const next = { ...(note?.startsWith('初始位置') ? rest : ill.anchors[index]), x: nx, y: ny };
+        unconfirm(next);
+        ill.anchors[index] = next;
       }
     });
   }
@@ -198,7 +227,8 @@ export function IllustrationEditor({
       <span className="record-title">{title}</span>
       <small>
         {sub}
-        {changed(key) && <span className="ie-dot"> ● 已移動</span>}
+        {pointOf(key) && (isConfirmed(key) ? <span className="ie-ok"> ✓ 已確認</span> : <span> · 待確認</span>)}
+        {changed(key) && <span className="ie-dot"> ● 已變更</span>}
       </small>
     </button>
   );
@@ -226,6 +256,11 @@ export function IllustrationEditor({
               : '拖曳模式：每棟、每個設施都畫在原位（不收合、不移位），大小依預覽裝置。拖曳調整位置；選取後方向鍵微調 1 像素，Shift＋方向鍵 10 像素。想確認手機上會不會擠，開啟上方「前台樣貌」。'}
           </p>
         </div>
+        <p className="ie-progress">
+          位置已確認 {[...art.anchors, ...landmarks].filter(p => p.status === 'confirmed').length}／
+          {art.anchors.length + landmarks.length}
+          {art.status === 'final' ? '・底圖為定稿' : '・底圖仍為概念稿'}
+        </p>
         <nav aria-label="插畫定位清單">
           <h2>建築氣泡（{placed.length}）</h2>
           {placed
@@ -262,6 +297,16 @@ export function IllustrationEditor({
                 ) : (
                   <span className="ie-hint">點底圖放置這個標記</span>
                 )}
+                {active && (
+                  <button
+                    type="button"
+                    aria-pressed={isConfirmed(selected)}
+                    title="確認插畫上這個位置對應到正確的建築或設施（不是導航定位）；之後再移動會自動取消確認"
+                    onClick={() => setConfirmed(selected, !isConfirmed(selected))}
+                  >
+                    {isConfirmed(selected) ? '✓ 已確認位置（點此取消）' : '確認位置正確'}
+                  </button>
+                )}
                 {active && selected.startsWith('a:') && (
                   <button
                     type="button"
@@ -280,8 +325,18 @@ export function IllustrationEditor({
                   <button
                     type="button"
                     onClick={() => {
-                      const b = baseOf(selected)!;
-                      move(selected, b.x, b.y);
+                      // 位置與確認狀態一起還原成正本
+                      const b = structuredClone(baseOf(selected)!);
+                      edit(copy => {
+                        const ill = copy[artKey]!;
+                        if (selected.startsWith('a:')) {
+                          const i = ill.anchors.findIndex(a => a.ref === selected.slice(2));
+                          if (i !== -1) ill.anchors[i] = b as (typeof ill.anchors)[number];
+                        } else if (ill.landmarks) {
+                          const i = ill.landmarks.findIndex(l => l.id === selected.slice(2));
+                          if (i !== -1) ill.landmarks[i] = b as (typeof ill.landmarks)[number];
+                        }
+                      });
                     }}
                   >
                     還原

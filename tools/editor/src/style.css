@@ -1029,3 +1029,11 @@ table.timetable.ro-table td:nth-child(2) {
 table.timetable.ro-table td:last-child {
   width: auto;
 }
+.ie-ok {
+  color: #2f6b45;
+  font-weight: 600;
+}
+.ie-progress {
+  margin: 8px 0 0;
+  font-weight: 600;
+}

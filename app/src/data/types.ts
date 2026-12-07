@@ -121,12 +121,18 @@ export type BindingPoint = {
 };
 export type BindingsData = { schemaVersion: 1; note?: string; bindings: Binding[]; points: BindingPoint[] };
 
+/**
+ * 熱區狀態：draft＝草稿位置；confirmed＝維護者在工作台確認「插畫上這個位置對應到正確的建築／設施」，
+ * 附確認日期 confirmedAt（YYYY-MM-DD）。這是插畫上的對應，不是經緯度或測量定位；移動後自動回到 draft。
+ */
+export type HotspotStatus = 'draft' | 'confirmed';
 // 插畫的正規化圖片座標，不是經緯度、入口或真實幾何。
 export type IllustrationAnchor = {
   ref: string;
   x: number;
   y: number;
-  status: 'draft';
+  status: HotspotStatus;
+  confirmedAt?: string;
   source: 'illustration-layout';
   note?: string;
 };
@@ -138,14 +144,16 @@ export type IllustrationLandmark = {
   kind: 'gate' | 'roundabout';
   x: number;
   y: number;
-  status: 'draft';
+  status: HotspotStatus;
+  confirmedAt?: string;
   source: 'illustration-layout';
   note: string;
   evidence: string[];
 };
 export type CampusIllustration = {
   schemaVersion: 1;
-  status: 'concept';
+  /** concept＝概念稿／草稿底圖；final＝使用者認定的定稿底圖（release 閘門要求 final） */
+  status: 'concept' | 'final';
   image: string;
   width: number;
   height: number;

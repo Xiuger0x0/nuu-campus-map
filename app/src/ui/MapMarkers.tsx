@@ -612,7 +612,8 @@ export function MapMarkers({
               aria-label={anchorName(
                 label.split(NL).join(' '),
                 `${displayName(poi, language)}${chip && poi.code ? ' ' + poi.code : ''}`,
-                t('（示範熱區，位置待校正）', ' (draft hotspot, location unverified)'),
+                // 已確認的熱區只代表插畫上的對應正確，仍不是導航定位，所以只在草稿時加註待校正
+                a.status === 'confirmed' ? '' : t('（示範熱區，位置待校正）', ' (draft hotspot, location unverified)'),
               )}
               aria-pressed={active}
               data-key={e?.['data-key']}
