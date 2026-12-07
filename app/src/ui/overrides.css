@@ -295,6 +295,76 @@
   padding: 6px 0;
   font-size: 13px;
 }
+/* 現場 QR 碼的「你在這裡」提示：關閉鈕（CloseButton）、附近地點（Button outline sm）、底部文字鈕（Button ghost sm） */
+.arrival-close {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+}
+@media (hover: hover) {
+  .arrival-close:hover {
+    background: var(--green-soft);
+  }
+}
+.arrival-close svg {
+  width: 18px;
+  height: 18px;
+}
+.arrival-toggle {
+  flex: 1;
+  justify-content: flex-start;
+  min-width: 0;
+  gap: 6px;
+  height: auto;
+  min-height: 32px;
+  padding: 0;
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.arrival-toggle span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.arrival-nearby .button {
+  gap: 4px;
+  height: auto;
+  min-height: 30px;
+  padding: 0 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 400;
+}
+.arrival-nearby .button small {
+  color: var(--muted);
+  font-size: 10.5px;
+}
+.arrival-view,
+.arrival-collapse {
+  height: auto;
+  padding: 0;
+  border-radius: 6px;
+  background: none;
+}
+.arrival-view {
+  color: var(--green-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+.arrival-collapse {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 400;
+}
 /* 地圖操作提示的關閉鈕（CloseButton）：深色膠囊上的白色 × */
 .map-hint-close {
   width: 30px;

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Button, CloseButton } from '@heroui/react';
 import type { POI } from '../data/types';
 import { displayName } from '../data/dataProvider';
 import { useLanguage } from './i18n';
@@ -42,14 +43,12 @@ export function ArrivalHint({
             <h2>{name}</h2>
           </div>
         ) : (
-          <button type="button" className="arrival-toggle" aria-expanded={false} onClick={() => setOpen(true)}>
+          <Button variant="ghost" className="arrival-toggle" aria-expanded={false} onPress={() => setOpen(true)}>
             {t(`你在：${name}`, `You are at ${name}`)}
             <span aria-hidden="true">▾</span>
-          </button>
+          </Button>
         )}
-        <button type="button" className="arrival-close" aria-label={t('關閉位置提示', 'Dismiss')} onClick={onClose}>
-          ×
-        </button>
+        <CloseButton className="arrival-close" aria-label={t('關閉位置提示', 'Dismiss')} onPress={onClose} />
       </div>
       {open && (
         <>
@@ -58,20 +57,20 @@ export function ArrivalHint({
             <div className="arrival-nearby">
               <span>{t('附近', 'Nearby')}</span>
               {nearby.map(p => (
-                <button key={p.ref} type="button" onClick={() => onSelect(p.ref)}>
+                <Button key={p.ref} variant="outline" size="sm" onPress={() => onSelect(p.ref)}>
                   {displayName(p, language).split('／')[0]}
                   {p.code ? <small>{p.code}</small> : null}
-                </button>
+                </Button>
               ))}
             </div>
           )}
           <div className="arrival-foot">
-            <button type="button" className="arrival-view" onClick={onView}>
+            <Button variant="ghost" size="sm" className="arrival-view" onPress={onView}>
               {t('查看這裡的資訊', 'See details here')} →
-            </button>
-            <button type="button" className="arrival-collapse" onClick={() => setOpen(false)}>
+            </Button>
+            <Button variant="ghost" size="sm" className="arrival-collapse" onPress={() => setOpen(false)}>
               {t('收合', 'Collapse')}
-            </button>
+            </Button>
           </div>
         </>
       )}
