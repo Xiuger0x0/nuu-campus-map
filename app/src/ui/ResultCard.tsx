@@ -109,7 +109,7 @@ export function ResultCard({
       >
         {category && <span className="card-category">{category}</span>}
         <span className="card__header">
-          <span className="card__title">{title}</span>
+          <span className="card__title typography--weight-semibold">{title}</span>
           {code && <CodeChip code={code} />}
         </span>
         {matches.length ? (

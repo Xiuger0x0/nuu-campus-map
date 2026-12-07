@@ -78,7 +78,7 @@ export function BusTimes({
         </Chip>
       </h3>
       {next.length ? (
-        <Table className="bus-next">
+        <Table variant="secondary" className="bus-next">
           <Table.ScrollContainer>
             <Table.Content aria-label={t('下一班', 'Next departures')}>
               <Table.Header>
@@ -168,7 +168,7 @@ export function BusTimesMore({
         level={4}
         title={t(`完整時刻表（${all.length} 班）`, `Full timetable (${all.length})`)}
       >
-        <Table className="bus-table">
+        <Table variant="secondary" className="bus-table">
           <Table.ScrollContainer>
             <Table.Content aria-label={t('完整時刻表', 'Full timetable')}>
               <Table.Header>

@@ -336,6 +336,18 @@
   .category-button svg {
     display: none;
   }
+  /* 英文分類名較長：允許換兩行、略小，不要互相蓋住 */
+  .category-button {
+    height: auto;
+    min-height: 40px;
+    white-space: normal;
+  }
+  .category-button .category-label {
+    font-size: 12px;
+    line-height: 1.15;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
   .place-close {
     top: 28px;
     right: 10px;

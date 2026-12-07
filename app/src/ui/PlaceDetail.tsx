@@ -186,7 +186,7 @@ export function PlaceDetail({
             )}
             <section className="floor-section" aria-label={t('樓層與單位', 'Floors & offices')}>
               {shownGroups.length ? (
-                <Table className="floor-list">
+                <Table variant="secondary" className="floor-list">
                   <Table.ScrollContainer>
                     <Table.Content aria-label={t('樓層與單位', 'Floors & offices')}>
                       <Table.Header>
