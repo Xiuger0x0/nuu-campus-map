@@ -219,6 +219,26 @@
 .search-trigger {
   display: none;
 }
+/* 搜尋欄右端的送出鈕（Button primary）：桌面是「放大鏡＋搜尋」膠囊，中寬度與手機只剩圓形放大鏡 */
+.search-submit {
+  flex: none;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 18px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+.search-submit svg {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+/* 手機展開搜尋時左端的返回鈕（Button ghost icon-only）；桌面不顯示 */
+.search-close {
+  display: none;
+}
 /* 地圖操作提示的關閉鈕（CloseButton）：深色膠囊上的白色 × */
 .map-hint-close {
   width: 30px;
@@ -233,6 +253,14 @@
 }
 
 @media (max-width: 1100px) {
+  .search-submit {
+    width: 36px;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .search-submit .search-btn-text {
+    display: none;
+  }
   .category-button {
     padding: 0 11px;
   }
@@ -258,6 +286,24 @@
   .illustration-controls .button {
     width: 42px;
     height: 42px;
+  }
+  .search-close {
+    display: inline-flex;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: var(--text);
+  }
+  .search-close svg {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   .search-trigger {
     display: inline-flex;

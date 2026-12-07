@@ -230,26 +230,6 @@ ol {
 .search-form input::placeholder {
   color: var(--muted);
 }
-.search-form button {
-  background: var(--green);
-  color: #092119;
-  border: 0;
-  padding: 13px 23px;
-  flex-shrink: 0;
-  font-size: 14px;
-  font-weight: 700;
-  display: flex;
-  gap: 22px;
-}
-@media (hover: hover) {
-  .search-form button:hover:not(:disabled) {
-    filter: brightness(1.1);
-    background: var(--green);
-  }
-}
-:root[data-theme='light'] .search-form button {
-  color: #fff;
-}
 .workspace {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 365px;
@@ -602,12 +582,6 @@ ol {
   }
   .search-form input {
     font-size: 14px;
-  }
-  .search-form button {
-    padding: 12px 15px;
-  }
-  .search-form button > span {
-    display: none;
   }
   .workspace {
     display: flex;
@@ -965,12 +939,6 @@ ol {
   padding: 6px 7px 6px 22px;
   box-shadow: none;
 }
-.search-form button {
-  border-radius: 24px;
-  padding: 11px 21px;
-  font-size: 13px;
-  color: white;
-}
 .search-form input {
   font-size: 14px;
 }
@@ -1207,9 +1175,6 @@ ol {
   height: 36px;
   font-size: 13px;
 }
-:is(.immersive, .list-mode) .search-form button {
-  padding: 10px 15px;
-}
 .immersive .workspace,
 .immersive .results-panel,
 .immersive .illustrated-map,
@@ -1314,10 +1279,6 @@ ol {
   :is(.immersive, .list-mode) .search-form input {
     height: 34px;
     font-size: 12px;
-  }
-  :is(.immersive, .list-mode) .search-form button {
-    font-size: 12px;
-    padding: 10px 14px;
   }
   .immersive .results-heading {
     left: auto;

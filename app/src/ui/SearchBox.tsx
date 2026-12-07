@@ -15,6 +15,7 @@ import {
 import type { POI, SearchResult } from '../data/types';
 import { suggestions, similar, erpingCode } from '../data/searchAssist';
 import type { Suggestion } from '../data/searchAssist';
+import { Button } from '@heroui/react';
 import { useLanguage } from './i18n';
 import { CodeChip } from './CodeChip';
 import { displayName } from '../data/dataProvider';
@@ -300,20 +301,20 @@ export function SearchBox({
         }, 150)
       }
     >
-      <button
-        type="button"
+      <Button
+        variant="ghost"
+        isIconOnly
         className="search-close"
         aria-label={t('收起搜尋', 'Close search')}
         // 清單打開時 React Aria 會把輸入框與清單以外的元素對螢幕閱讀器隱藏；
         // 收起鈕要留著，觸控螢幕閱讀器沒有 Escape 鍵可用
         data-react-aria-top-layer=""
-        onPointerDown={e => e.preventDefault()}
-        onClick={collapse}
+        onPress={collapse}
       >
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M15 5l-7 7 7 7" />
         </svg>
-      </button>
+      </Button>
       {/* 螢幕閱讀器的提示（例如「有 4 個選項」）跟著介面語言，不跟瀏覽器語言 */}
       <I18nProvider locale={language === 'en' ? 'en-US' : 'zh-TW'}>
         <ComboBox
@@ -361,10 +362,16 @@ export function SearchBox({
           )}
         </ComboBox>
       </I18nProvider>
-      <button type="submit" disabled={!provider} aria-label={t('搜尋', 'Search')}>
+      <Button
+        type="submit"
+        variant="primary"
+        className="search-submit"
+        isDisabled={!provider}
+        aria-label={t('搜尋', 'Search')}
+      >
         {searchIcon}
         <span className="search-btn-text">{t('搜尋', 'Search')}</span>
-      </button>
+      </Button>
     </form>
   );
 }

@@ -11,8 +11,7 @@
 }
 
 /* ---------- 共用（桌面也適用）：詳情卡結構調整 ---------- */
-.sheet-handle,
-.app-frame .search-form .search-close {
+.sheet-handle {
   display: none;
 }
 /* 頂部圖片移進捲動區：往下捲時圖片捲走，名稱黏在上方 */
@@ -143,37 +142,11 @@
     transform: translateY(-6px) scale(0.98);
     pointer-events: none;
   }
-  :root .app-frame:is(.immersive, .list-mode) .search-form .search-close {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 40px;
-    height: 40px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: var(--text);
-    cursor: pointer;
-  }
-  .search-close svg {
-    width: 22px;
-    height: 22px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
   /* 16px：iPhone 低於 16px 的輸入框一聚焦就整頁放大 */
   :is(.immersive, .list-mode) .search-form input {
     font-size: 16px;
     height: 40px;
     line-height: 40px;
-  }
-  :is(.immersive, .list-mode) .search-form button[type='submit'] {
-    width: 36px;
-    height: 36px;
   }
   :is(.immersive, .list-mode) .search-suggest {
     top: calc(100% + 8px);
