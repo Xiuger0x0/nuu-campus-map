@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Alert, Button, Chip, CloseButton } from '@heroui/react';
+import { Alert, Button, Chip, CloseButton, Table } from '@heroui/react';
 import { CodeChip } from './CodeChip';
 import { MoreSection } from './MoreSection';
 import type { RefObject } from 'react';
@@ -186,46 +186,61 @@ export function PlaceDetail({
             )}
             <section className="floor-section" aria-label={t('樓層與單位', 'Floors & offices')}>
               {shownGroups.length ? (
-                <ol className="floor-list">
-                  {shownGroups.map(group => {
-                    const matched = group.entries.some(
-                      entry =>
-                        result?.matchedServices.some(
-                          s => s.floor === group.f && (s.ref === selected.ref || s.ref === entry.sectionRef),
-                        ) || result?.matchedFloors.some(f => f.f === group.f && f.sectionRef === entry.sectionRef),
-                    );
-                    // 建築分區（a/b/c 區）是內部資料結構，對用戶是干擾：同樓層各分區的單位直接合併成一份清單
-                    const units = [...new Set(group.entries.flatMap(entry => entry.units))];
-                    // 只標記與整棟主分類不同的樓層使用屬性（如行政大樓中的教學層）
-                    const floorCats = [...new Set(group.entries.map(floorCatOf))].filter(c => c !== selected.cat);
-                    const focused = units.some(unit => focusUnits.includes(unit));
-                    return (
-                      <li key={group.f} className={matched || focused ? 'floor-match' : ''}>
-                        <div className="floor-side">
-                          <span className="floor-number">{group.f}</span>
-                          {floorCats.map(c => (
-                            <span key={c} className={`floor-tag cat-${c}`}>
-                              {t(categoryShort[c], categoryShortEn[c])}
-                            </span>
-                          ))}
-                        </div>
-                        <div className="floor-body">
-                          <ul>
-                            {units.map(unit => (
-                              <li
-                                key={unit}
-                                className={focusUnits.includes(unit) ? 'unit-focus' : undefined}
-                                lang={language === 'en' && !unitNamesEn[unit] ? 'zh-Hant' : undefined}
-                              >
-                                {unitLabel(unit)}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ol>
+                <Table className="floor-list">
+                  <Table.ScrollContainer>
+                    <Table.Content aria-label={t('樓層與單位', 'Floors & offices')}>
+                      <Table.Header>
+                        <Table.Column isRowHeader>{t('樓層', 'Floor')}</Table.Column>
+                        <Table.Column>{t('單位', 'Offices')}</Table.Column>
+                      </Table.Header>
+                      <Table.Body>
+                        {shownGroups.map(group => {
+                          const matched = group.entries.some(
+                            entry =>
+                              result?.matchedServices.some(
+                                s => s.floor === group.f && (s.ref === selected.ref || s.ref === entry.sectionRef),
+                              ) ||
+                              result?.matchedFloors.some(f => f.f === group.f && f.sectionRef === entry.sectionRef),
+                          );
+                          // 建築分區（a/b/c 區）是內部資料結構，對用戶是干擾：同樓層各分區的單位直接合併成一份清單
+                          const units = [...new Set(group.entries.flatMap(entry => entry.units))];
+                          // 只標記與整棟主分類不同的樓層使用屬性（如行政大樓中的教學層）
+                          const floorCats = [...new Set(group.entries.map(floorCatOf))].filter(c => c !== selected.cat);
+                          const focused = units.some(unit => focusUnits.includes(unit));
+                          return (
+                            <Table.Row
+                              key={group.f}
+                              id={group.f}
+                              className={matched || focused ? 'floor-match' : undefined}
+                            >
+                              <Table.Cell className="floor-number">
+                                {group.f}
+                                {floorCats.map(c => (
+                                  <Chip key={c} size="sm" color="accent" variant="soft">
+                                    {t(categoryShort[c], categoryShortEn[c])}
+                                  </Chip>
+                                ))}
+                              </Table.Cell>
+                              <Table.Cell>
+                                <ul className="floor-units">
+                                  {units.map(unit => (
+                                    <li
+                                      key={unit}
+                                      className={focusUnits.includes(unit) ? 'unit-focus' : undefined}
+                                      lang={language === 'en' && !unitNamesEn[unit] ? 'zh-Hant' : undefined}
+                                    >
+                                      {unitLabel(unit)}
+                                    </li>
+                                  ))}
+                                </ul>
+                              </Table.Cell>
+                            </Table.Row>
+                          );
+                        })}
+                      </Table.Body>
+                    </Table.Content>
+                  </Table.ScrollContainer>
+                </Table>
               ) : (
                 <p className="place-empty">{t('目前尚無樓層明細。', 'No floor details yet.')}</p>
               )}

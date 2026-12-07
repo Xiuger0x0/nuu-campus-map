@@ -139,6 +139,35 @@
   color: var(--muted);
   font-size: 11px;
 }
+/* 下一班與樓層清單（Table）：時間等寬數字；樓層欄的標籤疊在樓層下方；單位清單不要項目符號 */
+.bus-time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.floor-number {
+  vertical-align: top;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.floor-number .chip {
+  display: flex;
+  margin-top: 4px;
+}
+.floor-units {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* 搜尋命中或從卡片點進來的樓層整列標示；命中的單位加粗 */
+/* 儲存格有自己的白底：淡主色疊在儲存格上 */
+.floor-match > * {
+  background-image: linear-gradient(var(--accent-soft), var(--accent-soft));
+}
+.unit-focus {
+  font-weight: 700;
+  color: var(--accent-soft-foreground);
+}
 /* 抽屜拉把（Sheet 的拉把外觀）只在手機出現 */
 .sheet-handle {
   display: none;

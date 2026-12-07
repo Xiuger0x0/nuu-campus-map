@@ -78,21 +78,30 @@ export function BusTimes({
         </Chip>
       </h3>
       {next.length ? (
-        <ol className="bus-next">
-          {next.map(d => (
-            <li key={d.time + d.kind}>
-              <span className="bus-time">{d.time}</span>
-              {/* 二坪山往彎瓦、往火車站的班次在大門對面站牌上車：主要區塊就要看得到 */}
-              <span className="bus-line">
-                {d.kind.startsWith('5815') ? kindName(d.kind) : `${kindName(d.kind)}・${t('往', 'to')} ${d.to}`}
-                {d.note?.includes('對面站牌') && (
-                  <em className="bus-opposite">{t('・對面站牌', ' · opposite stop')}</em>
-                )}
-              </span>
-              <span className="bus-until">{until(minutesUntil(d, now))}</span>
-            </li>
-          ))}
-        </ol>
+        <Table className="bus-next">
+          <Table.ScrollContainer>
+            <Table.Content aria-label={t('下一班', 'Next departures')}>
+              <Table.Header>
+                <Table.Column isRowHeader>{t('發車', 'Time')}</Table.Column>
+                <Table.Column>{t('班次', 'Service')}</Table.Column>
+                <Table.Column>{t('還有', 'In')}</Table.Column>
+              </Table.Header>
+              <Table.Body>
+                {next.map(d => (
+                  <Table.Row key={d.time + d.kind} id={d.time + d.kind}>
+                    <Table.Cell className="bus-time">{d.time}</Table.Cell>
+                    {/* 二坪山往彎瓦、往火車站的班次在大門對面站牌上車：主要區塊就要看得到 */}
+                    <Table.Cell>
+                      {d.kind.startsWith('5815') ? kindName(d.kind) : `${kindName(d.kind)}・${t('往', 'to')} ${d.to}`}
+                      {d.note?.includes('對面站牌') && <em>{t('・對面站牌', ' · opposite stop')}</em>}
+                    </Table.Cell>
+                    <Table.Cell>{until(minutesUntil(d, now))}</Table.Cell>
+                  </Table.Row>
+                ))}
+              </Table.Body>
+            </Table.Content>
+          </Table.ScrollContainer>
+        </Table>
       ) : (
         <p className="bus-empty">
           {isWeekend(now) && !has5815
