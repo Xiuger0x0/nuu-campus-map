@@ -1304,7 +1304,7 @@ ol {
 :root[data-theme='light'] {
   --cat-teaching: #1c6fb0;
   --cat-admin: #556e86;
-  --cat-dining: #b0700a;
+  --cat-dining: #9c6407; /* 白底與淺底文字皆達 AA 4.5:1 */
   --cat-dorm: #0e7e70;
   --cat-service: #c23a46;
   --cat-research: #7a3fb0;
@@ -1448,7 +1448,8 @@ ol {
   --raised: #f0f3ec;
   --hover: #e8efe4;
   --text: #263e34;
-  --muted: #738076;
+  /* 輔助文字：在 --raised、--hover 上也要有 4.5:1 對比（WCAG AA） */
+  --muted: #5f6c62;
   --line: #e0e7dc;
   --green: #3f715b;
   --green-text: #3f715b;
@@ -1586,9 +1587,9 @@ ol {
 .directory-intro {
   background: var(--surface);
 }
+/* 頁尾不加透明度：會把文字對比壓到 AA 以下 */
 .footer {
   font-size: 10px;
-  opacity: 0.85;
   margin-top: 25px;
 }
 .detail-tools {

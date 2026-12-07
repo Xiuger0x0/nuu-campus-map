@@ -24,3 +24,22 @@ jobs:
       # 正式資料閘門目前預期為 BLOCK：只列出結果，不讓檢查失敗
       - name: release gate (informational)
         run: node tools/validate-data.mjs --release || echo "::notice::release gate BLOCK（預期中，見 docs/目前狀態與開發入口.md）"
+
+  e2e:
+    # 手機（390 px）與桌面的冒煙、無障礙（axe，WCAG 2.1 AA 嚴重／重大）檢查；用 runner 內建的 Chrome
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-results
+          path: test-results/
+          retention-days: 7

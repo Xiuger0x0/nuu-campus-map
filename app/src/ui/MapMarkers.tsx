@@ -14,6 +14,11 @@ import type { LabelCluster } from './labelClusters';
  * 前台地圖與工作台的「插畫氣泡定位」共用這一份，確保後台看到的大小、樣式、重疊隱藏規則與用戶一致。
  * markerScale／hitSide 由 markerMetrics 依裝置視窗算出；工作台以「預覽裝置」模擬。
  */
+/** 熱區名稱以可見標籤開頭（WCAG 2.5.3），可見標籤沒寫到完整名稱時再補上。 */
+function anchorName(visible: string, name: string, suffix: string) {
+  return visible.includes(name) ? `${visible}${suffix}` : `${visible}：${name}${suffix}`;
+}
+
 export type MarkerEditing = {
   selectedKey: string; // a:<ref> 或 l:<id>
   onGrab: (key: string, event: PointerEvent<SVGGElement>) => void;
@@ -541,7 +546,7 @@ export function MapMarkers({
             tabIndex={editing ? undefined : 0}
             pointerEvents={editing ? 'none' : undefined}
             aria-expanded={false}
-            aria-label={t(`${c.name}（${names}），點選展開各棟`, `${c.name} (${names}), select to expand`)}
+            aria-label={anchorName(label, `${c.name}（${names}）`, t('，點選展開各棟', ', select to expand'))}
             onClick={() => setOpenKey(c.key)}
             onKeyDown={ev => {
               if (ev.key === 'Enter' || ev.key === ' ') {
@@ -604,7 +609,11 @@ export function MapMarkers({
               className={`illustration-anchor ${active ? 'is-selected' : ''}${chip ? ' is-chip' : ''}${isMulti(label) ? ' is-multi' : ''}${showCodes ? '' : ' codes-quiet'}${e?.className ?? ''}`}
               role="button"
               tabIndex={0}
-              aria-label={`${displayName(poi, language)}${chip && poi.code ? ' ' + poi.code : ''}${t('（示範熱區，位置待校正）', ' (draft hotspot, location unverified)')}`}
+              aria-label={anchorName(
+                label.split(NL).join(' '),
+                `${displayName(poi, language)}${chip && poi.code ? ' ' + poi.code : ''}`,
+                t('（示範熱區，位置待校正）', ' (draft hotspot, location unverified)'),
+              )}
               aria-pressed={active}
               data-key={e?.['data-key']}
               onPointerDown={e?.onPointerDown}

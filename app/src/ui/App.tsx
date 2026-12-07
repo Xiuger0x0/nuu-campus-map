@@ -476,7 +476,8 @@ export function App() {
       </a>
       <header className="topbar">
         <div className="topbar-start">
-          <a className="identity" href="./" aria-label={t('聯合大學校園地圖首頁', 'Campus map home')}>
+          {/* 可見文字即無障礙名稱（語音操控說出看到的字就能點）；「首頁」只給螢幕閱讀器 */}
+          <a className="identity" href="./">
             <span className="wordmark">
               NUU<span>＋</span>
             </span>
@@ -484,23 +485,18 @@ export function App() {
               {t('國立聯合大學', 'National United University')}
               <small>{t('校園導覽', 'CAMPUS EXPLORER')}</small>
             </span>
+            <span className="sr-only">{t('（首頁）', ' (home)')}</span>
           </a>
           {/* 校區切換：簡單的「八甲 / 二坪」文字切換，目前校區以綠色粗體加底線標示；放在頂部列的排版流中，不會壓到校名 */}
           <div className="campus-toggle" role="group" aria-label={t('切換校區', 'Switch campus')}>
-            <button
-              aria-pressed={state.campus === 'bajia'}
-              aria-label={t('八甲校區', 'Bajia Campus')}
-              onClick={() => store.setState({ campus: 'bajia' })}
-            >
+            <button aria-pressed={state.campus === 'bajia'} onClick={() => store.setState({ campus: 'bajia' })}>
               {t('八甲', 'Bajia')}
+              <span className="sr-only">{t('校區', ' Campus')}</span>
             </button>
             <span aria-hidden="true">/</span>
-            <button
-              aria-pressed={state.campus === 'erping'}
-              aria-label={t('二坪山校區', 'Erping Campus')}
-              onClick={() => store.setState({ campus: 'erping' })}
-            >
+            <button aria-pressed={state.campus === 'erping'} onClick={() => store.setState({ campus: 'erping' })}>
               {t('二坪', 'Erping')}
+              <span className="sr-only">{t('山校區', ' Campus')}</span>
             </button>
           </div>
         </div>
@@ -553,13 +549,12 @@ export function App() {
               </button>
             </div>
           )}
-          <button
-            className="language-toggle"
-            onClick={() => setLanguage(language === 'en' ? 'zh-Hant' : 'en')}
-            aria-label={t('切換為英文', 'Switch to Traditional Chinese')}
-          >
-            <span className="lang-long">{language === 'en' ? '中文' : 'English'}</span>
-            <span className="lang-short" aria-hidden="true">
+          <button className="language-toggle" onClick={() => setLanguage(language === 'en' ? 'zh-Hant' : 'en')}>
+            <span className="lang-long" lang={language === 'en' ? 'zh-Hant' : 'en'}>
+              {language === 'en' ? '中文' : 'English'}
+            </span>
+            <span className="sr-only">{t('（切換為英文）', ' (switch to Traditional Chinese)')}</span>
+            <span className="lang-short" lang={language === 'en' ? 'zh-Hant' : 'en'}>
               {language === 'en' ? '中' : 'EN'}
             </span>
           </button>

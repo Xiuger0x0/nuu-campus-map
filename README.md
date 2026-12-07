@@ -12,7 +12,9 @@
 |---|---|---|
 | 2D導覽主程式 | `pnpm run dev` | 依Vite終端輸出的實際網址 |
 | 名錄維護工作台 | `pnpm run data:edit` | `http://127.0.0.1:5174/` |
-| 專案檢查 | `pnpm run check` | 資料驗證、測試、型別與網站建置 |
+| 專案檢查 | `pnpm run check` | 資料驗證、程式格式、單元測試、型別與網站建置 |
+| 程式格式化 | `pnpm run format` | Prettier；只動 `app/src`、`tools`、`tests`、`e2e` 的程式與樣式 |
+| 瀏覽器測試 | `pnpm run e2e` | 正式建置上跑手機390 px與桌面冒煙、axe無障礙檢查；用本機已安裝的Chrome |
 | 正式資料閘門 | `node tools/validate-data.mjs --release` | 目前預期BLOCK；不能將build成功當成正式資料驗收 |
 
 ## 資料原則

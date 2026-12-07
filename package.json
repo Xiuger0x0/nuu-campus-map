@@ -17,7 +17,8 @@
     "test": "tsx --test tests/*.test.mjs",
     "check": "pnpm data:validate && pnpm format:check && pnpm test && pnpm build",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "fast-xml-parser": "5.11.1",
@@ -27,6 +28,8 @@
     "react-dom": "19.3.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
     "@types/node": "22.20.2",
     "@types/qrcode": "1.5.5",
     "@types/react": "19.3.0",

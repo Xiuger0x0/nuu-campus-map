@@ -1,5 +1,7 @@
 # 位置與比例草稿 01
 
+> 2026-12-07：產生本稿的 `tools/design/draw-layout-study.mjs` 已移除（輸入的 `app/public/data/reference-map.json` 早已停止產生，腳本無法再執行）。PNG／SVG／JSON 保留作歷史參考，腳本可從 git 歷史取回。
+
 日期：2026-10-19。使用者本輪優先要求位置與比例，暫緩插畫精修。
 
 - [預覽 PNG](layout-study-01.png)／[可編輯 SVG](layout-study-01.svg)／[來源與變換參數](layout-study-01.json)。

@@ -8,5 +8,7 @@
 !tools/**/*.mjs
 !tools/editor/src/**
 !tests/*.mjs
+!e2e/*.ts
+!playwright.config.ts
 node_modules/
 dist/
