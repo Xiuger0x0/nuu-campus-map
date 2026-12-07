@@ -19,6 +19,10 @@
   --segment: var(--surface);
   --segment-foreground: var(--text);
 
+  /* 危險／警示色：「你在這裡」等白字紅底要達 4.5:1，HeroUI 預設紅太淺 */
+  --danger: #c8372d;
+  --danger-foreground: #fff;
+
   --border: var(--line);
   --separator: var(--line);
   --field-placeholder: var(--muted);
