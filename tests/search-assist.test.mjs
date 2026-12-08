@@ -268,3 +268,34 @@ test('單位英文名：須對得上名錄單位、不含中文、附校方來�
   assert.ok(errors.some(e => e.includes('含中文')));
   assert.ok(errors.some(e => e.includes('校方來源')));
 });
+
+test('英文介面的搜尋建議：說明字是英文，名稱有校方英文名才換', async () => {
+  const { applyNamesEn, unitNamesEn } = await import('../tools/names-en-core.mjs');
+  const dir = read('data/floors.json'),
+    file = read('data/names-en.json');
+  const published = {
+    ...dir,
+    buildings: applyNamesEn(dir.buildings, file),
+    sections: applyNamesEn(dir.sections, file),
+    facilities: applyNamesEn(dir.facilities, file),
+    unitNamesEn: unitNamesEn(file),
+  };
+  const en = createDataProvider(published, null, read('data/admin-services.json').services);
+  const all = ['冷氣壞了', '成績單', 'b1-205', 'Z1-999', '咖啡', 'atm', '資工', 'lib'].flatMap(q =>
+    suggestions(q, en, 8, 'en'),
+  );
+  const glue = /關鍵字相符|位置待核|位於|帶到|開課表|教室 |依課務組|尚未建檔|在 \dF|・/;
+  for (const s of all) {
+    assert.doesNotMatch(s.detail, glue, s.detail);
+    if (s.note) assert.doesNotMatch(s.note, glue, s.note);
+  }
+  // 單位有校方英文名就換成英文
+  assert.match(
+    suggestions('資工', en, 8, 'en')[0].detail,
+    /Department of Computer Science and Information Engineering/,
+  );
+  // 英文學院名已帶代碼，不重複
+  assert.doesNotMatch(suggestions('b1-205', en, 8, 'en')[0].detail, /\(B1\) B1/);
+  // 中文介面不受影響
+  assert.match(suggestions('成績單', en)[0].detail, /註冊組・2F/);
+});

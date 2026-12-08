@@ -124,7 +124,10 @@ export function SearchBox({
     input.current?.blur();
   };
   const text = draft.trim();
-  const items = useMemo(() => (provider && text ? suggestions(text, provider) : []), [provider, text]);
+  const items = useMemo(
+    () => (provider && text ? suggestions(text, provider, 8, language) : []),
+    [provider, text, language],
+  );
   // 教室代碼（含二坪山）不列相近地點：數字片段重疊沒有意義
   const near = useMemo(
     () =>

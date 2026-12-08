@@ -1,9 +1,14 @@
 // 搜尋輔助：輸入即建議、課表教室代碼、查無結果時的相近建議。純函式，供網站與測試共用。
 import type { POI, SearchResult } from './types';
-import { isAbbreviation, normalizeQuery } from './dataProvider';
+import { displayName, isAbbreviation, normalizeQuery } from './dataProvider';
 import CLASSROOMS from '../../../data/classrooms.json';
 
-type Provider = { pois: POI[]; search: (query: string) => SearchResult[]; getPOI: (ref: string) => POI | undefined };
+type Provider = {
+  pois: POI[];
+  search: (query: string) => SearchResult[];
+  getPOI: (ref: string) => POI | undefined;
+  unitNamesEn?: Record<string, string>;
+};
 
 export type Suggestion = {
   ref: string; // 要選取的名錄 ref
@@ -57,28 +62,41 @@ function abbrevFloor(poi: POI, text: string): { f: string; unit: string } | null
   return hits.find(h => OFFICE_UNIT.test(h.unit)) ?? hits[0] ?? null;
 }
 
-const parentName = (poi: POI, provider: Provider) =>
-  poi.kind === 'building_section' && poi.buildingRef ? (provider.getPOI(poi.buildingRef)?.name ?? poi.name) : poi.name;
+const parentPOI = (poi: POI, provider: Provider) =>
+  (poi.kind === 'building_section' && poi.buildingRef && provider.getPOI(poi.buildingRef)) || poi;
+const parentName = (poi: POI, provider: Provider) => parentPOI(poi, provider).name;
 
-export function suggestions(query: string, provider: Provider, limit = 8): Suggestion[] {
+/**
+ * 輸入即建議。language 為 'en' 時，說明文字用英文；地點與單位名稱有校方英文名（nameEn、unitNamesEn）就用英文，
+ * 沒有就保留中文（不自行翻譯名稱）。
+ */
+export function suggestions(query: string, provider: Provider, limit = 8, language = 'zh'): Suggestion[] {
   const text = query.trim();
   if (!text) return [];
+  const en = language === 'en';
+  const name = (poi: POI) => displayName(poi, language);
+  const unit = (u: string) => (en ? (provider.unitNamesEn?.[u] ?? u) : u);
   const out: Suggestion[] = [];
   const room = classroomCode(text, provider);
   if (room) {
-    const where = `${parentName(room.poi, provider)} ${room.poi.code}`;
+    // 英文學院名會自帶「(B1)」，不要再接一次代碼
+    const building = name(parentPOI(room.poi, provider));
+    const where = building.includes(`(${room.poi.code})`) ? building : `${building} ${room.poi.code}`;
     const info = roomInfo(room.poi.code ?? '', room.room);
     const label = `${room.poi.code}-${room.room}`;
-    const floorText = info.floor ? `${info.floor}（依課務組教室代碼規則）` : '樓層無法由代碼判斷';
+    const semester = CLASSROOMS.courseList.semester;
+    const unlisted = info.listed ? '' : en ? ' (not in the course list)' : '（開課表未見此教室）';
     out.push({
       kind: 'classroom',
       ref: room.poi.ref,
       label,
       code: room.poi.code,
       detail: info.floor
-        ? `${where}・${info.floor}${info.listed ? '' : '（開課表未見此教室）'}`
-        : `帶到 ${where}${info.listed ? '' : '（開課表未見此教室）'}`,
-      note: `教室 ${label}：${floorText}。${info.listed ? `${CLASSROOMS.courseList.semester} 開課表有此教室；` : `${CLASSROOMS.courseList.semester} 開課表沒有這個代碼，請再核對課表；`}房間在樓層中的位置尚未建檔。`,
+        ? `${where}${en ? ' · ' : '・'}${info.floor}${unlisted}`
+        : `${en ? 'Goes to' : '帶到'} ${where}${unlisted}`,
+      note: en
+        ? `Room ${label}: ${info.floor ? `${info.floor} (by the Curriculum Division's room-code rule)` : 'the floor cannot be told from the code'}. ${info.listed ? `The ${semester} course list includes this room; ` : `The ${semester} course list does not have this code, please check your timetable; `}where the room is on the floor is not mapped yet.`
+        : `教室 ${label}：${info.floor ? `${info.floor}（依課務組教室代碼規則）` : '樓層無法由代碼判斷'}。${info.listed ? `${semester} 開課表有此教室；` : `${semester} 開課表沒有這個代碼，請再核對課表；`}房間在樓層中的位置尚未建檔。`,
     });
   }
   for (const r of provider.search(text)) {
@@ -91,25 +109,36 @@ export function suggestions(query: string, provider: Provider, limit = 8): Sugge
     const abbrev = !service && !floor ? abbrevFloor(poi, text) : null;
     const located =
       poi.kind === 'facility' && poi.location?.buildingRef ? provider.getPOI(poi.location.buildingRef) : null;
+    const dot = en ? ' · ' : '・';
+    const list = (units: string[]) => units.map(unit).join(en ? ', ' : '、');
+    const hitUnit = floor?.units.find(u => normalizeQuery(u).includes(normalizeQuery(text)));
     const detail = service
-      ? `${service.unit}・${service.floor}`
+      ? `${unit(service.unit)}${dot}${service.floor}`
       : floor
-        ? `${floor.f}・${floor.units.find(u => normalizeQuery(u).includes(normalizeQuery(text))) ?? floor.units.join('、')}`
+        ? `${floor.f}${dot}${hitUnit ? unit(hitUnit) : list(floor.units)}`
         : abbrev
-          ? `${abbrev.f}・${abbrev.unit}`
+          ? `${abbrev.f}${dot}${unit(abbrev.unit)}`
           : poi.kind === 'facility'
             ? located
-              ? `位於 ${located.name}${poi.location?.floor ? '・' + poi.location.floor : ''}`
-              : '位置待核'
+              ? `${en ? 'In' : '位於'} ${name(located)}${poi.location?.floor ? dot + poi.location.floor : ''}`
+              : en
+                ? 'Location not yet verified'
+                : '位置待核'
             : r.keywordMatch
-              ? '關鍵字相符'
+              ? en
+                ? 'Keyword match'
+                : '關鍵字相符'
               : '';
     const note = service
-      ? `${service.unit}在 ${service.floor}。`
+      ? en
+        ? `${unit(service.unit)} is on ${service.floor}.`
+        : `${service.unit}在 ${service.floor}。`
       : floor
-        ? `${floor.f}：${floor.units.join('、')}`
+        ? `${floor.f}${en ? ': ' : '：'}${list(floor.units)}`
         : abbrev
-          ? `${abbrev.unit}在 ${abbrev.f}。`
+          ? en
+            ? `${unit(abbrev.unit)} is on ${abbrev.f}.`
+            : `${abbrev.unit}在 ${abbrev.f}。`
           : undefined;
     out.push({
       kind: 'result',
