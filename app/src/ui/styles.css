@@ -47,6 +47,10 @@ body {
   margin: 0;
   min-width: 320px;
 }
+/* 沒載 preflight：中文系統的瀏覽器預設等寬字是細明體，代碼會變成襯線字；改用 Tailwind 主題的等寬字 */
+code {
+  font-family: var(--font-mono);
+}
 button,
 input {
   font: inherit;
