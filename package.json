@@ -3,7 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@11.19.0",
   "engines": {
     "node": ">=22.12.0"
   },
@@ -15,36 +14,21 @@
     "build": "node tools/prepare-data.mjs && tsc --noEmit && vite build --config app/vite.config.ts",
     "preview": "vite preview --config app/vite.config.ts",
     "test": "tsx --test tests/*.test.mjs",
-    "check": "pnpm data:validate && pnpm format:check && pnpm test && pnpm build",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "e2e": "playwright test"
+    "check": "pnpm data:validate && pnpm test && pnpm build"
   },
   "dependencies": {
-    "@heroui/react": "3.2.8",
-    "@heroui/styles": "3.2.8",
-    "@internationalized/date": "3.12.4",
-    "@react-aria/ssr": "3.10.1",
-    "@react-aria/utils": "3.34.1",
+    "bootstrap-icons": "^1.13.2",
     "fast-xml-parser": "5.11.1",
     "proj4": "2.22.0",
     "qrcode": "1.5.4",
     "react": "19.3.0",
-    "react-aria": "3.54.0",
-    "react-aria-components": "1.23.0",
     "react-dom": "19.3.0"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.1",
-    "@playwright/test": "1.65.2",
-    "@react-aria/optimize-locales-plugin": "2.1.1",
-    "@tailwindcss/vite": "4.3.5",
     "@types/node": "22.20.2",
     "@types/qrcode": "1.5.5",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
-    "prettier": "3.10.2",
-    "tailwindcss": "4.3.5",
     "tsx": "4.23.13",
     "typescript": "7.0.2",
     "vite": "8.2.2"

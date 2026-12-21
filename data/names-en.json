@@ -148,6 +148,489 @@
       "basis": "college",
       "source": "https://www.nuu.edu.tw/p/412-1000-2253.php?Lang=en",
       "confidence": "official"
+    },
+    {
+      "ref": "EP-HEALTH-1",
+      "nameEn": "Health Center",
+      "basis": "place",
+      "source": "https://stua01.nuu.edu.tw/p/412-1004-3650.php",
+      "confidence": "official"
+    },
+    {
+      "ref": "EP-K2",
+      "nameEn": "Teaching Building (1)",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-K3",
+      "nameEn": "Teaching Building (2)",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-Q2",
+      "nameEn": "IDM Studio",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-M1",
+      "nameEn": "Dorm 1",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-M2",
+      "nameEn": "Dorm 2",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-M3",
+      "nameEn": "Dorm 3",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-M4",
+      "nameEn": "Dorm 4",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-M5",
+      "nameEn": "Dorm 5",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-M7",
+      "nameEn": "Dorm 7",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-M8",
+      "nameEn": "Dorm 8",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-P1",
+      "nameEn": "Faculty and Staff Dormitory",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-NURSE-1",
+      "nameEn": "Lactation Room",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-DINE-YT",
+      "nameEn": "Round Dining Hall",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-DINE-JG",
+      "nameEn": "View Restaurant",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-STORE-1",
+      "nameEn": "Convenience Store",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-AED-1",
+      "nameEn": "AED",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-AED-2",
+      "nameEn": "AED",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-ATM-A1c",
+      "nameEn": "ATM",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-ATM-A1-CHB",
+      "nameEn": "ATM",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-ATM-L1",
+      "nameEn": "ATM",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-ATM-YT",
+      "nameEn": "ATM",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-NURSE-1",
+      "nameEn": "Lactation Room",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-DINE-M2",
+      "nameEn": "Dining Room",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-DINE-JG",
+      "nameEn": "View Restaurant",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-STORE-1",
+      "nameEn": "Convenience Store",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-BUS-1",
+      "nameEn": "Bus Stop",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-AED-1",
+      "nameEn": "AED",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-AED-2",
+      "nameEn": "AED",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-ATM-H1",
+      "nameEn": "ATM",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-ATM-F1",
+      "nameEn": "ATM",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-ATM-F2",
+      "nameEn": "ATM",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-J1",
+      "nameEn": "Activity Center",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-BOOK-1",
+      "nameEn": "Campus Bookstore",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-DINE-LT",
+      "nameEn": "Common Education Food Court",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-BUS-1",
+      "nameEn": "Bajia Roundabout Bus Stop",
+      "basis": "place",
+      "source": "https://ppm.nuu.edu.tw/p/405-1045-72474,c7378.php",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-BUS-2",
+      "nameEn": "Library Bus Stop",
+      "basis": "place",
+      "source": "https://ppm.nuu.edu.tw/p/405-1045-72474,c7378.php",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-BUS-3",
+      "nameEn": "Engineering Bldg. 2 Bus Stop",
+      "basis": "place",
+      "source": "https://ppm.nuu.edu.tw/p/405-1045-72474,c7378.php",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-BUS-4",
+      "nameEn": "Engineering Bldg. 1 Bus Stop",
+      "basis": "place",
+      "source": "https://ppm.nuu.edu.tw/p/405-1045-72474,c7378.php",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-BUS-5",
+      "nameEn": "EECS College Bus Stop",
+      "basis": "place",
+      "source": "https://ppm.nuu.edu.tw/p/405-1045-72474,c7378.php",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-BUS-6",
+      "nameEn": "Dorm 10 & 11 Bus Stop",
+      "basis": "place",
+      "source": "https://ppm.nuu.edu.tw/p/405-1045-72474,c7378.php",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-PARK-1",
+      "nameEn": "Parking Lot B (Eng. Bldg. 2 & Info Center)",
+      "basis": "place",
+      "source": "https://em.nuu.edu.tw/",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-PARK-2",
+      "nameEn": "Scooter Parking (North Gate & View Restaurant)",
+      "basis": "place",
+      "source": "https://ga.nuu.edu.tw/",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-PARK-3",
+      "nameEn": "Scooter Parking (Covered Courts)",
+      "basis": "place",
+      "source": "https://em.nuu.edu.tw/",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-PARK-4",
+      "nameEn": "Parking Lot A (Eng. Bldg. 1 & EECS)",
+      "basis": "place",
+      "source": "https://em.nuu.edu.tw/",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-PARK-5",
+      "nameEn": "Scooter Parking (Behind Common Teaching Bldg. G2)",
+      "basis": "place",
+      "source": "https://em.nuu.edu.tw/",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-PARK-6",
+      "nameEn": "Parking (Dorm 6 & Round Hall)",
+      "basis": "place",
+      "source": "https://em.nuu.edu.tw/",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-PARK-7",
+      "nameEn": "Parking (Dorm 10 & 11 West)",
+      "basis": "place",
+      "source": "https://em.nuu.edu.tw/",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-PARK-1",
+      "nameEn": "Parking (North Gate Rd.)",
+      "basis": "place",
+      "source": "https://pe.nuu.edu.tw/var/file/10/1010/img/598/175940370.pdf",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-PARK-2",
+      "nameEn": "Parking (Activity Center NE)",
+      "basis": "place",
+      "source": "https://pe.nuu.edu.tw/var/file/10/1010/img/598/175940370.pdf",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-PARK-3",
+      "nameEn": "Car Parking (H1 West)",
+      "basis": "place",
+      "source": "https://pe.nuu.edu.tw/var/file/10/1010/img/598/175940370.pdf",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-PARK-4",
+      "nameEn": "Faculty Scooter Parking",
+      "basis": "place",
+      "source": "https://pe.nuu.edu.tw/var/file/10/1010/img/598/175940370.pdf",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-PARK-5",
+      "nameEn": "Parking (F3 & Dorm 3)",
+      "basis": "place",
+      "source": "https://pe.nuu.edu.tw/var/file/10/1010/img/598/175940370.pdf",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-PARK-6",
+      "nameEn": "Scooter Parking 1",
+      "basis": "place",
+      "source": "https://pe.nuu.edu.tw/var/file/10/1010/img/598/175940370.pdf",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-PARK-7",
+      "nameEn": "Car Parking (Dorm South)",
+      "basis": "place",
+      "source": "https://pe.nuu.edu.tw/var/file/10/1010/img/598/175940370.pdf",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-AED-3",
+      "nameEn": "AED",
+      "basis": "place",
+      "source": "https://stua05.nuu.edu.tw/p/412-1066-1658.php",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-SPORT-TRACK",
+      "nameEn": "Bajia Athletic Field",
+      "basis": "place",
+      "source": "https://pe.nuu.edu.tw/p/412-1010-1694.php",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-SPORT-COURT",
+      "nameEn": "Bajia Covered Courts",
+      "basis": "place",
+      "source": "https://pe.nuu.edu.tw/p/412-1010-1694.php",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-AED-3",
+      "nameEn": "AED",
+      "basis": "place",
+      "source": "https://stua05.nuu.edu.tw/p/412-1066-1658.php",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-BOOK-1",
+      "nameEn": "Campus Bookstore",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-MAIL-J1",
+      "nameEn": "Post iBox",
+      "basis": "place",
+      "source": "https://ga.nuu.edu.tw/p/405-1005-80653,c7890.php",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-SPORT-TRACK",
+      "nameEn": "Erping Athletic Field",
+      "basis": "place",
+      "source": "https://pe.nuu.edu.tw/var/file/10/1010/img/598/175940370.pdf",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-SPORT-POOL",
+      "nameEn": "Lotus Indoor Swimming Pool",
+      "basis": "place",
+      "source": "https://pe.nuu.edu.tw/p/412-1010-1694.php",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-SPORT-TENNIS",
+      "nameEn": "Erping Tennis Courts",
+      "basis": "place",
+      "source": "https://pe.nuu.edu.tw/var/file/10/1010/img/598/175940370.pdf",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-BIKE-1",
+      "nameEn": "YouBike Bajia Roundabout",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-3769.php?Lang=zh-tw",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-BIKE-2",
+      "nameEn": "YouBike Engineering Bldgs. 1 & 2",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-3769.php?Lang=zh-tw",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-BIKE-3",
+      "nameEn": "YouBike Mandarin Teaching Center",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-3769.php?Lang=zh-tw",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "BJ-BIKE-4",
+      "nameEn": "YouBike View Restaurant",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-3769.php?Lang=zh-tw",
+      "confidence": "single-source"
+    },
+    {
+      "ref": "EP-BIKE-1",
+      "nameEn": "YouBike Erping Basketball Court",
+      "basis": "place",
+      "source": "https://www.nuu.edu.tw/p/412-1000-3769.php?Lang=zh-tw",
+      "confidence": "single-source"
     }
   ],
   "units": [
@@ -485,6 +968,266 @@
       "unit": "原住民學士學位學程專班",
       "nameEn": "Bachelor's Degree Program for Aboriginal Cultural and Creative Industry",
       "source": "https://www.nuu.edu.tw/p/412-1000-2253.php?Lang=en"
+    },
+    {
+      "unit": "綜合業務組",
+      "nameEn": "Admission Division",
+      "source": "https://aca.nuu.edu.tw/?Lang=en"
+    },
+    {
+      "unit": "生涯發展與諮商輔導中心",
+      "nameEn": "Career Development and Counseling Center",
+      "source": "https://stua01.nuu.edu.tw/p/412-1004-3650.php"
+    },
+    {
+      "unit": "網路服務組",
+      "nameEn": "Network Services Section",
+      "source": "https://ccenter.nuu.edu.tw/"
+    },
+    {
+      "unit": "校務資訊組",
+      "nameEn": "Administrative Systems Section",
+      "source": "https://ccenter.nuu.edu.tw/"
+    },
+    {
+      "unit": "圖書館讀者服務組",
+      "nameEn": "Library Readers Service Division",
+      "source": "https://library.nuu.edu.tw/"
+    },
+    {
+      "unit": "圖書館採編組",
+      "nameEn": "Library Acquisition and Cataloging Division",
+      "source": "https://library.nuu.edu.tw/"
+    },
+    {
+      "unit": "7-ELEVEN 便利商店",
+      "nameEn": "7-ELEVEN Convenience Store",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en"
+    },
+    {
+      "unit": "提款機 ATM",
+      "nameEn": "ATM",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en"
+    },
+    {
+      "unit": "環境教育及永續發展中心",
+      "nameEn": "Center of Environmental Education and Sustainable Development",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en"
+    },
+    {
+      "unit": "災害防救科技研究中心",
+      "nameEn": "Hazard Mitigation and Reduction Research Center",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en"
+    },
+    {
+      "unit": "智慧綠能研究中心",
+      "nameEn": "Intelligent Green Energy Research Center",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en"
+    },
+    {
+      "unit": "哺乳室（A1-711 室）",
+      "nameEn": "Lactation Room (A1-711)",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en"
+    },
+    {
+      "unit": "階梯教室",
+      "nameEn": "Lecture Theater",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en"
+    },
+    {
+      "unit": "圖書室",
+      "nameEn": "Library",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en"
+    },
+    {
+      "unit": "共同教室",
+      "nameEn": "Common Classroom",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en"
+    },
+    {
+      "unit": "體育室活動組",
+      "nameEn": "Sport Section of Physical Education",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en"
+    },
+    {
+      "unit": "體適能中心",
+      "nameEn": "Physical Fitness Center",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en"
+    },
+    {
+      "unit": "體育器材室",
+      "nameEn": "Sports Equipment Room",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en"
+    },
+    {
+      "unit": "韻律教室",
+      "nameEn": "Rhythmic Classroom",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en"
+    },
+    {
+      "unit": "體育室教學組",
+      "nameEn": "Curriculum Section, Office of Physical Education",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en"
+    },
+    {
+      "unit": "場器組",
+      "nameEn": "Equipment Section, Office of Physical Education",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en"
+    },
+    {
+      "unit": "101-104 多功能教室",
+      "nameEn": "101-104 Multifunctional Room",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en"
+    },
+    {
+      "unit": "八甲收發室",
+      "nameEn": "Bajia Mail Room",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en"
+    },
+    {
+      "unit": "國際會議中心",
+      "nameEn": "International Conference Hall",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en"
+    },
+    {
+      "unit": "教學推廣組",
+      "nameEn": "Section of Extension Education",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en"
+    },
+    {
+      "unit": "會議室",
+      "nameEn": "Conference Room",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en"
+    },
+    {
+      "unit": "圖書館系統管理組",
+      "nameEn": "Library System Management Division",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en"
+    },
+    {
+      "unit": "圖書館館長室",
+      "nameEn": "Library Director's Office",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en"
+    },
+    {
+      "unit": "校友總會",
+      "nameEn": "Alumni Association Office",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en"
+    },
+    {
+      "unit": "客家文物館",
+      "nameEn": "Museum of Hakka Culture",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en"
+    },
+    {
+      "unit": "苗栗學研究中心",
+      "nameEn": "Miao-Li Area Research Center",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en"
+    },
+    {
+      "unit": "全球客家研究中心",
+      "nameEn": "Center of Global Hakka Research",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en"
+    },
+    {
+      "unit": "圖書館分館（立德書軒）",
+      "nameEn": "Li-teh Building (Library)",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en"
+    },
+    {
+      "unit": "管理學院（B1~1F）",
+      "nameEn": "College of Management (B1-1F)",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en"
+    },
+    {
+      "unit": "工程科技研究中心",
+      "nameEn": "Engineering and Technology Research Center",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en"
+    },
+    {
+      "unit": "收發室",
+      "nameEn": "Mail Room",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en"
+    },
+    {
+      "unit": "資源教室",
+      "nameEn": "Resource Classroom",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en"
+    },
+    {
+      "unit": "哺乳室",
+      "nameEn": "Lactation Room",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en"
+    },
+    {
+      "unit": "推廣教育教室",
+      "nameEn": "Continuing Education Classroom",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en"
+    },
+    {
+      "unit": "電腦教室",
+      "nameEn": "Computer Classrooms",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en"
+    },
+    {
+      "unit": "偏鄉遠距課輔教室 & 辦公室",
+      "nameEn": "eTutor Classroom & Office",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en"
+    },
+    {
+      "unit": "苗力創聯基地",
+      "nameEn": "IDM Studio",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en"
+    },
+    {
+      "unit": "學生宿舍",
+      "nameEn": "Student Dormitory",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en"
+    },
+    {
+      "unit": "第一學生餐廳",
+      "nameEn": "Dining Room (Dorm 2 1F)",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en"
+    },
+    {
+      "unit": "教職員工宿舍",
+      "nameEn": "Faculty and Staff Dormitory",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en"
+    },
+    {
+      "unit": "農藥檢測中心",
+      "nameEn": "Pesticide Analysis Center",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en"
+    },
+    {
+      "unit": "化學物質危害與環境風險研究中心",
+      "nameEn": "Center for Chemical Hazards and Environmental Health Risk Research",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en"
+    },
+    {
+      "unit": "玻璃及光纖材料研究中心",
+      "nameEn": "Glass and Optical Materials Research Center",
+      "source": "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=en"
+    },
+    {
+      "unit": "綜合體育館（綜合球場・羽球場）",
+      "nameEn": "Gymnasium (Multi-purpose & Badminton Courts)",
+      "source": "https://pe.nuu.edu.tw/p/412-1010-1694.php"
+    },
+    {
+      "unit": "桌球教室",
+      "nameEn": "Table Tennis Room",
+      "source": "https://pe.nuu.edu.tw/p/412-1010-1694.php"
+    },
+    {
+      "unit": "i郵箱（大廳內左側）",
+      "nameEn": "Post iBox (1F Lobby Left)",
+      "source": "https://ga.nuu.edu.tw/p/405-1005-80653,c7890.php"
+    },
+    {
+      "unit": "書店",
+      "nameEn": "Campus Bookstore",
+      "source": "https://www.nuu.edu.tw/p/412-1000-402.php?Lang=en"
     }
   ]
 }

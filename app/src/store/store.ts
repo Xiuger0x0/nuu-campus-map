@@ -4,20 +4,15 @@ import type { Campus } from '../data/campuses';
 export type AppState = {
   campus: Campus;
   query: string;
-  activeCat: Category | 'other' /* other：清單篩選「其他」，不是名錄分類 */;
+  activeCat: Category | 'other'; /* other：清單篩選「其他」，不是名錄分類 */
   selectedRef: string | null;
   viewMode: 'list' | 'map';
   /** 現場 QR 碼帶入的「你在這裡」（?here=BJ-BUS-1）；關閉提示後清空 */
   hereRef: string | null;
 };
-const defaults: AppState = {
-  campus: 'bajia',
-  query: '',
-  activeCat: 'all',
-  selectedRef: null,
-  viewMode: 'map',
-  hereRef: null,
-};
+
+const defaults: AppState = { campus: 'bajia', query: '', activeCat: 'all', selectedRef: null, viewMode: 'map', hereRef: null };
+
 export function stateFromUrl(url: URL): AppState {
   const ref = url.searchParams.get('poi');
   const campus = url.searchParams.get('campus') === 'erping' ? 'erping' : 'bajia';
@@ -37,30 +32,42 @@ export function stateFromUrl(url: URL): AppState {
 export function createStore(initial: AppState = defaults) {
   let state = initial;
   const listeners = new Set<() => void>();
+  const setState = (patch: Partial<AppState>) => {
+    const campus = patch.campus ?? state.campus;
+    const reset = campus !== state.campus ? { selectedRef: null, query: '', activeCat: 'all' as const, hereRef: null } : {};
+    const next: AppState = { ...state, ...reset, ...patch, campus };
+    // 切換校區清掉搜尋；也不能殘留另一校區的地點
+    const prefix = campus === 'bajia' ? 'BJ-' : 'EP-';
+    if (next.selectedRef && !next.selectedRef.startsWith(prefix)) next.selectedRef = null;
+    if (next.hereRef && !next.hereRef.startsWith(prefix)) next.hereRef = null;
+    if (
+      next.campus === state.campus &&
+      next.query === state.query &&
+      next.activeCat === state.activeCat &&
+      next.selectedRef === state.selectedRef &&
+      next.viewMode === state.viewMode &&
+      next.hereRef === state.hereRef
+    ) return;
+    state = next;
+    listeners.forEach(listener => listener());
+  };
+
   return {
     getState: () => state,
-    subscribe: (listener: () => void) => {
-      listeners.add(listener);
-      return () => {
-        listeners.delete(listener);
-      };
-    },
-    setState: (patch: Partial<AppState>) => {
-      const campus = patch.campus ?? state.campus;
-      const reset =
-        campus !== state.campus ? { selectedRef: null, query: '', activeCat: 'all' as const, hereRef: null } : {};
-      state = { ...state, ...reset, ...patch, campus };
-      // 切換校區清掉搜尋；也不能殘留另一校區的地點
-      const prefix = campus === 'bajia' ? 'BJ-' : 'EP-';
-      if (state.selectedRef && !state.selectedRef.startsWith(prefix)) state = { ...state, selectedRef: null };
-      if (state.hereRef && !state.hereRef.startsWith(prefix)) state = { ...state, hereRef: null };
-      listeners.forEach(listener => listener());
-    },
+    subscribe: (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener); }; },
+    setState,
+    // 語意化動作介面：避免 UI 元件直接拼裝部分狀態與重複判斷
+    selectCampus: (campus: Campus, initialQuery = '') => setState({ campus, query: initialQuery }),
+    selectPoi: (ref: string | null) => setState({ selectedRef: ref }),
+    clearSelection: () => setState({ selectedRef: null }),
+    setViewMode: (viewMode: 'list' | 'map') => setState({ viewMode }),
+    setCategory: (activeCat: AppState['activeCat']) => setState({ activeCat, selectedRef: null }),
+    clearHere: () => setState({ hereRef: null }),
+    resetFilters: () => setState({ query: '', activeCat: 'all', selectedRef: null }),
   };
 }
-export const store = createStore(
-  typeof window === 'undefined' ? defaults : stateFromUrl(new URL(window.location.href)),
-);
+
+export const store = createStore(typeof window === 'undefined' ? defaults : stateFromUrl(new URL(window.location.href)));
 
 /** 分享用網址：只帶校區與地點，不帶搜尋原文或檢視方式（收件人預設看地圖）。 */
 export function shareUrl(ref: string, base = window.location.href) {
@@ -72,76 +79,22 @@ export function shareUrl(ref: string, base = window.location.href) {
   return url.href;
 }
 
-/** 網址只帶校區、檢視、地點與「你在這裡」；搜尋原文不進網址。 */
-export function urlFor(state: AppState, base: string) {
-  const url = new URL(base);
-  url.search = '';
-  url.searchParams.set('campus', state.campus);
-  url.searchParams.set('view', state.viewMode);
-  if (state.selectedRef) url.searchParams.set('poi', state.selectedRef);
-  // 「你在這裡」保留在網址，重新整理仍在；分享網址（shareUrl）不帶
-  if (state.hereRef) url.searchParams.set('here', state.hereRef);
-  return url;
-}
-
-// 開詳情時推一筆歷史紀錄的標記：瀏覽器「上一頁」（手機返回鍵）只關詳情，不離開目前的檢視
-const DETAIL_ENTRY = 'nuu-detail';
-type HistoryLike = Pick<History, 'state' | 'pushState' | 'replaceState' | 'back'>;
-type UrlStore = Pick<ReturnType<typeof createStore>, 'getState' | 'setState' | 'subscribe'>;
-
-/**
- * 狀態與網址同步。搜尋原文只在當前記憶體；分享網址與瀏覽器歷史不保存 query。
- * - 從「沒開詳情」到「開詳情」：pushState，返回鍵即可關閉。
- * - 用畫面上的關閉鈕關掉自己推的那筆：history.back()，歷史不會越疊越多。
- * - 其他變化（換地點、切檢視、校區）：replaceState。
- * 返回時只取網址帶的欄位，保留搜尋字與分類篩選。
- */
-export function connectUrl(
-  target: UrlStore = store,
-  win: { location: { href: string }; history: HistoryLike } & Pick<
-    Window,
-    'addEventListener' | 'removeEventListener'
-  > = window,
-) {
-  let lastRef = target.getState().selectedRef;
-  // 自己呼叫 back() 引起的 popstate：不採用上一筆網址的內容，只把那一筆改寫成目前狀態
-  let selfBack = false;
+// 搜尋原文只在當前記憶體；分享網址與瀏覽器歷史不保存 query。
+export function connectUrl() {
   const update = () => {
-    const state = target.getState();
-    const prev = lastRef;
-    lastRef = state.selectedRef;
-    const url = urlFor(state, win.location.href);
-    if (url.href === win.location.href) return;
-    if (!prev && state.selectedRef) {
-      win.history.pushState({ [DETAIL_ENTRY]: true }, '', url);
-    } else if (prev && !state.selectedRef && win.history.state?.[DETAIL_ENTRY]) {
-      selfBack = true;
-      win.history.back();
-    } else {
-      win.history.replaceState(win.history.state, '', url);
-    }
+    const state = store.getState();
+    const url = new URL(window.location.href);
+    url.search = '';
+    url.searchParams.set('campus', state.campus);
+    url.searchParams.set('view', state.viewMode);
+    if (state.selectedRef) url.searchParams.set('poi', state.selectedRef);
+    // 「你在這裡」保留在網址，重新整理仍在；分享網址（shareUrl）不帶
+    if (state.hereRef) url.searchParams.set('here', state.hereRef);
+    if (url.href !== window.location.href) window.history.replaceState(null, '', url);
   };
-  const pop = () => {
-    if (selfBack) {
-      selfBack = false;
-      const url = urlFor(target.getState(), win.location.href);
-      if (url.href !== win.location.href) win.history.replaceState(win.history.state, '', url);
-      return;
-    }
-    const next = stateFromUrl(new URL(win.location.href));
-    lastRef = next.selectedRef;
-    target.setState({
-      campus: next.campus,
-      viewMode: next.viewMode,
-      selectedRef: next.selectedRef,
-      hereRef: next.hereRef,
-    });
-  };
-  const unsubscribe = target.subscribe(update);
-  win.addEventListener('popstate', pop);
+  const pop = () => store.setState(stateFromUrl(new URL(window.location.href)));
+  const unsubscribe = store.subscribe(update);
+  window.addEventListener('popstate', pop);
   update();
-  return () => {
-    unsubscribe();
-    win.removeEventListener('popstate', pop);
-  };
+  return () => { unsubscribe(); window.removeEventListener('popstate', pop); };
 }

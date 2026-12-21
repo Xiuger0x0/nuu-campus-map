@@ -72,12 +72,6 @@
       ],
       "keywords": [
         "機械",
-        "7-11",
-        "便利商店",
-        "超商",
-        "健康中心",
-        "看病",
-        "哺乳",
         "環境教育",
         "災害防救",
         "土木",
@@ -85,8 +79,7 @@
         "智慧綠能",
         "能源",
         "理工學院",
-        "atm",
-        "提款"
+        "理工一館"
       ]
     },
     {
@@ -331,7 +324,7 @@
       "ref": "BJ-G2",
       "campus": "bajia",
       "code": "G2",
-      "name": "學務處大樓",
+      "name": "共教會／體育室",
       "cat": "admin",
       "floors": [
         {
@@ -347,7 +340,6 @@
         {
           "f": "2F",
           "units": [
-            "生活輔導暨校園安全組",
             "體育室教學組",
             "場器組"
           ]
@@ -355,8 +347,6 @@
         {
           "f": "3F",
           "units": [
-            "學生事務長室",
-            "生涯發展與諮商輔導中心",
             "墊上教室"
           ]
         },
@@ -369,17 +359,12 @@
         }
       ],
       "keywords": [
-        "學務",
-        "諮商",
-        "輔導",
-        "心理",
-        "生涯",
-        "校安",
-        "校園安全",
         "體育",
+        "體育室",
         "體適能",
         "通識",
-        "宿舍申請"
+        "共同教育委員會",
+        "共教會"
       ],
       "kind": "building"
     },
@@ -387,40 +372,24 @@
       "ref": "BJ-G3",
       "campus": "bajia",
       "code": "G3",
-      "name": "教務處大樓",
-      "cat": "admin",
+      "name": "共教多功能教室",
+      "cat": "teaching",
       "floors": [
         {
           "f": "1F",
           "units": [
-            "課外活動指導組（獎助學金業務）",
             "101-104 多功能教室"
           ]
         },
         {
           "f": "2F",
-          "units": [
-            "教務長室",
-            "綜合業務組",
-            "教學發展中心",
-            "註冊組",
-            "課務組"
-          ]
+          "units": []
         }
       ],
       "keywords": [
-        "獎學金",
-        "獎助學金",
-        "課外活動",
-        "社團",
-        "註冊",
-        "休學",
-        "退選",
-        "選課",
-        "課務",
-        "成績",
-        "教務",
-        "教學發展"
+        "多功能教室",
+        "教室",
+        "共教"
       ],
       "kind": "building"
     },
@@ -524,7 +493,16 @@
         {
           "f": "6F",
           "units": [
-            "圖書館館長室"
+            "圖書館館長室",
+            "教務長室",
+            "註冊組",
+            "課務組",
+            "綜合業務組",
+            "教學發展中心",
+            "學生事務長室",
+            "生活輔導暨校園安全組",
+            "課外活動指導組（獎助學金業務）",
+            "生涯發展與諮商輔導中心"
           ]
         },
         {
@@ -561,7 +539,27 @@
         "library",
         "國鼎圖書館",
         "產學合作",
-        "產學"
+        "產學",
+        "教務處",
+        "教務",
+        "註冊",
+        "休學",
+        "退選",
+        "選課",
+        "課務",
+        "成績",
+        "教學發展",
+        "學務處",
+        "學務",
+        "諮商",
+        "輔導",
+        "心理",
+        "生涯",
+        "校安",
+        "校園安全",
+        "獎學金",
+        "獎助學金",
+        "課外活動"
       ],
       "kind": "building"
     },
@@ -672,11 +670,6 @@
       ],
       "keywords": [
         "建築",
-        "全家",
-        "familymart",
-        "便利商店",
-        "超商",
-        "atm",
         "工程科技"
       ],
       "kind": "building"
@@ -837,6 +830,12 @@
           "units": [
             "i郵箱（大廳內左側）"
           ]
+        },
+        {
+          "f": "3F",
+          "units": [
+            "綜合體育館（綜合球場・羽球場）"
+          ]
         }
       ],
       "keywords": [
@@ -845,6 +844,12 @@
         "集會",
         "表演",
         "禮堂",
+        "體育館",
+        "打球",
+        "羽球",
+        "籃球",
+        "排球",
+        "綜合球場",
         "i郵箱",
         "寄包裹",
         "取包裹"
@@ -868,9 +873,7 @@
       "keywords": [
         "教室",
         "上課",
-        "101",
-        "教學大樓",
-        "k2"
+        "教學大樓"
       ],
       "kind": "building"
     },
@@ -891,9 +894,7 @@
       "keywords": [
         "教室",
         "上課",
-        "201",
-        "教學大樓",
-        "k3"
+        "教學大樓"
       ],
       "kind": "building"
     },
@@ -1028,9 +1029,6 @@
         "宿舍",
         "住宿",
         "紅夢樓",
-        "餐廳",
-        "吃飯",
-        "書店",
         "第二宿舍"
       ],
       "kind": "building"
@@ -1047,13 +1045,21 @@
           "units": [
             "學生宿舍"
           ]
+        },
+        {
+          "f": "1F",
+          "units": [
+            "桌球教室"
+          ]
         }
       ],
       "keywords": [
         "宿舍",
         "住宿",
         "影山樓",
-        "第三宿舍"
+        "第三宿舍",
+        "桌球",
+        "桌球教室"
       ],
       "kind": "building"
     },
@@ -1183,7 +1189,8 @@
         "職安",
         "化工",
         "化學工程",
-        "農藥檢測"
+        "農藥檢測",
+        "理工二館"
       ],
       "kind": "building",
       "code": "A2",
@@ -1233,7 +1240,7 @@
         "心臟"
       ],
       "location": {
-        "environment": "unknown"
+        "environment": "indoor"
       },
       "source": "https://stua05.nuu.edu.tw/p/412-1066-1658.php"
     },
@@ -1263,8 +1270,20 @@
       "near": "理工一館東側 1F",
       "keywords": [
         "7-11",
+        "統一超商",
         "超商",
-        "便利商店"
+        "便利商店",
+        "小七",
+        "買東西",
+        "零食",
+        "飲料",
+        "咖啡",
+        "早餐",
+        "影印",
+        "列印",
+        "ibon",
+        "取貨",
+        "寄貨"
       ],
       "location": {
         "environment": "indoor",
@@ -1283,8 +1302,21 @@
       "keywords": [
         "健康中心",
         "看病",
+        "感冒",
+        "發燒",
+        "生病",
+        "不舒服",
         "受傷",
-        "醫療"
+        "擦傷",
+        "扭傷",
+        "醫療",
+        "保健室",
+        "醫務室",
+        "醫護室",
+        "包紮",
+        "量血壓",
+        "借輪椅",
+        "冰敷"
       ],
       "location": {
         "environment": "indoor",
@@ -1317,12 +1349,13 @@
       "campus": "bajia",
       "type": "bookstore",
       "name": "鴻林書局",
-      "near": "學務處大樓（共教會）G2-204；可寄包裹與信件",
+      "near": "共教會／體育室 G2-204；可寄包裹與信件",
       "keywords": [
         "書局",
         "書店",
         "文具",
         "買書",
+        "教科書",
         "寄包裹",
         "寄信"
       ],
@@ -1345,6 +1378,8 @@
         "atm",
         "提款",
         "領錢",
+        "存錢",
+        "轉帳",
         "中國信託",
         "中信"
       ],
@@ -1365,6 +1400,8 @@
         "atm",
         "提款",
         "領錢",
+        "存錢",
+        "轉帳",
         "彰化銀行",
         "彰銀"
       ],
@@ -1385,6 +1422,8 @@
         "atm",
         "提款",
         "領錢",
+        "存錢",
+        "轉帳",
         "臺灣銀行",
         "台灣銀行",
         "台銀"
@@ -1406,13 +1445,19 @@
         "atm",
         "提款",
         "領錢",
+        "存錢",
+        "轉帳",
         "郵局",
         "郵局atm",
         "i郵箱",
-        "寄包裹"
+        "寄包裹",
+        "取包裹",
+        "取件",
+        "自助寄件",
+        "郵局包裹"
       ],
       "location": {
-        "environment": "unknown"
+        "environment": "outdoor"
       },
       "source": "http://restaurant.nuu.edu.tw/p/405-1055-81544,c7890.php"
     },
@@ -1426,10 +1471,19 @@
         "圓廳",
         "吃飯",
         "美食",
-        "餐廳"
+        "美食街",
+        "餐廳",
+        "學餐",
+        "早餐",
+        "午餐",
+        "晚餐",
+        "便當",
+        "自助餐",
+        "滷味",
+        "飲料"
       ],
       "location": {
-        "environment": "unknown"
+        "environment": "indoor"
       },
       "hours": "各店不同：早餐平日 06:30–14:00；自助餐 10:30–13:30、16:30–20:00；冷飲 09:30–19:30（115 年 8 月公告）",
       "source": "http://restaurant.nuu.edu.tw/p/412-1055-3020.php"
@@ -1443,13 +1497,17 @@
       "keywords": [
         "景觀餐廳",
         "吃飯",
+        "早餐",
         "午餐",
+        "晚餐",
+        "輕食",
+        "飲料",
         "路易莎",
         "louisa",
         "咖啡"
       ],
       "location": {
-        "environment": "unknown"
+        "environment": "indoor"
       },
       "hours": "07:00–20:00，假日及連續假日不營業",
       "source": "http://restaurant.nuu.edu.tw/p/412-1055-7568.php"
@@ -1459,20 +1517,28 @@
       "campus": "bajia",
       "type": "dining",
       "name": "共教會美食餐坊",
-      "near": "學務處大樓（共教會）G2 2F，G2-202、G2-203",
+      "near": "共教會／體育室 G2 2F，G2-202、G2-203",
       "keywords": [
+        "吃飯",
         "輕食",
         "簡餐",
+        "便當",
         "咖啡",
+        "飲料",
         "美食餐坊",
         "食堂",
-        "午餐"
+        "餐廳",
+        "午餐",
+        "晚餐",
+        "G2-202",
+        "G2-203"
       ],
       "location": {
         "environment": "indoor",
         "buildingRef": "BJ-G2",
         "floor": "2F"
       },
+      "hours": "各店不同：平日 11:00–18:00（連假通常不排班，依當期輪值表）",
       "source": "http://restaurant.nuu.edu.tw/p/412-1055-5642.php"
     },
     {
@@ -1487,11 +1553,13 @@
         "校車",
         "班車",
         "接駁車",
+        "交通車",
+        "時刻表",
         "圓環",
         "5815"
       ],
       "location": {
-        "environment": "unknown"
+        "environment": "outdoor"
       },
       "source": "https://ppm.nuu.edu.tw/p/405-1045-72474,c7378.php"
     },
@@ -1507,11 +1575,12 @@
         "校車",
         "班車",
         "接駁車",
+        "交通車",
         "圖書館",
         "總務處"
       ],
       "location": {
-        "environment": "unknown"
+        "environment": "outdoor"
       },
       "source": "https://ppm.nuu.edu.tw/p/405-1045-72474,c7378.php"
     },
@@ -1527,10 +1596,11 @@
         "校車",
         "班車",
         "接駁車",
+        "交通車",
         "理工二館"
       ],
       "location": {
-        "environment": "unknown"
+        "environment": "outdoor"
       },
       "source": "https://ppm.nuu.edu.tw/p/405-1045-72474,c7378.php"
     },
@@ -1546,10 +1616,11 @@
         "校車",
         "班車",
         "接駁車",
+        "交通車",
         "理工一館"
       ],
       "location": {
-        "environment": "unknown"
+        "environment": "outdoor"
       },
       "source": "https://ppm.nuu.edu.tw/p/405-1045-72474,c7378.php"
     },
@@ -1565,11 +1636,12 @@
         "校車",
         "班車",
         "接駁車",
+        "交通車",
         "電資學院",
         "電機資訊學院"
       ],
       "location": {
-        "environment": "unknown"
+        "environment": "outdoor"
       },
       "source": "https://ppm.nuu.edu.tw/p/405-1045-72474,c7378.php"
     },
@@ -1585,12 +1657,13 @@
         "校車",
         "班車",
         "接駁車",
+        "交通車",
         "宿舍",
         "第十宿舍",
         "第十一宿舍"
       ],
       "location": {
-        "environment": "unknown"
+        "environment": "outdoor"
       },
       "source": "https://ppm.nuu.edu.tw/p/405-1045-72474,c7378.php"
     },
@@ -1598,13 +1671,14 @@
       "ref": "BJ-PARK-1",
       "campus": "bajia",
       "type": "parking",
-      "name": "停車場（理工二館中庭）",
-      "near": "插畫在理工二館中庭畫有停車格。位置依插畫示意，實際停車範圍、汽機車別與開放對象待確認；停車證洽總務處資產經營管理組（I1-103）",
+      "name": "停車場（理工二館與資訊處間・B區）",
+      "near": "理工二館與資訊大樓（總務處）之間專屬停車場（校方汽車 B 區，對應 OSM 停車場多邊形）。實際開放對象與停車證洽總務處資產經營管理組（I1-103）",
       "keywords": [
         "停車",
         "停車場",
         "汽車",
-        "機車",
+        "汽車停車場",
+        "B區停車場",
         "parking"
       ],
       "location": {
@@ -1616,13 +1690,34 @@
       "ref": "BJ-PARK-2",
       "campus": "bajia",
       "type": "parking",
-      "name": "停車場（人文社會學院東側）",
-      "near": "插畫在人文社會學院東側道路旁畫有停車格。位置依插畫示意，實際停車範圍、汽機車別與開放對象待確認；停車證洽總務處資產經營管理組（I1-103）",
+      "name": "機車停車場（北大門・景觀餐廳旁）",
+      "near": "北大門內側、八甲景觀餐廳東北側專屬機車停車場（含太陽能光電機車停車棚，對應 OSM 停車場多邊形）。停車證洽總務處資產經營管理組（I1-103）",
       "keywords": [
         "停車",
         "停車場",
-        "汽車",
         "機車",
+        "機車停車場",
+        "太陽能棚",
+        "光電棚",
+        "parking"
+      ],
+      "location": {
+        "environment": "outdoor"
+      },
+      "source": "https://ga.nuu.edu.tw/"
+    },
+    {
+      "ref": "BJ-PARK-3",
+      "campus": "bajia",
+      "type": "parking",
+      "name": "機車停車場（風雨球場旁）",
+      "near": "八甲風雨球場西側專屬機車停車場（校方公告機車停放區）。實際車格範圍與停車證洽總務處資產經營管理組（I1-103）",
+      "keywords": [
+        "停車",
+        "停車場",
+        "機車",
+        "機車停車場",
+        "球場停車",
         "parking"
       ],
       "location": {
@@ -1631,16 +1726,73 @@
       "source": "https://em.nuu.edu.tw/"
     },
     {
-      "ref": "BJ-PARK-3",
+      "ref": "BJ-PARK-4",
       "campus": "bajia",
       "type": "parking",
-      "name": "停車場（體育館西側）",
-      "near": "插畫在體育館西側畫有一片空地，推測為停車場。位置依插畫示意，實際停車範圍、汽機車別與開放對象待確認；停車證洽總務處資產經營管理組（I1-103）",
+      "name": "停車場（理工一館與電資學院間・A區）",
+      "near": "理工一館與電機資訊學院之間專屬停車場（校方汽車 A 區，對應 OSM 停車場多邊形）。實際開放對象與停車證洽總務處資產經營管理組（I1-103）",
       "keywords": [
         "停車",
         "停車場",
         "汽車",
+        "汽車停車場",
+        "A區停車場",
+        "parking"
+      ],
+      "location": {
+        "environment": "outdoor"
+      },
+      "source": "https://em.nuu.edu.tw/"
+    },
+    {
+      "ref": "BJ-PARK-5",
+      "campus": "bajia",
+      "type": "parking",
+      "name": "機車停車場（共同教學會館 G2 後方）",
+      "near": "共同教學會館（G2，原教務處大樓）西北後方專屬機車停車場（校方公告機車停放區，對應 OSM 停車場多邊形）。停車證洽總務處資產經營管理組（I1-103）",
+      "keywords": [
+        "停車",
+        "停車場",
         "機車",
+        "機車停車場",
+        "共教停車",
+        "parking"
+      ],
+      "location": {
+        "environment": "outdoor"
+      },
+      "source": "https://em.nuu.edu.tw/"
+    },
+    {
+      "ref": "BJ-PARK-6",
+      "campus": "bajia",
+      "type": "parking",
+      "name": "停車場（第六宿舍・圓廳旁）",
+      "near": "第六宿舍與圓廳旁專屬停車場（鄰近南大門，校方公告宿舍區停放區，對應 OSM 停車場多邊形）。停車證洽總務處資產經營管理組（I1-103）",
+      "keywords": [
+        "停車",
+        "停車場",
+        "機車",
+        "機車停車場",
+        "宿舍停車",
+        "parking"
+      ],
+      "location": {
+        "environment": "outdoor"
+      },
+      "source": "https://em.nuu.edu.tw/"
+    },
+    {
+      "ref": "BJ-PARK-7",
+      "campus": "bajia",
+      "type": "parking",
+      "name": "停車場（第十・第十一宿舍西側）",
+      "near": "第十、第十一宿舍（研究生與學生宿舍）西側專屬停車場（對應 OSM 停車場多邊形）。實際開放對象與停車證洽總務處資產經營管理組（I1-103）",
+      "keywords": [
+        "停車",
+        "停車場",
+        "機車",
+        "宿舍停車",
         "parking"
       ],
       "location": {
@@ -1670,15 +1822,17 @@
       "campus": "erping",
       "type": "aed",
       "name": "心臟電擊器（AED）",
-      "near": "蓮荷水世界",
+      "near": "蓮荷水世界（二坪山室內溫水游泳池，第三宿舍旁樓梯下）",
       "keywords": [
         "aed",
         "電擊器",
         "急救",
-        "心臟"
+        "心臟",
+        "蓮荷水世界",
+        "游泳池"
       ],
       "location": {
-        "environment": "unknown"
+        "environment": "indoor"
       },
       "source": "https://stua05.nuu.edu.tw/p/412-1066-1658.php"
     },
@@ -1692,7 +1846,18 @@
         "7-11",
         "統一超商",
         "超商",
-        "便利商店"
+        "便利商店",
+        "小七",
+        "買東西",
+        "零食",
+        "飲料",
+        "咖啡",
+        "早餐",
+        "影印",
+        "列印",
+        "ibon",
+        "取貨",
+        "寄貨"
       ],
       "location": {
         "environment": "indoor",
@@ -1711,8 +1876,21 @@
       "keywords": [
         "健康中心",
         "看病",
+        "感冒",
+        "發燒",
+        "生病",
+        "不舒服",
         "受傷",
-        "醫療"
+        "擦傷",
+        "扭傷",
+        "醫療",
+        "保健室",
+        "醫務室",
+        "醫護室",
+        "包紮",
+        "量血壓",
+        "借輪椅",
+        "冰敷"
       ],
       "location": {
         "environment": "indoor",
@@ -1748,11 +1926,17 @@
       "keywords": [
         "atm",
         "提款",
-        "領錢"
+        "領錢",
+        "存錢",
+        "轉帳",
+        "臺灣銀行",
+        "台灣銀行",
+        "台銀"
       ],
       "location": {
-        "environment": "unknown",
-        "buildingRef": "EP-H1"
+        "environment": "indoor",
+        "buildingRef": "EP-H1",
+        "floor": "1F"
       },
       "source": "http://restaurant.nuu.edu.tw/p/405-1055-81544,c7890.php"
     },
@@ -1761,15 +1945,21 @@
       "campus": "erping",
       "type": "atm",
       "name": "郵局 ATM（中華郵政）",
-      "near": "建築二館 F2 入口處旁",
+      "near": "建築二館 F2 1F 入口處旁",
       "keywords": [
         "atm",
         "提款",
-        "領錢"
+        "領錢",
+        "存錢",
+        "轉帳",
+        "郵局",
+        "郵局atm",
+        "中華郵政"
       ],
       "location": {
-        "environment": "unknown",
-        "buildingRef": "EP-F2"
+        "environment": "indoor",
+        "buildingRef": "EP-F2",
+        "floor": "1F"
       },
       "source": "http://restaurant.nuu.edu.tw/p/405-1055-81544,c7890.php"
     },
@@ -1786,13 +1976,19 @@
         "第一學生餐廳",
         "學餐",
         "早餐",
-        "自助餐"
+        "午餐",
+        "晚餐",
+        "便當",
+        "自助餐",
+        "滷味",
+        "麵食"
       ],
       "location": {
         "environment": "indoor",
         "buildingRef": "EP-M2",
         "floor": "1F"
       },
+      "hours": "各店不同：早餐平日 06:30–13:00、假日 07:00–10:30；自助餐 11:00–13:00、16:30–18:50；假日採輪值",
       "source": "http://restaurant.nuu.edu.tw/p/412-1055-7889.php"
     },
     {
@@ -1803,28 +1999,43 @@
       "near": "鄰近水雲樓（第一宿舍），K3 教學大樓後方；1F 麻辣鴨血豆腐、複合式餐飲，2F 麵食館",
       "keywords": [
         "景觀餐廳",
+        "餐廳",
         "吃飯",
-        "午餐"
+        "午餐",
+        "晚餐",
+        "便當",
+        "麵食",
+        "美食"
       ],
       "location": {
-        "environment": "unknown"
+        "environment": "indoor"
       },
+      "hours": "各店不同：約 11:00–19:30（1F 麻辣 11:00–19:00；假日依學校輪值表）",
       "source": "http://restaurant.nuu.edu.tw/p/412-1055-3026.php"
     },
     {
       "ref": "EP-BUS-1",
       "campus": "erping",
       "type": "bus",
-      "name": "公車站牌",
-      "near": "校門",
+      "name": "聯合大學站（二坪山校門）",
+      "near": "二坪山校門公車站牌（校園班車往八甲於校門側候車；往苗栗火車站延長專車與 5815 往彎瓦於大門對面站牌搭乘）",
       "keywords": [
         "公車",
         "站牌",
-        "校車"
+        "校車",
+        "班車",
+        "接駁車",
+        "交通車",
+        "時刻表",
+        "聯合大學站",
+        "5815",
+        "苗栗火車站",
+        "彎瓦"
       ],
       "location": {
-        "environment": "unknown"
-      }
+        "environment": "outdoor"
+      },
+      "source": "https://ppm.nuu.edu.tw/p/405-1045-72474,c7378.php"
     },
     {
       "ref": "EP-PARK-1",
@@ -1872,7 +2083,6 @@
         "停車",
         "停車場",
         "汽車",
-        "機車",
         "parking"
       ],
       "location": {
@@ -1889,7 +2099,6 @@
       "keywords": [
         "停車",
         "停車場",
-        "汽車",
         "機車",
         "parking"
       ],
@@ -1925,7 +2134,6 @@
       "keywords": [
         "停車",
         "停車場",
-        "汽車",
         "機車",
         "parking"
       ],
@@ -1944,7 +2152,6 @@
         "停車",
         "停車場",
         "汽車",
-        "機車",
         "parking"
       ],
       "location": {
@@ -1962,6 +2169,9 @@
         "atm",
         "提款",
         "領錢",
+        "存錢",
+        "轉帳",
+        "中國信託",
         "中信"
       ],
       "location": {
@@ -1970,6 +2180,318 @@
         "floor": "1F"
       },
       "source": "http://restaurant.nuu.edu.tw/p/405-1055-81544,c7890.php"
+    },
+    {
+      "ref": "BJ-AED-3",
+      "campus": "bajia",
+      "type": "aed",
+      "name": "心臟電擊器（AED）",
+      "near": "理工一館西側 3F 健康中心",
+      "keywords": [
+        "aed",
+        "電擊器",
+        "急救",
+        "心臟"
+      ],
+      "location": {
+        "environment": "indoor",
+        "buildingRef": "BJ-A1",
+        "floor": "3F"
+      },
+      "source": "https://stua05.nuu.edu.tw/p/412-1066-1658.php"
+    },
+    {
+      "ref": "BJ-SPORT-TRACK",
+      "campus": "bajia",
+      "type": "sport",
+      "name": "八甲田徑場（操場）",
+      "near": "八甲校區東側 400 公尺標準田徑場，附跳遠場、室外排球場與夜間照明",
+      "keywords": [
+        "操場",
+        "田徑場",
+        "跑步",
+        "慢跑",
+        "運動場",
+        "排球場",
+        "夜間照明",
+        "體育"
+      ],
+      "location": {
+        "environment": "outdoor"
+      },
+      "source": "https://pe.nuu.edu.tw/p/412-1010-1694.php"
+    },
+    {
+      "ref": "BJ-SPORT-COURT",
+      "campus": "bajia",
+      "type": "sport",
+      "name": "八甲風雨球場",
+      "near": "大學池（八甲湖）東側有頂棚籃排球綜合球場，雨天可使用",
+      "keywords": [
+        "風雨球場",
+        "籃球場",
+        "排球場",
+        "打球",
+        "球場",
+        "運動",
+        "體育"
+      ],
+      "location": {
+        "environment": "outdoor"
+      },
+      "source": "https://pe.nuu.edu.tw/p/412-1010-1694.php"
+    },
+    {
+      "ref": "EP-AED-3",
+      "campus": "erping",
+      "type": "aed",
+      "name": "心臟電擊器（AED）",
+      "near": "產研創新暨推廣大樓 H1 1F 健康中心旁",
+      "keywords": [
+        "aed",
+        "電擊器",
+        "急救",
+        "心臟"
+      ],
+      "location": {
+        "environment": "indoor",
+        "buildingRef": "EP-H1",
+        "floor": "1F"
+      },
+      "source": "https://stua05.nuu.edu.tw/p/412-1066-1658.php"
+    },
+    {
+      "ref": "EP-BOOK-1",
+      "campus": "erping",
+      "type": "bookstore",
+      "name": "校園書店（紅夢樓）",
+      "near": "第二宿舍（紅夢樓）1F 學生餐廳旁，販售教科書與文具",
+      "keywords": [
+        "書局",
+        "書店",
+        "鴻林書局",
+        "買書",
+        "文具",
+        "教科書",
+        "紅夢樓"
+      ],
+      "location": {
+        "environment": "indoor",
+        "buildingRef": "EP-M2",
+        "floor": "1F"
+      },
+      "source": "https://restaurant.nuu.edu.tw/p/412-1055-3760.php"
+    },
+    {
+      "ref": "EP-MAIL-J1",
+      "campus": "erping",
+      "type": "mail",
+      "name": "中華郵政 i郵箱",
+      "near": "活動中心 J1 1F 大廳內左側，提供 24 小時自助寄件與取件",
+      "keywords": [
+        "i郵箱",
+        "郵箱",
+        "郵局",
+        "中華郵政",
+        "寄包裹",
+        "取包裹",
+        "寄件",
+        "取件"
+      ],
+      "location": {
+        "environment": "indoor",
+        "buildingRef": "EP-J1",
+        "floor": "1F"
+      },
+      "source": "https://ga.nuu.edu.tw/p/405-1005-80653,c7890.php"
+    },
+    {
+      "ref": "EP-SPORT-TRACK",
+      "campus": "erping",
+      "type": "sport",
+      "name": "二坪山操場（田徑場・籃排球場）",
+      "near": "活動中心東側室外操場與籃排球場",
+      "keywords": [
+        "操場",
+        "田徑場",
+        "跑步",
+        "慢跑",
+        "打球",
+        "籃球場",
+        "排球場",
+        "球場",
+        "運動場",
+        "體育"
+      ],
+      "location": {
+        "environment": "outdoor"
+      },
+      "source": "https://pe.nuu.edu.tw/var/file/10/1010/img/598/175940370.pdf"
+    },
+    {
+      "ref": "EP-SPORT-POOL",
+      "campus": "erping",
+      "type": "sport",
+      "name": "蓮荷水世界（室內溫水游泳池）",
+      "near": "第三宿舍（影山樓）旁樓梯下方，太陽能室內溫水游泳池",
+      "keywords": [
+        "蓮荷水世界",
+        "游泳池",
+        "溫水游泳池",
+        "游泳",
+        "戲水",
+        "運動",
+        "體育"
+      ],
+      "location": {
+        "environment": "indoor"
+      },
+      "source": "https://pe.nuu.edu.tw/p/412-1010-1694.php"
+    },
+    {
+      "ref": "EP-SPORT-TENNIS",
+      "campus": "erping",
+      "type": "sport",
+      "name": "二坪山室外網球場",
+      "near": "教職員工宿舍 P1 南側室外網球場",
+      "keywords": [
+        "網球場",
+        "網球",
+        "球場",
+        "運動",
+        "體育"
+      ],
+      "location": {
+        "environment": "outdoor"
+      },
+      "source": "https://pe.nuu.edu.tw/var/file/10/1010/img/598/175940370.pdf"
+    },
+    {
+      "ref": "BJ-BIKE-1",
+      "campus": "bajia",
+      "type": "bike",
+      "name": "YouBike 八甲圓環站",
+      "near": "八甲圓環旁（官方站名：聯合大學八甲圓環站），24 小時營運，支援 YouBike 2.0／2.0E",
+      "keywords": [
+        "youbike",
+        "ubike",
+        "微笑單車",
+        "腳踏車",
+        "自行車",
+        "單車",
+        "公共自行車",
+        "電輔車",
+        "2.0",
+        "2.0e",
+        "圓環",
+        "八甲圓環"
+      ],
+      "location": {
+        "environment": "outdoor"
+      },
+      "source": "https://www.youbike.com.tw/region/miaoli/stations/"
+    },
+    {
+      "ref": "BJ-BIKE-2",
+      "campus": "bajia",
+      "type": "bike",
+      "name": "YouBike 理工一館及二館站",
+      "near": "理工學院一館、二館間（官方站名：聯合大學理工一館及二館站），24 小時營運，支援 YouBike 2.0／2.0E",
+      "keywords": [
+        "youbike",
+        "ubike",
+        "微笑單車",
+        "腳踏車",
+        "自行車",
+        "單車",
+        "公共自行車",
+        "電輔車",
+        "2.0",
+        "2.0e",
+        "理工一館",
+        "理工二館"
+      ],
+      "location": {
+        "environment": "outdoor"
+      },
+      "source": "https://www.youbike.com.tw/region/miaoli/stations/"
+    },
+    {
+      "ref": "BJ-BIKE-3",
+      "campus": "bajia",
+      "type": "bike",
+      "name": "YouBike 華語文中心站",
+      "near": "人文與社會學院／客家研究學院旁，近華語文中心（官方站名：聯合大學華語文中心站），24 小時營運，支援 YouBike 2.0／2.0E",
+      "keywords": [
+        "youbike",
+        "ubike",
+        "微笑單車",
+        "腳踏車",
+        "自行車",
+        "單車",
+        "公共自行車",
+        "電輔車",
+        "2.0",
+        "2.0e",
+        "華語文中心",
+        "人文與社會學院",
+        "客家研究學院"
+      ],
+      "location": {
+        "environment": "outdoor"
+      },
+      "source": "https://www.youbike.com.tw/region/miaoli/stations/"
+    },
+    {
+      "ref": "BJ-BIKE-4",
+      "campus": "bajia",
+      "type": "bike",
+      "name": "YouBike 八甲景觀餐廳站",
+      "near": "八甲景觀餐廳旁（官方站名：聯合大學八甲景觀餐廳站），24 小時營運，支援 YouBike 2.0／2.0E",
+      "keywords": [
+        "youbike",
+        "ubike",
+        "微笑單車",
+        "腳踏車",
+        "自行車",
+        "單車",
+        "公共自行車",
+        "電輔車",
+        "2.0",
+        "2.0e",
+        "景觀餐廳",
+        "路易莎"
+      ],
+      "location": {
+        "environment": "outdoor"
+      },
+      "source": "https://www.youbike.com.tw/region/miaoli/stations/"
+    },
+    {
+      "ref": "EP-BIKE-1",
+      "campus": "erping",
+      "type": "bike",
+      "name": "YouBike 二坪籃球場站",
+      "near": "二坪山操場籃球場／建築二館入口周邊（官方站名：聯合大學二坪籃球場站），24 小時營運，支援 YouBike 2.0／2.0E",
+      "keywords": [
+        "youbike",
+        "ubike",
+        "微笑單車",
+        "腳踏車",
+        "自行車",
+        "單車",
+        "公共自行車",
+        "電輔車",
+        "2.0",
+        "2.0e",
+        "籃球場",
+        "建築二館",
+        "二坪"
+      ],
+      "location": {
+        "environment": "outdoor"
+      },
+      "source": "https://www.youbike.com.tw/region/miaoli/stations/"
     }
   ],
   "schemaVersion": 2,

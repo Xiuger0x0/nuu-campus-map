@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "note": "地點詳情頂部的實景照片。每筆須為實際拍攝或取得授權的照片，附拍攝者／來源與授權說明；圖檔放在 app/public/assets/photos/（建議 WebP、寬 800px 以內）。沒有照片的地點，網站以插畫裁切示意並標示「插畫示意」。",
+  "note": "地點詳情頂部的實景與參考示意照片。每筆附拍攝者／來源與授權狀態說明；標記 preview=true 者取自校方公開相簿，目前僅供開發與介面示意使用，對外正式發布前須取得授權或改用實拍。圖檔統一放於 app/public/assets/photos/（WebP、寬 800px 以內）。",
   "photos": [
     {
       "ref": "BJ-L1",
@@ -12,11 +12,371 @@
     },
     {
       "ref": "BJ-M6",
-      "image": "assets/photos/bajia-m6-dorm.jpg",
-      "alt": "第六宿舍外觀：兩翼高樓環抱前方廣場的淺色宿舍建築",
-      "credit": "苗栗縣政府（2023）",
+      "image": "assets/photos/bajia-m6-dorm6.webp",
+      "alt": "八甲第六宿舍外觀：淺灰色垂直遮陽格柵立面與中央圓弧中庭",
+      "credit": "苗栗縣政府（2023），政府網站資料開放宣告",
       "source": "https://commons.wikimedia.org/wiki/File:NUU_NO.6_Dormitoriy.jpg",
-      "license": "政府網站資料開放宣告（Attribution: Miaoli County Government；原出處 https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=663519）；未修改，縮為 960px 寬"
+      "license": "中華民國政府網站資料開放宣告（https://www.miaoli.gov.tw/cp.aspx?n=7687）；縮為 800px 寬 WebP"
+    },
+    {
+      "ref": "BJ-A1",
+      "image": "assets/photos/bajia-a1-eng1.webp",
+      "alt": "八甲校區理工學院一館周邊外觀（校方公開相簿參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1097.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "BJ-A2",
+      "image": "assets/photos/bajia-a2-eng2.webp",
+      "alt": "八甲校區理工學院二館周邊外觀（校方公開相簿參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1097.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "BJ-B1",
+      "image": "assets/photos/bajia-b1-eecs1.webp",
+      "alt": "八甲校區電機資訊學院館群外觀示意（B1 參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1098.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "BJ-B2",
+      "image": "assets/photos/bajia-b2-eecs2.webp",
+      "alt": "八甲校區電機資訊學院館群外觀示意（B2 參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1098.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "BJ-B3",
+      "image": "assets/photos/bajia-b3-eecs3.webp",
+      "alt": "八甲校區電機資訊學院館群外觀示意（B3 參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1098.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "BJ-B4",
+      "image": "assets/photos/bajia-b4-eecs4.webp",
+      "alt": "八甲校區電機資訊學院館群外觀示意（B4 參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1098.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "BJ-D1",
+      "image": "assets/photos/bajia-d1-hakka1.webp",
+      "alt": "八甲校區客家研究學院外觀示意（D1 參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1095.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "BJ-D2",
+      "image": "assets/photos/bajia-d2-hakka2.webp",
+      "alt": "八甲校區客家研究學院外觀示意（D2 參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1095.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "BJ-E1",
+      "image": "assets/photos/bajia-e1-humanities1.webp",
+      "alt": "八甲校區人文與社會學院外觀示意（E1 參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1096.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "BJ-E2",
+      "image": "assets/photos/bajia-e2-humanities2.webp",
+      "alt": "八甲校區人文與社會學院外觀示意（E2 參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1096.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "BJ-E3",
+      "image": "assets/photos/bajia-e3-humanities3.webp",
+      "alt": "八甲校區人文與社會學院外觀示意（E3 參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1096.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "BJ-G1",
+      "image": "assets/photos/bajia-g1-gec.webp",
+      "alt": "八甲校區共教大樓周邊外觀示意（校方公開相簿參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1099.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "BJ-G2",
+      "image": "assets/photos/bajia-g2-student.webp",
+      "alt": "八甲校區共教會／體育室（G2）周邊外觀示意（共教館群參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1099.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "BJ-G3",
+      "image": "assets/photos/bajia-g3-academic.webp",
+      "alt": "八甲校區共教多功能教室（G3）周邊外觀示意（共教館群參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1099.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "BJ-I1",
+      "image": "assets/photos/bajia-i1-info.webp",
+      "alt": "八甲校區總務處／資訊處圖資大樓外觀示意（校方公開相簿參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1094.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "BJ-Q1",
+      "image": "assets/photos/bajia-q1-art.webp",
+      "alt": "八甲校區客家文物館與藝術中心外觀示意（校方公開相簿參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1123.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "BJ-M10",
+      "image": "assets/photos/bajia-m10-dorm10.webp",
+      "alt": "八甲校區第十宿舍周邊外觀示意（校方公開相簿參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1118.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "BJ-M11",
+      "image": "assets/photos/bajia-m11-dorm11.webp",
+      "alt": "八甲校區第十一宿舍周邊外觀示意（校方公開相簿參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1118.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "BJ-DINE-YT",
+      "image": "assets/photos/bajia-dine-yt.webp",
+      "alt": "八甲校區圓廳外觀示意（校方公開相簿參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1116.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "BJ-DINE-JG",
+      "image": "assets/photos/bajia-dine-jg.webp",
+      "alt": "八甲校區景觀餐廳外觀示意（校方公開相簿參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1120.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "BJ-BUS-1",
+      "image": "assets/photos/bajia-bus-1.webp",
+      "alt": "八甲校區圓環與候車區景觀示意（校方公開相簿參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1115.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "EP-C1",
+      "image": "assets/photos/erping-c1-mgmt.webp",
+      "alt": "二坪山校區立德樓（管理學院）正面入口外觀",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1101.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "EP-F1",
+      "image": "assets/photos/erping-f1-arch1.webp",
+      "alt": "二坪山校區建築一館外觀示意（校方公開相簿參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1100.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "EP-F2",
+      "image": "assets/photos/erping-f2-arch2.webp",
+      "alt": "二坪山校區建築二館外觀示意（校方公開相簿參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1100.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "EP-F3",
+      "image": "assets/photos/erping-f3-gongtao.webp",
+      "alt": "二坪山校區公弢樓外觀示意（校方公開相簿參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1100.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "EP-H1",
+      "image": "assets/photos/erping-h1-innovation.webp",
+      "alt": "二坪山校區產研創新暨推廣大樓外觀示意（校方公開相簿參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1104.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "EP-J1",
+      "image": "assets/photos/erping-j1-activity.webp",
+      "alt": "二坪山校區活動中心外觀示意（校方公開相簿參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1102.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "EP-K2",
+      "image": "assets/photos/erping-k2-teaching1.webp",
+      "alt": "二坪山校區教學大樓（一）外觀示意（校方公開相簿參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1105.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "EP-K3",
+      "image": "assets/photos/erping-k3-teaching2.webp",
+      "alt": "二坪山校區教學大樓（二）外觀示意（校方公開相簿參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1106.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "EP-Q2",
+      "image": "assets/photos/erping-q2-maker.webp",
+      "alt": "二坪山校區苗力創聯基地外觀示意（校方公開相簿參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1107.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "EP-M1",
+      "image": "assets/photos/erping-m1-dorm1.webp",
+      "alt": "二坪山校區第一宿舍（水雲樓）外觀示意（校方公開相簿參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1112.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "EP-M2",
+      "image": "assets/photos/erping-m2-dorm2.webp",
+      "alt": "二坪山校區第二宿舍（紅夢樓）外觀示意（校方公開相簿參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1110.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "EP-M3",
+      "image": "assets/photos/erping-m3-dorm3.webp",
+      "alt": "二坪山校區第三宿舍（影山樓）外觀示意（校方公開相簿參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1114.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "EP-M4",
+      "image": "assets/photos/erping-m4-dorm4.webp",
+      "alt": "二坪山校區第四宿舍（霽齋樓）外觀示意（校方公開相簿參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1111.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "EP-M5",
+      "image": "assets/photos/erping-m5-dorm5.webp",
+      "alt": "二坪山校區第五宿舍（恕先樓）外觀示意（校方公開相簿參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1113.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "EP-M7",
+      "image": "assets/photos/erping-m7-dorm7.webp",
+      "alt": "二坪山校區第七宿舍（雙電樓）外觀示意（校方公開相簿參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1109.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "EP-M8",
+      "image": "assets/photos/erping-m8-dorm8.webp",
+      "alt": "二坪山校區第八宿舍（國鼎館）外觀示意（校方公開相簿參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1108.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "EP-P1",
+      "image": "assets/photos/erping-p1-faculty.webp",
+      "alt": "二坪山校區教職員工宿舍外觀示意（校方公開相簿參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1103.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "EP-DINE-JG",
+      "image": "assets/photos/erping-dine-jg.webp",
+      "alt": "二坪山校區景觀餐廳外觀示意（校方公開相簿參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1119.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
+    },
+    {
+      "ref": "EP-DINE-M2",
+      "image": "assets/photos/erping-dine-m2.webp",
+      "alt": "二坪山校區學生餐廳外觀示意（校方公開相簿參考照）",
+      "credit": "國立聯合大學秘書室公開相簿",
+      "source": "https://secretary.nuu.edu.tw/p/132-1003-1122.php?Lang=zh-tw",
+      "license": "僅示意用（國立聯合大學秘書室公開相簿，正式對外發布前須另行取得授權或改用實拍）",
+      "preview": true
     }
   ]
 }

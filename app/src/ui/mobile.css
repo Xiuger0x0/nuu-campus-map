@@ -1,379 +1,283 @@
 /* 2026-11-23 手機體驗第一批：收合式搜尋、44px 觸控目標、三段式詳情抽屜、清單模式共用抽屜；玻璃質感
    放在所有樣式之後載入，只覆寫需要的部分 */
 
-:root {
-  --glass: rgba(252, 252, 246, 0.66);
-  --glass-strong: rgba(252, 252, 246, 0.84);
-  --glass-border: rgba(255, 255, 255, 0.7);
-  --glass-blur: saturate(1.6) blur(18px);
-  --glass-shadow:
-    0 10px 34px rgba(32, 55, 42, 0.16), 0 1px 3px rgba(32, 55, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+:root{
+  --glass:rgba(252,252,246,.66);
+  --glass-strong:rgba(252,252,246,.84);
+  --glass-border:rgba(255,255,255,.7);
+  --glass-blur:saturate(1.6) blur(18px);
+  --glass-shadow:0 10px 34px rgba(32,55,42,.16),0 1px 3px rgba(32,55,42,.08),inset 0 1px 0 rgba(255,255,255,.75);
 }
 
 /* ---------- 共用（桌面也適用）：詳情卡結構調整 ---------- */
-.sheet-handle {
-  display: none;
-}
+.search-trigger,.sheet-handle,.app-frame .search-form .search-close,.search-backdrop,.sheet-backdrop,.active-search-bar{display:none}
 /* 頂部圖片移進捲動區：往下捲時圖片捲走，名稱黏在上方 */
-.place-body > .place-hero {
-  margin: -14px -16px 0;
-  border-radius: 0;
-}
-.place-head {
-  position: sticky;
-  top: -14px;
-  z-index: 2;
-  margin: 0 -16px;
-  padding: 12px 56px 10px 16px;
-  background: var(--glass-strong);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-}
-.place-actions {
-  align-items: center;
-}
-/* 按鈕外觀由 HeroUI Button 負責；圖示是線條畫，要指定不填色 */
-.show-on-map svg {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linejoin: round;
-}
+.place-body>.place-hero{margin:-14px -16px 0;border-radius:0}
+.place-head{position:sticky;top:-14px;z-index:2;margin:0 -16px;padding:12px 56px 10px 16px;background:var(--glass-strong);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.place-close{z-index:6;display:grid;place-items:center;width:36px;height:36px;padding:0;background:rgba(255,254,249,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--glass-border)}
+.place-actions{align-items:center}
+.show-on-map{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border:0;border-radius:16px;background:var(--green);color:#fff;font-size:13px;font-weight:650;cursor:pointer}
+.show-on-map svg{width:15px;height:15px;fill:currentColor;stroke:none;flex:none}
+.show-on-map:focus-visible{outline:3px solid #1d6fd8;outline-offset:2px}
 /* 玻璃質感：縮放鈕、搜尋建議、桌面浮動卡片 */
-@media (min-width: 721px) {
-  .immersive .detail-panel.is-floating::before {
-    background: rgba(252, 252, 246, 0.92);
-  }
-  .immersive .detail-panel.is-floating .place-actions {
-    background: transparent;
-  }
+.immersive .illustration-controls{background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow)}
+.search-suggest{background:var(--glass-strong);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow)}
+.immersive .map-credits{background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:10px}
+.arrival-hint{background:var(--glass-strong);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow)}
+@media(min-width:721px){
+  .immersive .detail-panel.is-floating{background:var(--glass-strong);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border-color:var(--glass-border)}
+  .immersive .detail-panel.is-floating::before{background:rgba(252,252,246,.92)}
+  .immersive .detail-panel.is-floating .place-footer{background:transparent}
 }
 
 /* ---------- 手機 ---------- */
-@media (max-width: 720px) {
-  /* 頂部列：單列 60px、半透明玻璃，地圖延伸到它底下 */
-  .app-frame .topbar,
-  .app-frame.list-mode .topbar,
-  .immersive .topbar {
-    height: 60px;
-    padding: 0 10px 0 16px;
-    align-items: center;
-    pointer-events: auto;
-    background: linear-gradient(180deg, rgba(250, 250, 244, 0.9), rgba(250, 250, 244, 0.7));
-    -webkit-backdrop-filter: var(--glass-blur);
-    backdrop-filter: var(--glass-blur);
-    border-bottom: 1px solid rgba(32, 55, 42, 0.08);
-    box-shadow: 0 4px 18px rgba(32, 55, 42, 0.07);
+@media(max-width:720px){
+  /* 防止拖曳詳情抽屜往下時牽動整個畫面下拉或觸發瀏覽器下拉重整 */
+  html,body,.app-frame{overscroll-behavior-y:none}
+  /* 頂部列：精簡 56px + 安全區域、半透明玻璃改畫在 ::before，避免 backdrop-filter 鎖住內部搜尋遮罩的 position:fixed（選擇器權重須對齊 map-ui.css） */
+  .app-frame:is(.immersive,.list-mode) .topbar{
+    height:calc(56px + env(safe-area-inset-top));
+    padding:env(safe-area-inset-top) 10px 0 14px;
+    gap:8px;align-items:center;pointer-events:auto;
+    background:transparent;border-bottom:1px solid rgba(32,55,42,.08);box-shadow:0 4px 16px rgba(32,55,42,.07)
   }
-  .immersive .workspace,
-  .immersive .results-panel,
-  .immersive .illustrated-map,
-  .immersive .illustration-stage,
-  .immersive .loading {
-    inset: 0;
-  }
-  .wordmark {
-    font-size: 24px;
-  }
-  .topbar-start {
-    gap: 10px;
-  }
-  .header-actions {
-    gap: 2px;
-  }
+  .app-frame:is(.immersive,.list-mode) .topbar::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(250,250,244,.92),rgba(250,250,244,.76));-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+  .immersive .workspace,.immersive .results-panel,.immersive .illustrated-map,.immersive .illustration-stage,.immersive .loading{inset:0}
 
-  /* 搜尋欄：平常收起（仍可聚焦，放大鏡在點擊當下直接聚焦，手機鍵盤才會跳出），展開時蓋在頂部列上 */
-  :is(.immersive, .list-mode) .search-form,
-  :is(.immersive, .list-mode) .search-form:focus-within {
-    position: fixed;
-    top: 8px;
-    left: 8px;
-    right: 8px;
-    width: auto;
-    height: 44px;
-    z-index: 40;
-    gap: 2px;
-    transition:
-      opacity 0.18s ease,
-      transform 0.18s ease;
+  .topbar-start{gap:8px;min-width:0;flex:0 1 auto}
+  .app-frame:is(.immersive,.list-mode) .wordmark{font-size:22px;white-space:nowrap;flex-shrink:0}
+  .campus-toggle{gap:2px;font-size:14px;white-space:nowrap;flex-shrink:0}
+  .campus-toggle>span{font-size:15px}
+  .campus-toggle button{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;white-space:nowrap}
+  .campus-toggle button::after{left:6px;right:6px;bottom:8px}
+
+  .header-actions{gap:4px;flex:0 0 auto}
+  .search-trigger{display:grid;place-items:center;position:relative;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--text);cursor:pointer;transition:background .15s,color .15s,transform .12s}
+  .search-trigger svg{width:18px;height:18px;fill:currentColor;stroke:none}
+  .search-trigger[data-active]{background:var(--green-soft);color:var(--green-text)}
+  .search-trigger:active{transform:scale(.94)}
+  .search-trigger:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+
+  .view-toggle{height:40px;padding:3px;gap:2px;border-radius:12px;background:rgba(255,255,255,.62);box-shadow:inset 0 0 0 1px rgba(32,55,42,.09)}
+  .view-toggle button{width:34px;height:34px;border-radius:9px}
+  .language-toggle{display:inline-grid;place-items:center;min-width:38px;min-height:44px;padding:0 5px;border-radius:10px;font-size:12.5px;font-weight:700;color:var(--text);white-space:nowrap;transition:background .15s,color .15s}
+  .language-toggle:active{background:rgba(32,55,42,.07)}
+
+  /* 搜尋欄：平常收起（仍可聚焦，放大鏡在點擊當下直接聚焦，手機鍵盤才會跳出），展開時置中蓋在頂部列上 */
+  .topbar-center{display:contents}
+  .search-backdrop{display:block;position:fixed;inset:0;z-index:39;background:rgba(32,55,42,.2);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);touch-action:none;overscroll-behavior:none}
+  :is(.immersive,.list-mode) .search-form,:is(.immersive,.list-mode) .search-form:focus-within{
+    position:fixed;top:calc(6px + env(safe-area-inset-top));left:10px;right:10px;width:auto;height:44px;z-index:45;
+    padding:3px 4px;gap:3px;border-radius:22px;background:var(--glass-strong);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+    border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);transition:opacity .18s ease,transform .18s ease
   }
-  :is(.immersive, .list-mode) .search-form:not(.is-open) {
-    opacity: 0;
-    transform: translateY(-6px) scale(0.98);
-    pointer-events: none;
-  }
+  :is(.immersive,.list-mode) .search-form:not(.is-open){opacity:0;transform:translateY(-6px) scale(.98);pointer-events:none}
+  :root .app-frame:is(.immersive,.list-mode) .search-form .search-close{display:grid;place-items:center;flex:none;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--text);cursor:pointer}
+  .search-close svg{width:18px;height:18px;fill:currentColor;stroke:none}
   /* 16px：iPhone 低於 16px 的輸入框一聚焦就整頁放大 */
-  /* 搜尋展開時，背景淡淡壓暗；點背景＝收起 */
-  .app-frame:has(.search-form.is-open)::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 35;
-  }
-  .immersive .results-heading {
-    top: 72px;
-  }
-  .arrival-hint {
-    top: 72px;
-  }
+  :is(.immersive,.list-mode) .search-form input{font-size:16px;height:38px;line-height:38px}
+  :root .app-frame .search-form button.search-clear{width:34px;height:34px;min-width:34px}
+  :is(.immersive,.list-mode) .search-form button[type=submit]{width:38px;height:38px}
+  :is(.immersive,.list-mode) .search-suggest{top:calc(100% + 8px);border-radius:18px;max-height:var(--search-suggest-max,min(60dvh,440px));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 
-  /* 清單模式：查詢列只剩分類鈕 */
-  .app-frame.list-mode .find-section {
-    padding: 8px var(--gutter);
+  /* 地圖快捷聚焦工具列：與頂部列保留 10px 呼吸間距，開啟詳情抽屜時自動淡隱以把上方視野還給氣泡 */
+  .map-filter-bar{
+    top:calc(66px + env(safe-area-inset-top));left:0;right:0;width:100%;max-width:none;box-sizing:border-box;
+    display:flex;padding:2px 12px 6px;gap:7px;border:0;border-radius:0;
+    background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;
+    overscroll-behavior-x:contain;scroll-padding-inline:12px;touch-action:pan-x;-webkit-overflow-scrolling:touch;
+    transition:opacity .2s ease,transform .2s ease
   }
+  .immersive.has-selection .map-filter-bar{opacity:0;transform:translateY(-10px);pointer-events:none}
+  .map-filter-btn{
+    height:36px;padding:0 12px;border-radius:18px;font-size:12.5px;color:var(--text);
+    background:var(--glass-strong);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+    border:1px solid var(--glass-border);box-shadow:0 3px 12px rgba(32,55,42,.13)
+  }
+  @media(hover:hover){.map-filter-btn:hover{background:var(--glass-strong);color:var(--text)}}
+  .map-filter-btn[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 4px 14px rgba(47,107,77,.28)}
+  .map-filter-btn:active{transform:scale(.96)}
+  .map-search-pill{top:calc(66px + env(safe-area-inset-top));left:12px;right:auto;max-width:calc(100vw - 24px);border-radius:18px;padding:2px 3px 2px 4px}
+  .map-search-pill-edit{height:34px;border-radius:15px}
+  .map-search-pill-clear{width:34px;height:34px;border-radius:50%}
+  .immersive .results-heading{top:calc(114px + env(safe-area-inset-top))}
+  .arrival-hint{top:calc(114px + env(safe-area-inset-top))}
+
+  /* 清單模式：分類列全寬單列橫滑（右側漸層提示可捲動），並於查詢中顯示精簡搜尋條件列 */
+  .app-frame.list-mode .find-section{padding:4px 0 8px}
+  .app-frame.list-mode .find-row .categories{display:flex;flex:1 1 auto;min-width:0;width:100%;box-sizing:border-box;flex-wrap:nowrap;gap:6px;padding:0 24px 0 var(--gutter);overflow-x:auto;overscroll-behavior-x:contain;scroll-padding-inline:var(--gutter);scrollbar-width:none;touch-action:pan-x;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(90deg,#000 0%,#000 calc(100% - 22px),transparent 100%)}
+  .app-frame.list-mode .find-row .categories::-webkit-scrollbar{display:none}
+  .app-frame.list-mode .find-row .categories button{flex:0 0 auto;min-height:36px;height:36px;padding:0 11px;gap:5px;border-radius:10px;justify-content:center;font-size:12.5px}
+  .app-frame.list-mode .find-row .categories button svg{display:inline-block;flex:none}
+  .app-frame.list-mode .find-row .categories button .category-label,
+  .app-frame.list-mode .find-row .categories button .category-count{display:inline}
+  .app-frame.list-mode .active-search-bar{display:flex;align-items:center;gap:6px;margin:7px var(--gutter) 0}
+  .app-frame.list-mode .active-search-edit{flex:1 1 auto;min-width:0;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid color-mix(in srgb,var(--green) 28%,transparent);border-radius:10px;background:color-mix(in srgb,var(--green) 9%,#fff);color:var(--green-text);font-size:13px;font-weight:600;text-align:left;cursor:pointer}
+  .app-frame.list-mode .active-search-edit:active{background:color-mix(in srgb,var(--green) 15%,#fff)}
+  .app-frame.list-mode .active-search-edit svg{flex:none}
+  .app-frame.list-mode .active-search-query{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .app-frame.list-mode .active-search-count{flex:none;margin-left:auto;font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .app-frame.list-mode .active-search-clear{flex:none;display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--muted);cursor:pointer}
+  .app-frame.list-mode .active-search-clear:active{background:var(--green-soft);color:var(--green-text)}
   /* 清單的捲動區原本以 container-type 建立尺寸容器，會把抽屜（position:fixed）關在裡面 */
-  .app-frame.list-mode .workspace {
-    container-type: normal;
-  }
-  .app-frame.list-mode.has-selection .workspace {
-    padding-bottom: 48dvh;
-  }
+  .app-frame.list-mode .workspace{container-type:normal}
+  .app-frame.list-mode.has-selection .workspace{padding-bottom:48dvh}
 
-  /* 詳情抽屜：地圖與清單共用，三段高度 */
-  .app-frame .detail-panel:has(.place-body),
-  .app-frame:not(.immersive) .workspace > .detail-panel:has(.place-body) {
-    position: fixed;
-    top: auto;
-    left: 8px;
-    right: 8px;
-    bottom: calc(8px + env(safe-area-inset-bottom));
-    width: auto;
-    height: auto;
-    margin: 0;
-    order: 0;
-    /* 高於清單模式黏在頂端的頂部列（30）與分類列（29）：全屏時抽屜頂端（關閉鈕、拉把）不能被蓋住；
-       仍低於展開的搜尋（35／40）。全屏高度已扣掉頂部列，所以不會擋到頂部列。 */
-    z-index: 31;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    padding: 0;
-    border-radius: 24px;
-    background: var(--glass-strong);
-    -webkit-backdrop-filter: var(--glass-blur);
-    backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--glass-border);
-    box-shadow:
-      0 -6px 40px rgba(32, 55, 42, 0.2),
-      inset 0 1px 0 rgba(255, 255, 255, 0.8);
-    transition: max-height 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* 清單模式抽屜外部淡幕：點選外部區塊即可關閉抽屜，同時保留頂部列可操作 */
+  .sheet-backdrop{display:block;position:fixed;inset:0;z-index:34;background:rgba(32,55,42,.22);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);touch-action:none;overscroll-behavior:none;animation:sheet-backdrop-in .18s ease-out}
+  /* 詳情抽屜：地圖與清單共用，三段高度（z-index 高於清單分類列 29 與外部淡幕 34，低於搜尋覆層 39） */
+  .app-frame .detail-panel:has(.place-body),.app-frame:not(.immersive) .workspace>.detail-panel:has(.place-body){position:fixed;top:auto;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;height:auto;margin:0;order:0;z-index:38;
+    display:flex;flex-direction:column;overflow:hidden;padding:0;border-radius:24px;overscroll-behavior:contain;
+    background:var(--glass-strong);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);box-shadow:0 -6px 40px rgba(32,55,42,.2),inset 0 1px 0 rgba(255,255,255,.8);
+    transition:max-height .28s cubic-bezier(.2,.8,.2,1)}
+  .app-frame .detail-panel.sheet-0:has(.place-body){max-height:54dvh}
+  .app-frame .detail-panel.sheet-0:has(.bus-times){max-height:60dvh}
+  .app-frame .detail-panel.sheet-1:has(.place-body){max-height:74dvh}
+  .app-frame .detail-panel.sheet-2:has(.place-body){max-height:calc(100dvh - 72px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+  .app-frame .detail-panel .floor-list{max-height:none;overflow:visible}
+  .sheet-handle{display:grid;place-items:center;flex:none;height:30px;touch-action:none;cursor:grab}
+  .sheet-handle span{width:40px;height:5px;border-radius:3px;background:rgba(32,55,42,.26)}
+  .sheet-handle:focus-visible{outline:2px solid var(--green);outline-offset:-4px;border-radius:12px}
+  /* 手機抽屜已有頂部拉把／標題下滑與點地圖空白關閉，隱藏右上圓形 X 讓標題滿寬更清爽（保留鍵盤聚焦可見） */
+  .place-close{top:34px;right:12px;width:40px;height:40px;opacity:0;pointer-events:none}
+  .place-close:focus-visible{opacity:1;pointer-events:auto}
+  .place-body{padding-top:0;overscroll-behavior-y:contain}
+  .place-body>.place-hero{margin:0 -16px;height:var(--hero-h,108px);transition:height .28s cubic-bezier(.2,.8,.2,1)}
+  .app-frame .detail-panel:not(.sheet-2) .place-body>.place-hero{touch-action:none}
+  .place-body>.place-hero.is-tappable{cursor:pointer}
+  .app-frame .detail-panel.is-dragging .place-body>.place-hero{transition:none}
+  .app-frame .detail-panel.sheet-1 .place-body>.place-hero{height:var(--hero-h,172px)}
+  .app-frame .detail-panel.sheet-2 .place-body>.place-hero{height:var(--hero-h,min(34dvh,240px))}
+  .place-head{top:0;margin:0 -16px;padding:11px 16px 10px;touch-action:none;cursor:grab}
+  .place-body>.place-hero+.place-head{margin-top:0}
+  .app-frame .detail-panel:has(.bus-times) .place-body>.place-hero{height:var(--hero-h,72px)}
+  .app-frame .detail-panel.sheet-1:has(.bus-times) .place-body>.place-hero{height:var(--hero-h,120px)}
+  .app-frame .detail-panel.sheet-2:has(.bus-times) .place-body>.place-hero{height:var(--hero-h,160px)}
+  @media(prefers-reduced-motion:reduce){
+    .place-body>.place-hero{transition:none}
   }
-  .app-frame .detail-panel.sheet-0:has(.place-body) {
-    max-height: 46dvh;
-  }
-  .app-frame .detail-panel.sheet-0:has(.bus-times) {
-    max-height: 56dvh;
-  }
-  .app-frame .detail-panel.sheet-1:has(.place-body) {
-    max-height: 70dvh;
-  }
-  .app-frame .detail-panel.sheet-2:has(.place-body) {
-    max-height: calc(100dvh - 76px - env(safe-area-inset-bottom));
-  }
-  .app-frame .detail-panel.is-compact .floor-section {
-    display: none;
-  }
-  .app-frame .detail-panel .detail-summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin: 10px 0 0;
-    font-size: 12.5px;
-    color: var(--muted);
-  }
-  .sheet-handle {
-    display: grid;
-    place-items: center;
-    flex: none;
-    height: 22px;
-    touch-action: none;
-    cursor: grab;
-  }
-  .place-body {
-    padding-top: 0;
-  }
-  .place-body > .place-hero {
-    margin: 0 -16px;
-    height: 120px;
-  }
-  .place-head {
-    top: 0;
-    margin: 0 -16px;
-    padding: 12px 60px 10px 16px;
-  }
-  .place-body > .place-hero + .place-head {
-    margin-top: 0;
-  }
-  .app-frame .detail-panel:has(.bus-times) .place-body > .place-hero {
-    height: 72px;
-  }
-  .place-actions {
-    background: transparent;
-    border-top: 1px solid rgba(32, 55, 42, 0.08);
-    padding: 8px 12px;
-  }
+  .place-footer{background:transparent;border-top:1px solid rgba(32,55,42,.09)}
+  .place-more-panel{background:rgba(244,247,240,.65);border-bottom-color:rgba(32,55,42,.08)}
+  .place-actions{padding:6px 12px;touch-action:none}
+  .place-more-toggle{min-height:40px;padding:0 8px 0 4px;font-size:13px}
+  .place-actions .share-button.is-icon{width:40px;height:40px}
+  .show-on-map{height:40px;border-radius:20px}
+  .copy-toast{top:calc(64px + env(safe-area-inset-top))}
+  /* 行動端次要按鈕觸控目標放寬與公車完整時刻表窄屏欄寬最佳化 */
+  .parent-building-btn{min-height:38px;padding:0 12px}
+  .facility-link{min-height:36px;padding:0 11px}
+  .arrival-nearby button{min-height:36px;padding:0 12px}
+  .bus-full summary{min-height:40px;padding:0 12px}
+  .intro-chips button{min-height:38px;padding:0 13px}
+  .bus-full table{font-size:12px;table-layout:fixed}
+  .bus-full th:first-child,.bus-full td:first-child{width:48px}
+  .bus-full th:nth-child(2),.bus-full td:nth-child(2){width:34%}
+  .bus-full td{overflow-wrap:anywhere}
+  .immersive .map-credits{border-radius:10px}
 }
-@media (max-width: 370px) {
-  .wordmark {
-    font-size: 21px;
-  }
-  .topbar-start {
-    gap: 6px;
-  }
+@media(max-width:420px){
+  html[lang="en"] .app-frame:is(.immersive,.list-mode) .topbar{padding:env(safe-area-inset-top) 8px 0 12px;gap:4px}
+  html[lang="en"] .app-frame:is(.immersive,.list-mode) .wordmark{font-size:20px}
+  html[lang="en"] .topbar-start{gap:6px}
+  html[lang="en"] .campus-toggle{font-size:13px}
+  html[lang="en"] .campus-toggle button{padding:0 4px}
+  html[lang="en"] .campus-toggle button::after{left:4px;right:4px}
+}
+@media(max-width:385px){
+  .app-frame:is(.immersive,.list-mode) .topbar{padding:env(safe-area-inset-top) 8px 0 12px;gap:4px}
+  .app-frame:is(.immersive,.list-mode) .wordmark{font-size:20px}
+  .topbar-start{gap:6px}
+  .campus-toggle{font-size:13px}
+  .campus-toggle button{padding:0 4px}
+  .campus-toggle button::after{left:4px;right:4px}
+  .header-actions{gap:2px}
+  .search-trigger{width:40px;height:40px}
+  .view-toggle{height:38px}
+  .view-toggle button{width:32px;height:32px}
+  .language-toggle{min-width:34px;padding:0 3px;font-size:12px}
 }
 
 /* ---------- 第二批：內容收斂 ---------- */
 /* 搜尋框空白時：最近查詢＋常用地點 */
+.search-start{padding:10px 12px 12px}
+.start-title{margin:4px 2px 6px;font-size:12px;font-weight:650;color:var(--muted)}
+.start-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+:root .app-frame .search-form .start-chip{display:inline-flex;align-items:center;gap:6px;width:auto;height:auto;min-height:36px;margin:0;padding:0 12px;line-height:1.3;white-space:nowrap;box-shadow:none;border:1px solid rgba(32,55,42,.1);border-radius:18px;background:rgba(255,255,255,.7);color:var(--text);font-size:13.5px;font-weight:600;cursor:pointer;touch-action:manipulation}
+.app-frame .search-form .start-chip small{font-size:11px;font-weight:600;color:var(--green-text)}
+.app-frame .search-form .start-chip:focus-visible,.app-frame .search-form .start-chip:active{background:color-mix(in srgb,var(--green) 10%,#fff);border-color:color-mix(in srgb,var(--green) 30%,transparent)}
+@media(hover:hover){.app-frame .search-form .start-chip:hover{background:color-mix(in srgb,var(--green) 10%,#fff);border-color:color-mix(in srgb,var(--green) 30%,transparent)}}
+.start-hint{margin:8px 2px 0;font-size:12px;line-height:1.6;color:var(--muted)}
 /* 沒有頂部圖片時，名稱列上緣留白 */
-.place-body > .place-head:first-child {
-  padding-top: 14px;
+.place-body>.place-head:first-child{padding-top:14px}
+
+@media(max-width:720px){
+  .app-frame .search-form .start-chip{min-height:40px}
+  /* 清單改用整頁捲動：頂部列與分類列合為一體不透底，徹底避免捲動時卡片從接縫透出 */
+  .app-frame.list-mode{height:auto;min-height:100dvh;overflow:visible}
+  .app-frame.list-mode .app-shell,.app-frame.list-mode .workspace{overflow:visible;height:auto}
+  .app-frame.list-mode .topbar{position:sticky;top:0;z-index:36;border-bottom:0;box-shadow:none}
+  .app-frame.list-mode .topbar::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .app-frame.list-mode .find-section{position:sticky;top:calc(56px + env(safe-area-inset-top) - 1px);z-index:29;background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:1px solid var(--line);box-shadow:0 3px 10px rgba(32,55,42,.05)}
+  .app-frame.list-mode .footer{background:transparent;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+  /* 精簡卡片：左側 56×56 縮圖＋右側類別與代碼、名稱、摘要＋右側導引箭頭 */
+  .list-mode .result-grid{gap:8px}
+  .list-mode .result-card{scroll-margin-top:calc(112px + env(safe-area-inset-top));scroll-margin-bottom:24px}
+  .list-mode:has(.active-search-bar) .result-card{scroll-margin-top:calc(156px + env(safe-area-inset-top))}
+  .list-mode .result-card.has-thumb{display:grid;grid-template-columns:56px minmax(0,1fr) 14px;align-items:center;gap:11px;min-height:74px;padding:10px 11px;border-radius:13px;text-align:left}
+  .list-mode .result-card.has-thumb .card-thumb{width:56px;height:56px;min-height:56px;border-radius:9px}
+  .list-mode .result-card.has-thumb .card-main{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0}
+  .list-mode .result-card.has-thumb .card-top{display:flex;align-items:center;gap:4px;margin:0}
+  .list-mode .result-card.has-thumb .card-category{font-size:11px}
+  .list-mode .result-card.has-thumb .card-name{font-size:15px;line-height:1.36}
+  .list-mode .result-card.has-thumb .card-summary{margin:1px 0 0;font-size:12px;line-height:1.42;-webkit-line-clamp:1}
+  .list-mode .result-card.has-thumb .card-meta-line{font-size:11px}
+  .list-mode .result-card.has-thumb .card-matches{margin:2px 0 0}
+  .list-mode .list-groups{gap:22px}
+  .list-mode .list-subgroups{gap:14px}
+  .scroll-top-btn{left:auto;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));width:44px;height:44px}
+  .app-frame.list-mode.has-selection .scroll-top-btn{display:none}
 }
 
-@media (max-width: 720px) {
-  /* 清單改用整頁捲動：頂部列與分類列黏在上方（玻璃），頁尾跟著內容走、不再固定佔位 */
-  .app-frame.list-mode {
-    height: auto;
-    min-height: 100dvh;
-    overflow: visible;
-  }
-  .app-frame.list-mode .app-shell,
-  .app-frame.list-mode .workspace {
-    overflow: visible;
-    height: auto;
-  }
-  .app-frame.list-mode .topbar {
-    position: sticky;
-    top: 0;
-    z-index: 30;
-  }
-  .app-frame.list-mode .find-section {
-    position: sticky;
-    top: 60px;
-    z-index: 29;
-    background: linear-gradient(180deg, rgba(250, 250, 244, 0.82), rgba(250, 250, 244, 0.68));
-    -webkit-backdrop-filter: var(--glass-blur);
-    backdrop-filter: var(--glass-blur);
-    border-bottom: 1px solid rgba(32, 55, 42, 0.07);
-  }
-  .app-frame.list-mode .footer {
-    background: transparent;
-    padding-bottom: calc(18px + env(safe-area-inset-bottom));
-  }
-  /* 精簡卡片：左邊名稱＋一行摘要，右邊代碼與細類別；約 64px 高 */
-  .list-mode .result-grid {
-    gap: 8px;
-  }
-  .list-mode .list-groups {
-    gap: 20px;
-  }
+/* ---------- 第三批：地圖閱讀與底部工具列對稱 ---------- */
+.credits-icon{display:none}
+.map-hint{display:none}
+@media(max-width:720px){
+  /* 右下縮放工具列與左下 ⓘ 按鈕對齊底線與 44px 觸控標準 */
+  .immersive .illustration-controls{right:12px;bottom:calc(14px + env(safe-area-inset-bottom));padding:3px;gap:2px;border-radius:25px}
+  .immersive .illustration-controls button{width:44px;height:44px;border-radius:50%;transition:background .15s,transform .12s}
+  .immersive .illustration-controls button:active:not(:disabled){transform:scale(.93)}
+  /* 來源聲明縮成左下一顆 44px ⓘ，點開才看說明 */
+  .immersive .map-credits{left:12px;bottom:calc(14px + env(safe-area-inset-bottom));padding:0;gap:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .immersive .map-credits>span{display:none}
+  .immersive .map-source-details summary{padding:0}
+  .immersive .map-source-details summary:hover{text-decoration:none}
+  .immersive .credits-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .immersive .credits-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);color:var(--green-text);transition:background .15s,color .15s,transform .12s}
+  .immersive .credits-icon:active{transform:scale(.94)}
+  .immersive .map-source-details[open] .credits-icon{background:var(--green);color:#fff}
+  .immersive .map-source-panel{left:0;bottom:54px;width:min(320px,calc(100vw - 24px));background:var(--glass-strong);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border)}
+  /* 第一次開地圖的操作提示：底部置中玻璃膠囊，留出左右工具列避讓寬度不重疊 */
+  .map-hint{display:flex;align-items:center;gap:4px;position:absolute;left:50%;bottom:calc(17px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:7;margin:0;padding:0 4px 0 14px;height:38px;max-width:calc(100vw - 136px);border-radius:19px;white-space:nowrap;
+    background:rgba(32,55,42,.82);color:#fff;font-size:12px;font-weight:600;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 6px 20px rgba(32,55,42,.24);animation:map-hint-in .4s ease-out}
+  .map-hint>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .map-hint button{display:grid;place-items:center;flex:none;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer}
+  .map-hint button svg{display:block;width:13px;height:13px;flex:none}
+  .has-selection .map-hint{display:none}
 }
+@keyframes map-hint-in{from{opacity:0;transform:translate(-50%,8px)}}
+@keyframes sheet-backdrop-in{from{opacity:0}}
 
-/* ---------- 第三批：地圖閱讀 ---------- */
-.credits-icon {
-  display: none;
-}
-.map-hint {
-  display: none;
-}
-@media (max-width: 720px) {
-  /* 來源聲明縮成左下一顆 ⓘ，點開才看說明 */
-  .immersive .map-credits {
-    left: 14px;
-    bottom: calc(14px + env(safe-area-inset-bottom));
-    gap: 0;
-  }
-  .immersive .map-credits-surface > span {
-    display: none;
-  }
-  .immersive .credits-text {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  .immersive .credits-icon {
-    display: grid;
-    width: 40px;
-    height: 40px;
-  }
-  /* 第一次開地圖的操作提示：底部置中的玻璃膠囊 */
-  .map-hint {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    position: absolute;
-    left: 50%;
-    bottom: calc(18px + env(safe-area-inset-bottom));
-    transform: translateX(-50%);
-    z-index: 7;
-    margin: 0;
-    height: 36px;
-    white-space: nowrap;
-    /* 不透明：半透明時後面的地標標籤（例如南大門）會透出來，像殘影 */
-    /* 白邊：下方若剛好有同色的深綠地標標籤，不會黏在一起看成陰影 */
-    animation: map-hint-in 0.4s ease-out;
-  }
-  .has-selection .map-hint {
-    display: none;
-  }
-}
-@keyframes map-hint-in {
-  from {
-    opacity: 0;
-    transform: translate(-50%, 8px);
-  }
-}
-
-/* ---------- UI 瑕疵盤點 CSS 組（docs/UI瑕疵盤點-20261207.md） ---------- */
-/* U10：Logo「NUU＋」不換行（英文介面的校區字較寬時會被擠成兩行） */
-.identity,
-.wordmark {
-  flex: none;
-  white-space: nowrap;
-}
-
-/* U12：搜尋框用鍵盤聚焦時，外框要看得到焦點環（輸入框本身 outline: none） */
-
-/* U13：清除鈕改成全站的灰綠色系（原為 Chrome 預設的藍色 ×） */
-
-/* U18：沒有細類別的卡片（行政單位等）代碼標籤不再自佔一行，改放右上角；
-   手機清單卡片另有格線版型（代碼已在右側），只改桌面 */
-
-/* U20：桌面清單模式的詳情面板：內容在面板內捲動，「在地圖上看」「複製連結」固定在底部 */
-.app-frame:not(.immersive) .workspace > .detail-panel:has(.place-body) {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-.app-frame:not(.immersive) .workspace > .detail-panel:has(.place-body) .place-body {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-}
-
-/* U15：觸控裝置的可點範圍至少 44px；用透明外擴，不改外觀 */
-@media (pointer: coarse) {
-  .identity,
-  .view-toggle button,
-  .credits-trigger,
-  .share-button,
-  .show-on-map {
-    position: relative;
-  }
-  .identity::before,
-  .view-toggle button::before,
-  .credits-trigger::before,
-  .place-close::before,
-  .share-button::before,
-  .show-on-map::before,
-  .place-note a::before {
-    content: '';
-    position: absolute;
-    top: min(0px, calc(50% - 22px));
-    bottom: min(0px, calc(50% - 22px));
-    left: min(0px, calc(50% - 22px));
-    right: min(0px, calc(50% - 22px));
-  }
+/* ---------- 橫向手機高度防護（避免頂部列＋實景圖把詳情內容擠扁） ---------- */
+@media(max-width:920px) and (max-height:500px){
+  .app-frame:is(.immersive,.list-mode) .topbar{height:calc(48px + env(safe-area-inset-top))}
+  .app-frame.list-mode .find-section{top:calc(48px + env(safe-area-inset-top) - 1px)}
+  .app-frame .detail-panel.sheet-0:has(.place-body){max-height:64dvh}
+  .app-frame .detail-panel.sheet-1:has(.place-body){max-height:80dvh}
+  .app-frame .detail-panel.sheet-2:has(.place-body){max-height:calc(100dvh - 56px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+  .place-body>.place-hero,
+  .app-frame .detail-panel.sheet-1 .place-body>.place-hero,
+  .app-frame .detail-panel.sheet-2 .place-body>.place-hero{height:var(--hero-h,64px)}
+  .place-head{padding-top:8px;padding-bottom:8px}
+  .copy-toast{top:calc(54px + env(safe-area-inset-top))}
 }

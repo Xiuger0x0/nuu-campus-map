@@ -15,5 +15,3 @@ coverage/
 # Python 編譯暫存
 __pycache__/
 *.py[cod]
-test-results/
-playwright-report/

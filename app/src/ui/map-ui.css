@@ -1,1099 +1,647 @@
-/* 地圖浮層：左右對稱的校區／搜尋、獨立圖層列與可收合操作。 */
-.immersive .find-section {
-  position: static;
-  width: auto;
-  pointer-events: none;
-}
-.immersive .section-intro {
-  position: fixed;
-  top: 84px;
-  left: 26px;
-  margin: 0;
-  z-index: 21;
-}
-:is(.immersive, .list-mode) .search-form {
-  position: fixed;
-  top: 84px;
-  right: 26px;
-  width: min(400px, calc(100vw - 260px));
-  height: 44px;
-  z-index: 22;
-}
-.immersive .results-heading {
-  top: 138px;
-  right: 26px;
-  left: auto;
-  z-index: 22;
-}
-.immersive .detail-panel {
-  top: 155px;
-}
-.illustration-controls {
-  display: block;
-}
-.illustration-controls > summary {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  cursor: pointer;
-  list-style: none;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--surface);
-  box-shadow: 0 2px 16px #263c2710;
-}
-.illustration-controls > summary::-webkit-details-marker {
-  display: none;
-}
-.immersive .illustration-controls {
-  right: 26px;
-  bottom: 24px;
-}
-.immersive.has-selection .illustration-controls {
-  right: 384px;
-  bottom: 24px;
-}
-.map-credits {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  position: relative;
-  z-index: 10;
-}
-.immersive .map-credits {
-  position: fixed;
-  left: 26px;
-  bottom: 20px;
-  max-width: calc(100vw - 100px);
-}
-@media (min-width: 721px) and (max-width: 1000px) {
-  .immersive.has-selection .illustration-controls {
-    right: 340px;
-  }
-}
-@media (max-width: 720px) {
-  .immersive .section-intro {
-    top: 64px;
-    left: 14px;
-    margin: 0;
-  }
-  :is(.immersive, .list-mode) .search-form {
-    top: 64px;
-    right: 14px;
-    width: calc(100vw - 198px);
-    height: 40px;
-    gap: 5px;
-  }
-  :is(.immersive, .list-mode) .search-form:focus-within {
-    width: calc(100vw - 28px);
-  }
-  .immersive .results-heading {
-    top: 112px;
-    right: 14px;
-  }
-  .immersive .detail-panel {
-    top: auto;
-  }
-  .immersive .illustration-controls {
-    right: 14px;
-    bottom: 44px;
-  }
-  .immersive.has-selection .illustration-controls {
-    right: 14px;
-    bottom: calc(38dvh + 26px);
-  }
-  .immersive .map-credits {
-    left: 14px;
-    bottom: max(9px, env(safe-area-inset-bottom));
-    gap: 6px;
-  }
-  .immersive.has-selection .map-credits {
-    display: none;
-  }
-}
-/* 只鎖住畫布的原生選取/拖圖，不阻擋搜尋或詳情文字複製。 */
-.illustration-stage,
-.illustration-stage svg,
-.illustration-stage svg * {
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-user-drag: none;
-}
-.illustration-stage {
-  overflow: hidden;
-  isolation: isolate;
-}
-.illustration-stage svg {
-  touch-action: none;
-  overscroll-behavior: none;
-}
-.anchor-bubble {
-  overflow: visible;
-  text-align: center;
-  pointer-events: none;
-}
-/* 標籤：保留原圓角白框，不含圖示、代碼徽章等其他元素 */
+/* 2026-12-10 整理版：整合頂部三段式導覽列、搜尋與建議、滿版插畫地圖、地點詳情、清單名錄與 QR 提示樣式（覆寫 styles.css 基礎規則）。 */
 
-/* 2026-11-10 版面：上方控制收成一條實心工具列，地圖從工具列下方開始，搜尋不再蓋到地圖 */
-.immersive .topbar {
-  height: 64px;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
-  box-shadow: 0 2px 12px #263c270d;
+/* ---------- 1. 頂部導覽列與校區／檢視切換 ---------- */
+.campus-label{display:none}
+.section-intro{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0!important}
+.app-frame:is(.immersive,.list-mode) .topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;height:64px;padding:0 26px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 2px 12px #263c270d;z-index:35;pointer-events:auto}
+.app-frame.list-mode .topbar{position:relative}
+.app-frame:is(.immersive,.list-mode) .wordmark{display:inline-flex;align-items:center;line-height:1;letter-spacing:-0.04em;font-size:25px}
+.app-frame:is(.immersive,.list-mode) .wordmark>span{display:inline-block;color:var(--green);font-size:.88em;font-weight:800;line-height:1;letter-spacing:0;vertical-align:baseline;margin-left:1px;transform:translateY(-0.04em)}
+.app-frame:is(.immersive,.list-mode) .identity{gap:16px}
+.app-frame:is(.immersive,.list-mode) .identity-text{font-size:14px;line-height:1.25;letter-spacing:.4px;padding-left:16px}
+.app-frame:is(.immersive,.list-mode) .identity-text small{font-size:12px;line-height:1.25;font-weight:500;letter-spacing:1px;margin-top:2px;color:var(--muted)}
+html[lang="en"] .app-frame:is(.immersive,.list-mode) .identity-text{font-size:13px;letter-spacing:0}
+html[lang="en"] .app-frame:is(.immersive,.list-mode) .identity-text small{font-size:12px;letter-spacing:.05em}
+
+.topbar-start{display:flex;align-items:center;gap:22px;flex:0 0 auto;min-width:0;pointer-events:auto}
+.topbar-center{flex:1 1 auto;display:flex;justify-content:center;min-width:0;max-width:520px;margin:0 auto}
+.header-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+
+.campus-toggle{display:flex;align-items:center;gap:6px;flex-shrink:0;font-size:15px;line-height:1}
+.campus-toggle>span{color:var(--line);font-weight:300;font-size:17px}
+.campus-toggle button{position:relative;border:0;background:transparent;padding:8px 2px;font:inherit;font-weight:500;color:var(--muted);cursor:pointer;transition:color .15s}
+@media(hover:hover){.campus-toggle button:hover{color:var(--text)}}
+.campus-toggle button[aria-pressed=true]{color:var(--green);font-weight:750;cursor:default}
+.campus-toggle button::after{content:'';position:absolute;left:2px;right:2px;bottom:1px;height:3px;border-radius:2px;background:var(--green);transform:scaleX(0);transition:transform .2s ease}
+.campus-toggle button[aria-pressed=true]::after{transform:scaleX(1)}
+.campus-toggle button:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
+
+.view-toggle{display:flex;align-items:center;gap:2px;padding:3px;border-radius:12px;background:color-mix(in srgb,var(--surface) 92%,transparent);box-shadow:0 1px 8px #253d2714;pointer-events:auto}
+.view-toggle button{display:grid;place-items:center;width:34px;height:30px;padding:0;border:0;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer;transition:background .15s,color .15s}
+@media(hover:hover){.view-toggle button:hover{color:var(--text)}}
+.view-toggle button[aria-pressed=true]{background:var(--green);color:#fff;cursor:default}
+.view-toggle button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.view-toggle svg{fill:currentColor;stroke:none;flex:none}
+.dev-admin-link{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:9px;border:1px dashed #c8943a;background:#fff6e5;color:#744600;font-size:12px;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.dev-admin-dot{width:6px;height:6px;border-radius:50%;background:#c97a10;flex:none}
+.dev-admin-short{display:none}
+@media(hover:hover){.dev-admin-link:hover{background:#ffebc7;border-color:#a87216;color:#523100}}
+.dev-admin-link:focus-visible{outline:2px solid #a87216;outline-offset:2px}
+.lang-short{display:none}
+
+@media(max-width:1100px){
+  .app-frame:is(.immersive,.list-mode) .identity-text{display:none}
 }
+@media(min-width:721px) and (max-width:1000px){
+  .app-frame.list-mode .topbar{padding:0 20px}
+}
+@media(max-width:720px){
+  .topbar-start{gap:14px}
+  .campus-toggle{font-size:14px}
+  .header-actions{gap:6px}
+  .dev-admin-long{display:none}
+  .dev-admin-short{display:inline}
+  .dev-admin-link{height:34px;padding:0 7px;font-size:11px;gap:4px}
+  .lang-long{display:none}
+  .lang-short{display:inline}
+  .language-toggle{min-width:32px;padding:6px 4px}
+  .view-toggle button{width:30px;height:28px}
+}
+
+/* ---------- 2. 搜尋欄與建議下拉清單 ---------- */
+.search-form{position:relative}
+:is(.immersive,.list-mode) .search-form{display:flex;align-items:center;gap:8px;height:44px;padding:4px 4px 4px 14px;border-radius:22px;box-sizing:border-box}
+:is(.immersive,.list-mode) .search-symbol{display:flex;align-items:center;justify-content:center;flex:none;width:18px;height:18px;font-size:0;line-height:0;color:var(--muted)}
+:is(.immersive,.list-mode) .search-form input{flex:1;min-width:0;height:36px;margin:0;padding:0;line-height:36px;font-size:14px;border:0;background:transparent}
+:is(.immersive,.list-mode) .search-form input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+:is(.immersive,.list-mode) .search-form button[type=submit]{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;margin:0;padding:0 16px;border-radius:18px;font-size:13px;line-height:1}
+:is(.immersive,.list-mode) .search-form button[type=submit]::before{content:none}
+:is(.immersive,.list-mode) .search-form button[type=submit] .search-btn-text{display:inline}
+
+:root .app-frame .search-form button.search-clear{flex:none;display:grid;place-items:center;width:28px;height:28px;min-width:28px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted);box-shadow:none;cursor:pointer;transition:background .15s,color .15s}
+:root .app-frame .search-form button.search-clear:focus-visible{background:color-mix(in srgb,var(--green) 12%,transparent);color:var(--text)}
+@media(hover:hover){:root .app-frame .search-form button.search-clear:hover{background:color-mix(in srgb,var(--green) 12%,transparent);color:var(--text)}}
+:root .app-frame .search-form button.search-clear::before{content:none}
+.search-kbd{flex:none;display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border:1px solid var(--line);border-radius:6px;background:var(--raised);color:var(--muted);font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;pointer-events:none}
+.search-form:focus-within .search-kbd{display:none}
+.start-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 2px 6px}
+.start-head .start-title{margin:0}
+:root .app-frame .search-form button.start-clear{height:auto;min-height:24px;padding:0 6px;border:0;border-radius:6px;background:transparent;color:var(--muted);font-size:11.5px;font-weight:600;box-shadow:none;cursor:pointer}
+:root .app-frame .search-form button.start-clear:focus-visible{color:var(--green-text);background:color-mix(in srgb,var(--green) 8%,transparent)}
+@media(hover:hover){:root .app-frame .search-form button.start-clear:hover{color:var(--green-text);background:color-mix(in srgb,var(--green) 8%,transparent)}}
+:root .app-frame .search-form button.start-clear::before{content:none}
+
+@media(min-width:721px){
+  :is(.immersive,.list-mode) .topbar-center .search-form{position:relative;top:auto;left:auto;right:auto;width:100%;max-width:520px;min-width:0;z-index:auto}
+  :is(.immersive,.list-mode) .topbar-center .search-suggest{left:0;right:0;width:auto;min-width:min(340px,100%)}
+}
+@media(min-width:721px) and (max-width:1100px){
+  :is(.immersive,.list-mode) .search-symbol,.search-kbd{display:none}
+  :is(.immersive,.list-mode) .search-form button[type=submit]{width:36px;padding:0;border-radius:50%}
+  :is(.immersive,.list-mode) .search-form button[type=submit] .search-btn-text{display:none}
+}
+@media(max-width:720px){
+  :is(.immersive,.list-mode) .search-symbol,.search-kbd{display:none}
+  :is(.immersive,.list-mode) .search-form button[type=submit]{width:36px;height:36px;padding:0;border-radius:50%}
+  :is(.immersive,.list-mode) .search-form button[type=submit] .search-btn-text{display:none}
+  :root .app-frame .search-form button.search-clear{width:32px;height:32px;min-width:32px}
+}
+
+.search-suggest{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;max-height:min(64dvh,460px);overflow:auto;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 32px #243c2724;text-align:left}
+.suggest-item{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:11px;min-height:54px;padding:7px 10px;border-radius:10px;cursor:pointer;transition:background .12s ease}
+.suggest-item + .suggest-item{position:relative}
+.suggest-item + .suggest-item::before{content:'';position:absolute;left:61px;right:10px;top:0;height:1px;background:color-mix(in srgb,var(--line) 55%,transparent);pointer-events:none}
+.suggest-item[aria-selected=true]::before,
+.suggest-item[aria-selected=true] + .suggest-item::before{opacity:0}
+.suggest-item[aria-selected=true]{background:color-mix(in srgb,var(--green) 11%,var(--surface));box-shadow:inset 3px 0 0 var(--green)}
+.suggest-item.is-classroom[aria-selected=true]{box-shadow:inset 3px 0 0 #b87a1c}
+.suggest-item:active{background:color-mix(in srgb,var(--green) 10%,var(--surface))}
+@media(hover:hover){
+  .suggest-item:hover::before,
+  .suggest-item:hover + .suggest-item::before{opacity:0}
+  .suggest-item:hover{background:color-mix(in srgb,var(--green) 11%,var(--surface));box-shadow:inset 3px 0 0 var(--green)}
+  .suggest-item.is-classroom:hover{box-shadow:inset 3px 0 0 #b87a1c}
+}
+
+.suggest-thumb{position:relative;display:block;width:40px;height:40px;border-radius:8px;overflow:hidden;background:var(--raised);border:1px solid color-mix(in srgb,var(--line) 72%,transparent);flex:none}
+.suggest-thumb img,.suggest-thumb svg{display:block;width:100%;height:100%;object-fit:cover}
+.suggest-thumb.is-fallback{display:grid;place-items:center;font-size:11.5px;font-weight:700;letter-spacing:.3px;color:var(--green-text);background:color-mix(in srgb,var(--green) 11%,var(--raised))}
+.suggest-thumb.is-classroom.is-fallback{color:#8a5a14;background:#f6ecd8}
+
+.suggest-body{min-width:0;display:flex;flex-direction:column;gap:2px}
+.suggest-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.suggest-main{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;white-space:nowrap}
+.suggest-title{font-size:14px;font-weight:650;color:var(--text);overflow:hidden;text-overflow:ellipsis}
+.suggest-code{flex:none;font-size:11px;font-weight:700;letter-spacing:.2px;color:var(--green-text);background:color-mix(in srgb,var(--green) 13%,transparent);border-radius:5px;padding:1px 6px;line-height:1.45}
+.suggest-kind{flex:none;font-size:11px;font-weight:600;color:var(--muted);opacity:.82;white-space:nowrap}
+
+.suggest-detail{display:flex;align-items:center;gap:6px;min-width:0;font-size:12px;line-height:1.45;color:var(--muted);overflow:hidden}
+.suggest-detail-part{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.suggest-detail-part + .suggest-detail-part{margin-left:1px;padding-left:7px;border-left:1px solid color-mix(in srgb,var(--line) 90%,transparent)}
+.match-reason{flex:none;display:inline-flex;align-items:center;padding:0 5px;border-radius:4px;background:color-mix(in srgb,var(--green) 11%,transparent);color:var(--green-text);font-size:11px;font-weight:600;font-style:normal;line-height:1.5;white-space:nowrap}
+.suggest-hit{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green-text);font-weight:700;border-radius:3px;padding:0 1.5px}
+.suggest-item.is-classroom .suggest-detail{color:#8a5a14}
+
+:root .app-frame .search-form button.suggest-more{display:flex;align-items:center;justify-content:center;width:100%;height:36px;margin:4px 0 0;padding:0 12px;border:0;border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent);border-radius:0 0 10px 10px;background:transparent;color:var(--green-text);font-size:12.5px;font-weight:650;box-shadow:none;cursor:pointer}
+:root .app-frame .search-form button.suggest-more:focus-visible{background:color-mix(in srgb,var(--green) 8%,transparent)}
+@media(hover:hover){:root .app-frame .search-form button.suggest-more:hover{background:color-mix(in srgb,var(--green) 8%,transparent)}}
+:root .app-frame .search-form button.suggest-more::before{content:none}
+
+.suggest-empty{padding:8px 12px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.suggest-empty p{margin:0 0 6px}
+.suggest-empty strong{color:var(--text);font-size:14px}
+.suggest-near-title{margin-top:8px!important;font-weight:650;color:var(--text)}
+.suggest-empty .suggest-item{padding:7px 8px}
+.suggest-erping,.suggest-cross{color:#7a4f12;background:#f7efe0;border:1px solid #ead8b8;border-radius:11px;padding:9px 10px;margin:6px 0}
+.suggest-erping p,.suggest-cross-head{margin:0 0 8px;font-size:12.5px;font-weight:650;color:#7a4f12}
+.suggest-cross-list{display:flex;flex-direction:column;gap:6px}
+:root .app-frame .search-form button.suggest-cross-item{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:auto;min-height:42px;padding:7px 10px;border:1px solid #e6d1ab;border-radius:9px;background:#fffdf8;color:var(--text);text-align:left;box-shadow:none;cursor:pointer;transition:border-color .15s,background .15s}
+:root .app-frame .search-form button.suggest-cross-item::before{content:none}
+@media(hover:hover){:root .app-frame .search-form button.suggest-cross-item:hover{border-color:#c9923a;background:#fffaf0}}
+.suggest-cross-body{min-width:0;display:flex;flex-direction:column;gap:2px}
+.suggest-cross-top{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.suggest-cross-title{font-size:13.5px;font-weight:650;color:var(--text)}
+.suggest-cross-detail{display:flex;align-items:center;gap:5px;min-width:0;font-size:11.5px;line-height:1.4;color:var(--muted);overflow:hidden}
+.suggest-cross-detail>span:not(.match-reason){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:root .app-frame .search-form button.suggest-switch{display:inline-flex;align-items:center;gap:6px;height:auto;min-height:34px;margin-top:8px;padding:0 12px;border:1px solid var(--green);border-radius:17px;background:var(--green);color:#fff;font-size:12.5px;font-weight:600;box-shadow:none;cursor:pointer}
+:root .app-frame .search-form button.suggest-switch::before{content:none}
+@media(hover:hover){:root .app-frame .search-form button.suggest-switch:hover{filter:brightness(1.06)}}
+
+/* 雙校區皆有服務提示：本區就近辦理免多跑一趟，並附另一校區對口快連 */
+.campus-pill-tag{flex:none;display:inline-flex;align-items:center;padding:1px 6px;border-radius:5px;background:color-mix(in srgb,var(--green) 14%,transparent);color:var(--green-text);font-size:11px;font-weight:700;line-height:1.45;white-space:nowrap}
+.campus-pill-tag.is-amber{background:#f2dfb9;color:#7a4f12}
+.suggest-dual{margin:6px 4px 2px;padding:8px 10px;border:1px solid var(--line);border-radius:11px;background:color-mix(in srgb,var(--raised) 70%,var(--surface))}
+.suggest-dual-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;margin:0 0 6px;font-size:11.5px;line-height:1.45}
+.suggest-dual-head strong{color:var(--text);font-weight:650}
+.suggest-dual-head span{color:var(--muted);font-size:11px}
+.suggest-dual-chips{display:flex;flex-direction:column;gap:5px}
+:root .app-frame .search-form button.suggest-dual-chip{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:auto;min-height:42px;padding:7px 10px;border:1px solid color-mix(in srgb,var(--green) 22%,var(--line));border-radius:9px;background:var(--surface);color:var(--text);font-size:12px;text-align:left;box-shadow:none;cursor:pointer;transition:border-color .15s,background .15s}
+.list-dual-chips button.suggest-dual-chip{display:flex;align-items:center;gap:6px;width:100%;height:auto;min-height:34px;padding:5px 9px;border:1px solid color-mix(in srgb,var(--green) 22%,var(--line));border-radius:8px;background:var(--surface);color:var(--text);font-size:12px;text-align:left;box-shadow:none;cursor:pointer;transition:border-color .15s,background .15s}
+:root .app-frame .search-form button.suggest-dual-chip::before{content:none}
+@media(hover:hover){
+  :root .app-frame .search-form button.suggest-dual-chip:hover,
+  .list-dual-chips button.suggest-dual-chip:hover{border-color:var(--green);background:var(--green-soft)}
+}
+.suggest-dual-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.suggest-dual-top{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.suggest-dual-name{font-size:13px;font-weight:650;line-height:1.35;color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.suggest-dual-detail{display:flex;align-items:center;gap:5px;min-width:0;font-size:11.5px;line-height:1.4;color:var(--muted);overflow:hidden}
+.suggest-dual-detail>span:not(.match-reason){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.suggest-dual-chip svg{flex:none;color:var(--muted);margin-left:auto}
+
+/* 查詢建築代碼時的關聯教室／房號快選列（僅在命中建築代碼時出現，避免畫面雜亂） */
+.suggest-rooms{margin:6px 4px 2px;padding:8px 10px;border:1px solid color-mix(in srgb,var(--green) 18%,var(--line));border-radius:11px;background:color-mix(in srgb,var(--raised) 65%,var(--surface))}
+.suggest-rooms-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;margin:0 0 7px;font-size:11.5px;line-height:1.4}
+.suggest-rooms-head strong{color:var(--text);font-weight:650}
+.suggest-rooms-head span{color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+.suggest-rooms-chips{display:flex;flex-wrap:wrap;gap:5px}
+:root .app-frame .search-form button.suggest-room-chip{display:inline-flex;align-items:center;gap:5px;width:auto;height:auto;min-height:28px;max-width:100%;padding:3px 8px;border:1px solid color-mix(in srgb,var(--green) 22%,var(--line));border-radius:7px;background:var(--surface);color:var(--text);font-size:12px;line-height:1.35;text-align:left;box-shadow:none;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+:root .app-frame .search-form button.suggest-room-chip::before{content:none}
+:root .app-frame .search-form button.suggest-room-chip.is-prefix{border-style:dashed;border-color:color-mix(in srgb,var(--green) 36%,var(--line));background:color-mix(in srgb,var(--green-soft) 35%,var(--surface))}
+@media(hover:hover){
+  :root .app-frame .search-form button.suggest-room-chip:hover{border-color:var(--green);background:var(--green-soft);color:var(--green-text)}
+}
+:root .app-frame .search-form button.suggest-room-chip:focus-visible{outline:2px solid var(--green);outline-offset:-1px}
+.suggest-room-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:.15px;white-space:nowrap}
+.suggest-room-sub{color:var(--muted);font-size:11px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:root .app-frame .search-form button.suggest-room-toggle{display:inline-flex;align-items:center;width:auto;height:auto;min-height:28px;padding:3px 8px;border:1px solid transparent;border-radius:7px;background:color-mix(in srgb,var(--green) 10%,transparent);color:var(--green-text);font-size:11.5px;font-weight:650;box-shadow:none;cursor:pointer;transition:background .15s}
+:root .app-frame .search-form button.suggest-room-toggle::before{content:none}
+@media(hover:hover){
+  :root .app-frame .search-form button.suggest-room-toggle:hover{background:color-mix(in srgb,var(--green) 16%,transparent)}
+}
+.suggest-rooms-hint{margin:6px 0 0;font-size:11px;line-height:1.45;color:var(--muted)}
+
+@media(max-width:720px){
+  .suggest-item{grid-template-columns:36px minmax(0,1fr);gap:10px;min-height:50px;padding:7px 8px}
+  .suggest-item + .suggest-item::before{left:54px;right:8px}
+  .suggest-thumb{width:36px;height:36px;border-radius:7px}
+  .suggest-title{font-size:13.5px}
+}
+
+/* ---------- 3. 滿版插畫地圖、縮放控制、圖資說明與聚焦篩選列 ---------- */
+.immersive .find-section{position:static;width:auto;pointer-events:none}
 .immersive .workspace,
 .immersive .results-panel,
 .immersive .illustrated-map,
-.immersive .illustration-stage {
-  inset: 64px 0 0;
-  height: auto;
-}
-.immersive .section-intro {
-  top: 10px;
-  left: 220px;
-}
-:is(.immersive, .list-mode) .search-form {
-  top: 10px;
-  right: 170px;
-  width: min(420px, calc(100vw - 800px));
-  min-width: 240px;
-}
-.immersive .results-heading {
-  top: 76px;
-  right: 26px;
-}
-.immersive .detail-panel {
-  top: 80px;
-}
-/* 左側選單：圖示加文字、單選；選中者實心綠底 */
-@media (max-width: 1100px) {
-  .immersive .identity-text {
-    display: none;
-  }
-  .immersive .section-intro {
-    left: 110px;
-  }
-  :is(.immersive, .list-mode) .search-form {
-    width: auto;
-    left: 520px;
-    right: 150px;
-    min-width: 0;
-  }
-}
-@media (max-width: 720px) {
-  .immersive .topbar {
-    height: 108px;
-    align-items: flex-start;
-    padding-top: 10px;
-  }
-  .immersive .workspace,
-  .immersive .results-panel,
-  .immersive .illustrated-map,
-  .immersive .illustration-stage {
-    inset: 108px 0 0;
-  }
-  .immersive .section-intro {
-    top: 8px;
-    left: 84px;
-  }
-  :is(.immersive, .list-mode) .search-form,
-  :is(.immersive, .list-mode) .search-form:focus-within {
-    top: 58px;
-    left: 14px;
-    right: auto;
-    width: calc(100vw - 210px);
-    height: 42px;
-  }
-  .immersive .results-heading {
-    top: 116px;
-  }
-  .immersive .detail-panel {
-    top: auto;
-  }
-  /* 手機也顯示文字（覆蓋舊的只留圖示規則） */
+.immersive .illustration-stage{inset:64px 0 0;height:auto}
+.immersive .results-heading{top:76px;right:26px;left:auto;z-index:22}
+
+/* 只鎖住畫布的原生選取／拖圖，不阻擋搜尋或詳情文字複製；overflow:clip 防止焦點捲動偏移整張地圖 */
+.illustration-stage,.illustration-stage>svg,.illustration-stage>svg *{user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.illustration-stage{overflow:clip;isolation:isolate;background:#e6ede0}
+.immersive .illustration-stage{background:#e6ede0}
+.illustration-stage>svg{touch-action:none;overscroll-behavior:none}
+.illustration-skeleton{fill:#e7eedc;animation:illustration-pulse 1.4s ease-in-out infinite}
+@keyframes illustration-pulse{50%{fill:#dbe6cf}}
+
+.immersive .loading{position:fixed;inset:64px 0 0;margin:0;padding:0;display:grid;place-items:center;background:#e7eedc;color:#4d6b58;font-size:13px;animation:loading-pulse 1.4s ease-in-out infinite}
+@keyframes loading-pulse{50%{background:#dbe6cf}}
+@media(prefers-reduced-motion:reduce){.illustration-skeleton,.immersive .loading{animation:none}}
+
+/* 地圖快速聚焦列（不隱藏其他氣泡，以聚光燈強調對應建築與設施） */
+.map-filter-bar{position:fixed;top:76px;left:20px;z-index:18;display:inline-flex;align-items:center;gap:3px;padding:3px;border-radius:14px;background:var(--glass-strong,rgba(252,252,246,.88));-webkit-backdrop-filter:var(--glass-blur,blur(16px));backdrop-filter:var(--glass-blur,blur(16px));border:1px solid var(--glass-border,rgba(255,255,255,.7));box-shadow:0 4px 18px rgba(32,55,42,.12);max-width:calc(100vw - 40px);overflow-x:auto;scrollbar-width:none;pointer-events:auto;user-select:none;-webkit-user-select:none}
+.map-filter-bar::-webkit-scrollbar{display:none}
+.map-filter-bar.is-dragging,.map-filter-bar.is-dragging *{cursor:grabbing!important}
+.map-filter-bar[data-fade="right"],
+.app-frame:not(.immersive) .find-row .categories[data-fade="right"]{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent 100%)}
+.map-filter-bar[data-fade="left"],
+.app-frame:not(.immersive) .find-row .categories[data-fade="left"]{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px);mask-image:linear-gradient(to right,transparent 0,#000 26px)}
+.map-filter-bar[data-fade="both"],
+.app-frame:not(.immersive) .find-row .categories[data-fade="both"]{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 24px,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 24px,#000 calc(100% - 24px),transparent 100%)}
+.map-filter-btn{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-size:12.5px;font-weight:600;white-space:nowrap;flex:none;cursor:pointer;user-select:none;-webkit-user-select:none;transition:background .15s,color .15s}
+@media(hover:hover){.map-filter-btn:hover{color:var(--text);background:color-mix(in srgb,var(--green) 8%,transparent)}}
+.map-filter-btn[aria-pressed=true]{background:var(--green);color:#fff}
+.map-filter-btn:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+.map-filter-btn svg{flex:none}
+.map-filter-count{font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;opacity:.88}
+
+/* 地圖模式搜尋結果狀態膠囊（取代原本語意不明的「清除篩選」浮動鈕，清楚顯示目前關鍵字與筆數） */
+.map-search-pill{position:fixed;top:76px;left:20px;z-index:18;display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:14px;background:var(--glass-strong,rgba(252,252,246,.92));-webkit-backdrop-filter:var(--glass-blur,blur(16px));backdrop-filter:var(--glass-blur,blur(16px));border:1px solid color-mix(in srgb,var(--green) 28%,var(--glass-border,rgba(255,255,255,.7)));box-shadow:0 4px 18px rgba(32,55,42,.14);max-width:min(360px,calc(100vw - 40px));pointer-events:auto}
+.map-search-pill-edit{display:inline-flex;align-items:center;gap:6px;min-width:0;height:32px;padding:0 10px;border:0;border-radius:10px;background:transparent;color:var(--green-text);font-size:12.5px;font-weight:650;cursor:pointer;transition:background .15s}
+@media(hover:hover){.map-search-pill-edit:hover{background:color-mix(in srgb,var(--green) 9%,transparent)}}
+.map-search-pill-edit:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+.map-search-pill-edit svg{flex:none}
+.map-search-pill-query{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.map-search-pill-count{flex:none;padding:1px 6px;border-radius:8px;background:color-mix(in srgb,var(--green) 13%,transparent);color:var(--green-text);font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.map-search-pill-clear{flex:none;display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer;transition:background .15s,color .15s}
+@media(hover:hover){.map-search-pill-clear:hover{background:color-mix(in srgb,var(--green) 10%,transparent);color:var(--text)}}
+.map-search-pill-clear:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+
+/* 右下縮放與看全圖控制列（桌機選取地點時維持右下原位，覆寫 styles.css 舊側欄讓位規則） */
+.immersive .illustration-controls{display:flex;flex-direction:column;gap:2px;right:26px;bottom:20px;padding:3px;border-radius:22px;background:var(--surface);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);box-shadow:0 2px 10px #20372a26;z-index:6}
+.immersive .illustration-controls button{width:38px;height:38px;padding:0;display:grid;place-items:center;color:var(--green);cursor:pointer}
+@media(hover:hover){.immersive .illustration-controls button:hover:not(:disabled){background:color-mix(in srgb,var(--green) 10%,transparent)}}
+.immersive .illustration-controls button:disabled{opacity:.35;cursor:default}
+.immersive .illustration-controls button svg{display:block;flex:none;cursor:inherit}
+@media(min-width:721px){
+  .immersive.has-selection .illustration-controls{right:26px;bottom:20px}
 }
 
-/* 搜尋欄：統一以 flex 置中，圖示改 SVG（原 ⌕ 字元會依字型基線上下偏移） */
-:is(.immersive, .list-mode) .search-form {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 44px;
-  box-sizing: border-box;
-}
-@media (max-width: 720px) {
-  :is(.immersive, .list-mode) .search-form,
-  :is(.immersive, .list-mode) .search-form:focus-within {
-    height: 42px;
-  }
+/* 左下圖資說明與彈出面板 */
+.map-credits{display:flex;align-items:center;gap:8px;font-size:12px;color:#506759;position:relative;padding:12px 20px;z-index:10}
+.immersive .map-credits{position:fixed;left:26px;bottom:20px;padding:4px 10px;max-width:calc(100vw - 100px);background:#fafaf1c9;border-radius:10px}
+.map-source-details{position:relative}
+.map-source-details summary{cursor:pointer;list-style:none;padding:4px 0;color:inherit}
+.map-source-details summary::-webkit-details-marker{display:none}
+@media(hover:hover){.map-source-details summary:hover{text-decoration:underline}}
+.map-source-panel{position:absolute;bottom:34px;left:0;width:min(330px,calc(100vw - 40px));padding:18px;background:var(--surface);color:var(--muted);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 32px #263c2720;font-size:12px;line-height:1.8}
+.map-source-panel h4{font-size:13px;color:var(--text);margin:0 0 9px}
+.map-source-panel p+p{margin-top:10px}
+
+@media(max-width:720px){
+  .immersive .illustration-controls{right:14px;bottom:max(14px,env(safe-area-inset-bottom))}
+  .immersive .illustration-controls button{width:42px;height:42px}
+  .immersive.has-selection .illustration-controls{display:none}
+  .immersive .map-credits{left:14px;bottom:max(14px,env(safe-area-inset-bottom));font-size:9px;gap:6px}
+  .immersive.has-selection .map-credits{display:none}
 }
 
-/* 搜尋建議清單（P1）：貼在搜尋欄下方，同名多棟以代碼區分 */
-.search-form {
-  position: relative;
-}
-/* React Aria 的 ComboBox：外層不影響搜尋欄的 flex 排版；鍵盤停住的選項以 data-focused 標示 */
-/* Popover 會寫入自動計算的 left／top；設成 static 讓它們失效，清單框 .search-suggest 仍以搜尋欄定位 */
-/* 焦點環畫在整條搜尋欄外（mobile.css U12），輸入框本身不再畫方框 */
-/* 選取提醒與精簡摘要 */
-.detail-summary {
-  display: none;
-}
-@media (max-width: 720px) {
-  .immersive .detail-panel.is-compact {
-    height: auto;
-    max-height: 38dvh;
-  }
-  .immersive .detail-panel.is-compact .floor-section,
-  .immersive .detail-panel.is-compact .data-note,
-  .immersive .detail-panel.is-compact .building-links {
-    display: none;
-  }
-  .immersive .detail-panel .detail-summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin: 10px 0 0;
-    font-size: 12.5px;
-    color: var(--muted);
-  }
-}
-/* 中寬度（721–1100px）：搜尋按鈕改圓形圖示、建議清單至少 320px 並靠右對齊，讓輸入框保有空間 */
-@media (min-width: 721px) and (max-width: 1100px) {
-  :is(.immersive, .list-mode) .search-form {
-    left: auto;
-    right: 130px;
-    width: clamp(200px, calc(100vw - 640px), 360px);
-  }
-}
-
-/* 2026-11-11 頂部只留識別、校區、搜尋、語言與主題；檢視切換移到地圖左下角，搜尋欄因此加寬 */
-:is(.immersive, .list-mode) .search-form {
-  width: min(520px, calc(100vw - 660px));
-}
-@media (max-width: 1100px) {
-  :is(.immersive, .list-mode) .search-form {
-    left: 330px;
-    right: 150px;
-    width: auto;
-  }
-}
-@media (max-width: 720px) {
-  :is(.immersive, .list-mode) .search-form,
-  :is(.immersive, .list-mode) .search-form:focus-within {
-    left: 14px;
-    right: 14px;
-    width: auto;
-  }
-}
-.share-manual {
-  flex-basis: 100%;
-  min-width: 0;
-  height: 32px;
-  padding: 0 8px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  font-size: 12px;
-  background: var(--surface, #fff);
-  color: var(--text);
-}
-/* 插畫載入骨架 */
-.illustration-skeleton {
-  fill: #e7eedc;
-  animation: illustration-pulse 1.4s ease-in-out infinite;
-}
-@keyframes illustration-pulse {
-  50% {
-    fill: #dbe6cf;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .illustration-skeleton {
-    animation: none;
-  }
-}
-/* 地標（校門、圓環）：深色小膠囊，與可點的建築白框區分；位置為草稿 */
-/* 設施圖示：預設小圓圖示，選取時展開成氣泡 */
-
-/* 2026-11-11 地點詳情卡片：頂部圖片、精簡資訊、其他資訊預設闔上、底部操作列；面板高度隨內容，不留大片空白 */
-.immersive .detail-panel:has(.place-body) {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  padding: 0;
-}
-@media (min-width: 721px) {
-  .immersive .detail-panel:has(.place-body) {
-    bottom: auto;
-    max-height: calc(100dvh - 104px);
-  }
-}
-.place-hero {
-  position: relative;
-  flex: none;
-  margin: 0;
-  height: 150px;
-  overflow: hidden;
-  background: #e7eedc;
-  border-radius: 19px 19px 0 0;
-}
-.place-hero svg,
-.place-hero img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.place-hero figcaption {
-  position: absolute;
-  left: 10px;
-  bottom: 8px;
-}
-.place-hero-pin {
-  fill: #d8402f;
-  stroke: #fff;
-  stroke-width: 3;
-}
-.place-hero.is-empty {
-  height: 50px;
-  background: none;
-}
-.place-body {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  padding: 14px 16px 12px;
-}
-.place-meta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-}
-.place-head h2 {
-  margin: 6px 0 0;
-  font-size: 20px;
-  line-height: 1.4;
-  font-weight: 650;
-}
-.place-head h2:focus {
-  outline: none;
-}
-.place-sub {
-  margin: 2px 0 0;
-  font-size: 13px;
-  color: var(--muted);
-}
-.place-facts {
-  display: grid;
-  gap: 8px;
-  margin: 12px 0 0;
-}
-.place-facts div {
-  display: grid;
-  grid-template-columns: 40px 1fr;
-  gap: 8px;
-  font-size: 13.5px;
-  line-height: 1.55;
-}
-.place-facts dt {
-  color: var(--green);
-  font-weight: 700;
-}
-.place-facts dd {
-  margin: 0;
-}
-.place-body .floor-section {
-  margin-top: 8px;
-  padding: 0;
-}
-.place-empty {
-  margin: 10px 0 0;
-  font-size: 13px;
-  color: var(--muted);
-}
-.place-more {
-  margin-top: 10px;
-  padding-top: 6px;
-  border-top: 1px solid var(--line);
-}
-.place-more .building-links {
-  margin: 6px 0 0;
-  padding: 0;
-}
-.place-note {
-  margin: 6px 0 0;
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--muted);
-}
-.place-ref code {
-  font-size: 11px;
-}
-.place-actions {
-  flex: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 10px 16px;
-  border-top: 1px solid var(--line);
-  background: var(--surface);
-}
-@media (max-width: 720px) {
-  .immersive .detail-panel:has(.place-body) {
-    height: auto;
-    max-height: 64dvh;
-  }
-  .immersive .detail-panel.is-compact:has(.place-body) {
-    max-height: 46dvh;
-  }
-  .place-hero {
-    height: 110px;
-  }
-  .place-head h2 {
-    font-size: 18px;
-  }
-}
-/* 桌面：詳情卡片跟隨選取的氣泡（位置由 App 依氣泡螢幕座標計算），小箭頭指向氣泡 */
-@media (min-width: 721px) {
-  .immersive .detail-panel.is-floating {
-    right: auto;
-    bottom: auto;
-    overflow: visible;
-  }
-  .immersive .detail-panel.is-floating .place-actions {
-    border-radius: 0 0 19px 19px;
-  }
-  .immersive .detail-panel.is-floating::before {
-    content: '';
-    position: absolute;
-    top: calc(var(--caret-y, 40px) - 8px);
-    width: 15px;
-    height: 15px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    transform: rotate(45deg);
-    pointer-events: none;
-  }
-  .immersive .detail-panel.is-floating.is-right::before {
-    left: -8.5px;
-    border-top: 0;
-    border-right: 0;
-  }
-  .immersive .detail-panel.is-floating.is-left::before {
-    right: -8.5px;
-    border-bottom: 0;
-    border-left: 0;
-  }
-}
-
-/* 2026-11-11 有限縮放：縮小看全圖時，插畫外圍以同圖放大模糊延伸（不出現白邊）；右下為 ＋／－／看全圖 */
-/* 背景超出容器，overflow:hidden 仍可被焦點捲動而整張地圖偏移；clip 才完全不能捲 */
-.illustration-stage {
-  overflow: clip;
-}
-.illustration-backdrop {
-  position: absolute;
-  inset: -15%;
-  z-index: -1;
-  background-size: cover;
-  background-position: center;
-  filter: blur(36px) saturate(0.9) brightness(1.04);
-  opacity: 0.9;
-  pointer-events: none;
-}
-.immersive .illustration-controls {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  right: 20px;
-  bottom: 46px;
-  z-index: 6;
-}
-@media (max-width: 720px) {
-  .immersive .illustration-controls {
-    right: 14px;
-    bottom: calc(34px + env(safe-area-inset-bottom));
-  }
-  .immersive.has-selection .illustration-controls {
-    display: none;
-  }
-}
-
-/* 2026-11-11 UI 瑕疵修正 */
-/* 桌機：選取地點時縮放按鈕留在右下（舊側欄規則曾把它移到 right:384px，落在浮動卡片底下） */
-@media (min-width: 721px) {
-  .immersive.has-selection .illustration-controls {
-    right: 20px;
-    bottom: 46px;
-  }
-}
-/* 載入名錄期間：沿用滿版地圖版面，顯示地圖骨架與載入文字 */
-.immersive .loading {
-  position: fixed;
-  inset: 64px 0 0;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  place-items: center;
-  background: #e7eedc;
-  color: #4d6b58;
-  font-size: 13px;
-  animation: loading-pulse 1.4s ease-in-out infinite;
-}
-@keyframes loading-pulse {
-  50% {
-    background: #dbe6cf;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .immersive .loading {
-    animation: none;
-  }
-}
-@media (max-width: 720px) {
-  .immersive .loading {
-    inset: 108px 0 0;
-  }
-  /* 手機頂部：校區切換不壓到標誌，外框貼合按鈕並與標誌垂直置中；搜尋欄與標誌左緣對齊 */
-  .immersive .section-intro {
-    top: 10px;
-    left: 98px;
-  }
-  :is(.immersive, .list-mode) .search-form,
-  :is(.immersive, .list-mode) .search-form:focus-within {
-    left: 16px;
-    right: 16px;
-  }
-}
-/* 浮動卡片放在氣泡上方／下方時，箭頭改在卡片下緣／上緣 */
-@media (min-width: 721px) {
+/* ---------- 4. 地點詳情卡片、館內設施、樓層明細、公車時刻與實景燈箱 ---------- */
+.app-frame .detail-panel:has(.place-body){display:flex;flex-direction:column;overflow:hidden;padding:0}
+.immersive .detail-panel{top:80px}
+@media(min-width:721px){
+  .immersive .detail-panel{width:336px}
+  .immersive .detail-panel:has(.place-body){bottom:auto;max-height:calc(100dvh - 104px)}
+  .immersive .detail-panel.is-floating{right:auto;bottom:auto;overflow:visible;box-shadow:0 10px 36px #20372a2e}
+  .immersive .detail-panel.is-floating .place-body{border-radius:19px 19px 0 0}
+  .immersive .detail-panel.is-floating .place-footer{border-radius:0 0 19px 19px}
+  .immersive .detail-panel.is-floating::before{content:'';position:absolute;top:calc(var(--caret-y, 40px) - 8px);width:15px;height:15px;background:var(--surface);border:1px solid var(--line);transform:rotate(45deg);pointer-events:none}
+  .immersive .detail-panel.is-floating.is-right::before{left:-8.5px;border-top:0;border-right:0}
+  .immersive .detail-panel.is-floating.is-left::before{right:-8.5px;border-bottom:0;border-left:0}
   .immersive .detail-panel.is-floating.is-above::before,
-  .immersive .detail-panel.is-floating.is-below::before {
-    top: auto;
-    left: calc(var(--caret-x, 40px) - 8px);
-  }
-  .immersive .detail-panel.is-floating.is-above::before {
-    bottom: -8.5px;
-    border-top: 0;
-    border-left: 0;
-  }
-  .immersive .detail-panel.is-floating.is-below::before {
-    top: -8.5px;
-    border-bottom: 0;
-    border-right: 0;
-  }
+  .immersive .detail-panel.is-floating.is-below::before{top:auto;left:calc(var(--caret-x, 40px) - 8px)}
+  .immersive .detail-panel.is-floating.is-above::before{bottom:-8.5px;border-top:0;border-left:0}
+  .immersive .detail-panel.is-floating.is-below::before{top:-8.5px;border-bottom:0;border-right:0}
+  .app-frame:not(.immersive) .workspace>.detail-panel:has(.place-body){position:sticky;top:16px;margin-top:16px;max-height:calc(100cqh - 32px)}
+  .app-frame:not(.immersive) .detail-panel:has(.place-body) .place-footer{border-radius:0 0 19px 19px}
+}
+@media(min-width:1001px){
+  .immersive .detail-panel{width:404px}
+  .app-frame.list-mode .workspace{grid-template-columns:minmax(0,1fr) 420px}
+}
+@media(min-width:1500px){
+  .app-frame.list-mode .workspace{grid-template-columns:minmax(0,1fr) 444px}
 }
 
-/* 2026-11-11 清單模式：查詢與三類篩選左右排列；清單／地圖切換固定在左下（與地圖模式同位置、同樣式）；圖卡不顯示箭頭、加摘要 */
-.app-frame:not(.immersive) .find-row {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
+.place-hero{position:relative;flex:none;margin:0;height:164px;overflow:hidden;background:#e7eedc;border-radius:19px 19px 0 0}
+.place-hero-media{width:100%;height:100%;will-change:transform,opacity}
+.place-hero svg,.place-hero img{display:block;width:100%;height:100%;object-fit:cover}
+.place-hero figcaption{position:absolute;left:10px;bottom:8px;padding:2px 8px;border-radius:8px;background:#fffef9eb;color:#3d5547;font-size:12px;line-height:1.4}
+.place-hero-pin{fill:#d8402f;stroke:#fff;stroke-width:3}
+.place-hero.is-empty{height:50px;background:none}
+
+.place-close{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:#fffef9eb;color:#2f4a3c;box-shadow:0 1px 4px #20372a33;cursor:pointer}
+.place-close:focus-visible{outline:3px solid #1d6fd8;outline-offset:2px}
+.place-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:14px 16px 14px}
+.place-meta{display:flex;align-items:center;gap:8px;font-size:12px}
+.detail-facility-icon{flex:none}
+.place-head.is-facility .detail-category{color:var(--green-text)}
+.place-head.is-facility-aed .detail-category,.place-head.is-facility-health .detail-category{color:#c8372d}
+.place-head.is-facility-store .detail-category,.place-head.is-facility-dining .detail-category{color:#b26a12}
+.place-head.is-facility-cafe .detail-category{color:#7a4a2a}
+.place-head.is-facility-bus .detail-category,.place-head.is-facility-parking .detail-category{color:#2f5f9e}
+.place-head.is-facility-bike .detail-category{color:#9a5b00}
+.place-head h2{margin:5px 0 0;font-size:20px;line-height:1.38;font-weight:650}
+.place-head h2:focus{outline:none}
+.place-head h2 .code-chip{display:inline-flex;align-items:center;vertical-align:.12em;margin-left:8px;border:0;background:color-mix(in srgb,var(--green) 12%,transparent);color:var(--green-text);font:700 12px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;padding:2px 7px;border-radius:6px;letter-spacing:.3px}
+.place-sub{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.place-facts{display:grid;gap:8px;margin:12px 0 0}
+.place-facts div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;font-size:13.5px;line-height:1.55}
+html[lang="en"] .place-facts div{grid-template-columns:64px minmax(0,1fr)}
+.place-facts dt{color:var(--green);font-weight:700}
+.place-facts dd{margin:0;min-width:0}
+.pick-note{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:#f6ecd8;color:#7a4f12;font-size:13px;line-height:1.55}
+.place-body .match-callout{margin:10px 0 0;padding:10px 12px;border-left:0;border:1px solid color-mix(in srgb,var(--green) 26%,var(--line));border-radius:12px}
+.place-body .match-callout.is-classroom{background:color-mix(in srgb,var(--green-soft) 55%,var(--surface))}
+.place-body .match-callout.is-classroom.is-unlisted{border-color:color-mix(in srgb,#b87d1a 35%,var(--line));background:#fbf5e9}
+.classroom-callout-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;letter-spacing:.2px}
+.classroom-status-tag{font-style:normal;font-size:11px;font-weight:650;line-height:1.35;padding:1px 6px;border-radius:6px;background:color-mix(in srgb,var(--green) 14%,transparent);color:var(--green-text)}
+.classroom-status-tag.is-unlisted{background:rgba(184,125,26,.15);color:#7a4f12}
+.classroom-callout-note{margin:5px 0 0;font-size:12px;line-height:1.55;color:var(--muted)}
+.place-body .match-callout.is-classroom.is-unlisted .classroom-callout-note{color:#7a4f12}
+
+/* 所屬大樓快連（設施屬於某棟建築時直接露出，不需藏在更多資訊） */
+.parent-building-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent)}
+.parent-building-label{font-size:12px;font-weight:650;color:var(--muted);flex:none}
+.parent-building-btn{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);font-size:13px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.parent-building-btn:focus-visible,.parent-building-btn:active{border-color:var(--green);background:var(--green-soft);color:var(--green-text)}
+@media(hover:hover){.parent-building-btn:hover{border-color:var(--green);background:var(--green-soft);color:var(--green-text)}}
+.parent-building-code{font-size:11px;font-weight:700;color:var(--green-text)}
+
+/* 詳情卡雙校區對口提示 */
+.detail-dual-bar{margin-top:10px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:color-mix(in srgb,var(--raised) 65%,var(--surface))}
+.detail-dual-head{margin:0 0 7px;font-size:11.5px;line-height:1.45;color:var(--muted)}
+.detail-dual-head strong{font-weight:650}
+.detail-dual-list{display:flex;flex-direction:column;gap:5px}
+.detail-dual-chip{display:flex;align-items:center;gap:7px;width:100%;min-height:34px;padding:6px 9px;border:1px solid color-mix(in srgb,var(--green) 20%,var(--line));border-radius:8px;background:var(--surface);color:var(--text);text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.detail-dual-chip:focus-visible,.detail-dual-chip:active{border-color:var(--green);background:var(--green-soft)}
+@media(hover:hover){.detail-dual-chip:hover{border-color:var(--green);background:var(--green-soft)}}
+.detail-dual-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.detail-dual-name{font-size:12.5px;font-weight:650;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.place-body .match-callout strong{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.place-body .match-callout strong small{margin-left:2px}
+.detail-dual-sub{display:flex;align-items:center;gap:5px;min-width:0;font-size:11.5px;color:var(--muted);overflow:hidden}
+.detail-dual-sub>span:not(.match-reason){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.detail-dual-chip svg{flex:none;color:var(--muted)}
+
+/* 館內／附屬設施快連區 */
+.building-facilities{margin-top:10px;padding:8px 0 4px;border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent);display:flex;flex-direction:column;gap:6px}
+.building-facilities-label{font-size:11.5px;font-weight:650;color:var(--muted)}
+.building-facilities-list{display:flex;flex-wrap:wrap;gap:6px}
+.facility-link{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font-size:12.5px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.facility-link:focus-visible,.facility-link:active{border-color:var(--green);background:var(--green-soft);color:var(--green-text)}
+@media(hover:hover){.facility-link:hover{border-color:var(--green);background:var(--green-soft);color:var(--green-text)}}
+.facility-link-icon{flex:none;color:var(--green)}
+.facility-link.is-aed .facility-link-icon,.facility-link.is-health .facility-link-icon{color:#c8372d}
+.facility-link.is-store .facility-link-icon,.facility-link.is-dining .facility-link-icon{color:#b26a12}
+.facility-link.is-cafe .facility-link-icon{color:#7a4a2a}
+.facility-link.is-bus .facility-link-icon,.facility-link.is-parking .facility-link-icon{color:#2f5f9e}
+.facility-link.is-bike .facility-link-icon{color:#9a5b00}
+
+/* 樓層橫向「樓層 | 資訊1 | 資訊2」與容器查詢窄寬降為單欄（全平台預設展開） */
+.place-body .floor-section{margin-top:10px;padding:0;container-type:inline-size}
+.place-body .floor-list>li.floor-row{display:grid;grid-template-columns:50px minmax(0,1fr);align-items:baseline;gap:0;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent);transition:background .12s ease}
+.place-body .floor-list>li.floor-row:first-child{border-top:1px solid var(--line)}
+.place-body .floor-list>li.floor-row.is-empty{padding:4px 0}
+@media(hover:hover){
+  .place-body .floor-list>li.floor-row:not(.is-empty):not(.floor-match):hover{background:color-mix(in srgb,var(--green) 5%,transparent);border-radius:6px;padding-left:6px;padding-right:6px;margin-left:-6px;margin-right:-6px}
 }
-.app-frame:not(.immersive) .find-row > :first-child {
-  flex: 1 1 420px;
-  min-width: 0;
+.place-body .floor-side{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;padding-right:10px;margin-right:12px;border-right:1px solid var(--line)}
+.place-body .floor-number{min-width:0;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.5;color:var(--green-text);white-space:nowrap}
+.place-body .floor-row.is-empty .floor-number{color:var(--muted);font-weight:600;opacity:.65}
+.place-body .floor-body{min-width:0;display:block}
+.place-body .floor-units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;row-gap:4px;column-gap:0;font-size:13px;line-height:1.5;color:var(--text)}
+.place-body .floor-units>li{display:block;min-width:0;overflow-wrap:anywhere}
+.place-body .floor-units>li:nth-child(odd){padding-right:10px}
+.place-body .floor-units>li:nth-child(odd):not(:last-child){border-right:1px solid color-mix(in srgb,var(--line) 85%,transparent)}
+.place-body .floor-units>li:nth-child(even){padding-left:10px}
+.place-body .floor-units>li:only-child{grid-column:1 / -1;padding-right:0;border-right:0}
+.place-body .floor-placeholder{display:block;font-size:12px;line-height:1.5;color:var(--muted);opacity:.55}
+.place-body .floor-match{border-radius:8px;padding-left:6px;padding-right:6px;margin-left:-6px;margin-right:-6px;box-shadow:none}
+.place-body .floor-tag{font-size:11px;padding:1px 6px}
+.floor-list .unit-focus{font-weight:650;color:var(--green-text)}
+.floor-list .classroom-focus-item{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;letter-spacing:.15px}
+.place-empty{margin:10px 0 0;font-size:13px;color:var(--muted)}
+@container (max-width: 305px){
+  .place-body .floor-units{grid-template-columns:1fr}
+  .place-body .floor-units>li:nth-child(odd),
+  .place-body .floor-units>li:nth-child(even){padding-left:0;padding-right:0;border-right:0}
 }
-.app-frame:not(.immersive) .results-heading {
-  margin-top: 22px;
+
+/* 底部整合列：來源與更多資訊（往上展開）＋ 地圖檢視／複製連結圖示 */
+.place-footer{flex:none;overflow:hidden;border-top:1px solid var(--line);background:var(--surface)}
+.place-more-panel{padding:10px 16px 8px;max-height:min(34dvh,260px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent);background:color-mix(in srgb,var(--raised) 55%,transparent)}
+.place-note{margin:6px 0 0;font-size:12px;line-height:1.6;color:var(--muted)}
+.place-note:first-child{margin-top:0}
+.place-note a{color:inherit}
+.inline-link{display:inline-flex;align-items:center;gap:4px}
+.inline-link svg{flex:none;opacity:.82}
+.place-ref code{font-size:11px}
+
+.place-actions{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:transparent}
+.place-actions-right{display:flex;align-items:center;gap:8px;flex:none}
+.place-more-toggle{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 6px 0 2px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:color .15s,background .15s}
+.place-more-toggle:focus-visible{color:var(--green-text);background:color-mix(in srgb,var(--green) 8%,transparent)}
+@media(hover:hover){.place-more-toggle:hover{color:var(--green-text);background:color-mix(in srgb,var(--green) 8%,transparent)}}
+.place-more-toggle[aria-expanded=true]{color:var(--green-text)}
+.place-more-chevron{flex:none}
+.share-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:17px;background:var(--surface,#fff);color:var(--text);font-size:13px;font-weight:600;cursor:pointer;transition:border-color .15s,color .15s,background .15s,transform .12s}
+.share-button.is-icon{width:34px;height:34px;padding:0;border-radius:50%;color:var(--muted)}
+@media(hover:hover){.share-button:hover{border-color:var(--green);color:var(--green);background:var(--green-soft)}}
+.share-button:active{transform:scale(.94)}
+.share-button[data-copied=true]{background:var(--green);border-color:var(--green);color:#fff}
+.copy-toast{position:fixed;left:50%;top:calc(74px + env(safe-area-inset-top));transform:translateX(-50%);z-index:60;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:20px;background:rgba(32,55,42,.92);color:#fff;font-size:13px;font-weight:600;white-space:nowrap;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(32,55,42,.26);pointer-events:none;animation:copy-toast-in .18s ease-out}
+@keyframes copy-toast-in{from{opacity:0;transform:translate(-50%,-6px)}}
+.detail-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.share-manual{display:block;width:calc(100% - 28px);min-width:0;height:32px;margin:0 14px 10px;padding:0 10px;border:1px solid var(--line);border-radius:8px;font-size:12px;background:var(--surface,#fff);color:var(--text)}
+
+/* 站牌表定發車與即時動態 */
+.bus-times{margin:14px 0 4px;padding-top:12px;border-top:1px solid var(--line)}
+.bus-times h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:14px}
+.bus-badge{font-size:11px;font-weight:600;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--muted)}
+.bus-badge.is-live{color:#fff;background:var(--green);border-color:var(--green)}
+.bus-next{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.bus-next li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 10px;border-radius:10px;background:var(--green-soft)}
+.bus-time{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--text)}
+.bus-line{display:block;min-width:0;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bus-until{font-size:12px;font-weight:600;color:var(--green-text);white-space:nowrap}
+.bus-empty,.bus-note,.bus-source{margin:8px 0 0;font-size:12px;line-height:1.55;color:var(--muted)}
+.bus-live{display:flex;align-items:flex-start;gap:10px;margin-top:10px}
+.bus-live .bus-badge{flex:none;margin-top:1px}
+.bus-live ul{flex:1;list-style:none;margin:0;padding:0;display:grid;gap:3px;font-size:12.5px}
+.bus-live li{display:flex;justify-content:space-between;gap:8px;color:var(--muted)}
+.bus-live li strong{font-weight:600;color:var(--muted)}
+.bus-live li strong.is-coming{color:var(--green-text)}
+.bus-live-off{font-size:12.5px;color:var(--muted)}
+.bus-full{margin-top:12px;font-size:12.5px}
+.bus-full summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--raised) 55%,transparent);color:var(--text);font-weight:650;list-style:none;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.bus-full summary::-webkit-details-marker{display:none}
+.bus-full summary:focus-visible{border-color:var(--green);background:var(--green-soft);color:var(--green-text)}
+@media(hover:hover){.bus-full summary:hover{border-color:var(--green);background:var(--green-soft);color:var(--green-text)}}
+.bus-full-chevron{flex:none;color:var(--muted);transition:transform .18s ease}
+.bus-full[open] .bus-full-chevron{transform:rotate(180deg);color:var(--green-text)}
+.bus-full table{width:100%;margin-top:8px;border-collapse:collapse;font-size:12.5px}
+.bus-full th,.bus-full td{padding:6px 4px;text-align:left;vertical-align:top;border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
+.bus-full th{font-weight:650;color:var(--muted);font-size:11.5px}
+.bus-full td:first-child{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.bus-full td small{display:block;color:var(--muted);font-size:11px;margin-top:1px}
+.bus-full tr[class*="bus-kind-5815"] td:nth-child(2){color:var(--green-text)}
+.bus-notes{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:12px;line-height:1.55}
+.bus-more .place-note strong{color:var(--text);font-weight:600}
+.bus-alight .text-button{margin-top:6px;padding:0;font-size:13px}
+.bus-opposite{font-style:normal;font-weight:600;color:#b26a12}
+
+@media(max-width:720px){
+  .place-hero{height:108px}
+  .place-head h2{font-size:18px}
 }
-.list-groups {
-  display: flex;
-  flex-direction: column;
-  gap: 26px;
+
+/* ---------- 5. 清單模式框架、分類列與縮圖結果卡 ---------- */
+.app-frame:not(.immersive){--gutter:max(36px,calc((100vw - 1528px)/2));display:flex;flex-direction:column;height:100dvh;min-height:0;overflow:hidden}
+.app-frame:not(.immersive) .topbar{flex:none}
+.app-frame:not(.immersive) .app-shell{flex:1 1 auto;display:flex;flex-direction:column;width:100%;min-height:0;max-width:none;margin:0;padding:0;overflow:hidden}
+.app-frame:not(.immersive) .find-section{flex:none;padding:9px calc(var(--gutter) + var(--list-scrollbar,0px)) 9px var(--gutter);background:var(--bg);border-bottom:1px solid var(--line)}
+.app-frame:not(.immersive) .find-row{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:nowrap}
+.app-frame:not(.immersive) .find-row .categories{display:flex;gap:6px;flex-wrap:nowrap;flex:none;user-select:none;-webkit-user-select:none}
+.app-frame:not(.immersive) .find-row .categories.is-dragging,.app-frame:not(.immersive) .find-row .categories.is-dragging *{cursor:grabbing!important}
+.app-frame:not(.immersive) .find-row .categories button{display:inline-flex;align-items:center;gap:6px;height:38px;min-height:38px;padding:0 13px;border-radius:10px;border:1px solid color-mix(in srgb,var(--line) 85%,transparent);background:var(--surface);color:var(--muted);font-size:13px;font-weight:550;white-space:nowrap;box-sizing:border-box;transition:background .15s,border-color .15s,color .15s}
+.app-frame:not(.immersive) .find-row .categories button svg{flex-shrink:0}
+.app-frame:not(.immersive) .find-row .categories .category-label{margin:0;font-size:inherit;color:inherit}
+.app-frame:not(.immersive) .find-row .categories .category-count{margin-left:1px;font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;color:inherit;opacity:.62}
+.app-frame:not(.immersive) .find-row .categories button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff;font-weight:650}
+.app-frame:not(.immersive) .find-row .categories button[aria-pressed=true] svg{color:#fff}
+.app-frame:not(.immersive) .find-row .categories button[aria-pressed=true] .category-count{opacity:.86}
+.app-frame:not(.immersive) .workspace{flex:1 1 auto;min-height:0;overflow-y:auto;padding:0 var(--gutter) 28px;container-type:size}
+.app-frame:not(.immersive) .results-heading{margin:14px 0 12px;min-height:28px}
+.app-frame:not(.immersive) .results-heading h2{font-size:16px;font-weight:650}
+.app-frame:not(.immersive) .results-heading h2>span{font-size:12.5px;font-variant-numeric:tabular-nums;margin-left:8px}
+.app-frame:not(.immersive) .workspace>.detail-panel{top:16px;margin-top:14px;max-height:calc(100cqh - 30px)}
+.app-frame:not(.immersive) .footer{flex:none;margin:0;padding:10px calc(var(--gutter) + var(--list-scrollbar,0px)) 10px var(--gutter);background:var(--bg)}
+
+.list-groups{display:flex;flex-direction:column;gap:28px}
+.list-group>h3{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 12px;padding-bottom:7px;border-bottom:1px solid color-mix(in srgb,var(--line) 85%,transparent);font-size:15px;font-weight:700;color:var(--text)}
+.list-group>h3 small{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--muted)}
+.list-subgroups{display:flex;flex-direction:column;gap:20px}
+.list-subgroup-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;margin:0 0 9px}
+.list-subgroup-head h4{display:inline-flex;align-items:baseline;flex:1 1 auto;min-width:0;gap:6px;margin:0;font-size:12.5px;font-weight:650;line-height:1.35;color:var(--muted);letter-spacing:.2px}
+.list-subgroup.is-college .list-subgroup-head h4{font-size:13.5px;font-weight:700;color:var(--text);padding-left:9px;border-left:3px solid var(--green)}
+.list-subgroup-head h4 small{flex:none;font-size:11.5px;font-weight:550;font-variant-numeric:tabular-nums;color:var(--muted);opacity:.78}
+.college-office-btn{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0 9px;border:1px solid color-mix(in srgb,var(--line) 88%,transparent);border-radius:8px;background:var(--surface);color:var(--muted);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s,color .15s}
+.college-office-btn svg{flex:none;opacity:.65}
+.college-office-loc{font:650 11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.2px;color:var(--text);opacity:.78}
+@media(hover:hover){.college-office-btn:hover:not(.selected){border-color:color-mix(in srgb,var(--green) 55%,var(--line));background:var(--green-soft);color:var(--green-text)}.college-office-btn:hover:not(.selected) .college-office-loc{color:var(--green-text);opacity:1}}
+.college-office-btn.selected{border-color:var(--green);background:var(--green);color:#fff}
+.college-office-btn.selected .college-office-loc,
+.college-office-btn.selected svg{color:#fff;opacity:.92}
+.directory-stats strong{font-variant-numeric:tabular-nums}
+.empty-mark{display:inline-grid;place-items:center;margin:0 auto 14px}
+.empty-cross-campus{max-width:440px;margin:12px auto 0;padding:12px 14px;border:1px solid #ead8b8;border-radius:14px;background:#f7efe0;color:#7a4f12;text-align:left}
+.empty-cross-title{margin:0 0 8px;font-size:13px;font-weight:650;line-height:1.5;color:#7a4f12}
+.empty-cross-list{display:flex;flex-direction:column;gap:6px}
+.empty-cross-item{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:8px 10px;border:1px solid #e6d1ab;border-radius:10px;background:#fffdf8;color:var(--text);text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+@media(hover:hover){.empty-cross-item:hover{border-color:#c9923a;background:#fffaf0}}
+.empty-cross-body{min-width:0;display:flex;flex-direction:column;gap:2px}
+.empty-cross-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.empty-cross-name{font-size:13.5px;font-weight:650;color:var(--text)}
+.empty-cross-detail{display:flex;align-items:center;gap:5px;min-width:0;font-size:12px;color:var(--muted);overflow:hidden}
+.empty-cross-detail>span:not(.match-reason){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.empty-actions button{margin:0}
+.empty-actions button.empty-secondary{background:transparent;color:var(--muted);border:1px solid var(--line)}
+@media(hover:hover){.empty-actions button.empty-secondary:hover{color:var(--text);border-color:var(--green)}}
+
+.list-dual-banner,.list-cross-banner{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;padding:10px 13px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--raised) 68%,var(--surface))}
+.list-cross-banner{border-color:#ead8b8;background:#f7efe0}
+.list-dual-copy,.list-cross-copy{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:12.5px;line-height:1.5}
+.list-dual-copy strong{color:var(--text);font-weight:650}
+.list-cross-copy strong{color:#7a4f12;font-weight:700}
+.list-dual-copy span,.list-cross-copy span{color:var(--muted)}
+.list-dual-chips{display:flex;flex-wrap:wrap;gap:6px}
+.list-dual-chips button.suggest-dual-chip{width:auto;max-width:100%;flex:0 1 auto}
+.list-dual-chips button.suggest-dual-chip.is-amber{border-color:#e6d1ab;background:#fffdf8}
+@media(hover:hover){.list-dual-chips button.suggest-dual-chip.is-amber:hover{border-color:#c9923a;background:#fffaf0}}
+.suggest-cross-top-banner{margin:2px 4px 6px}
+.scroll-top-btn{position:fixed;left:var(--gutter,24px);bottom:52px;z-index:20;display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid var(--glass-border,var(--line));border-radius:50%;background:var(--glass-strong,var(--surface));-webkit-backdrop-filter:var(--glass-blur,blur(14px));backdrop-filter:var(--glass-blur,blur(14px));color:var(--green-text);box-shadow:var(--glass-shadow,0 4px 16px rgba(32,55,42,.16));cursor:pointer;transition:transform .14s ease,background .15s,color .15s}
+.scroll-top-btn:focus-visible{background:var(--green);color:#fff;border-color:var(--green)}
+@media(hover:hover){.scroll-top-btn:hover{background:var(--green);color:#fff;border-color:var(--green)}}
+.scroll-top-btn:active{transform:scale(.93)}
+.list-groups .result-grid,
+.app-frame:not(.immersive) .result-grid{max-height:none;overflow:visible;gap:10px}
+
+.result-card{min-height:0}
+.result-card.has-thumb{display:grid;grid-template-columns:68px minmax(0,1fr) 16px;align-items:center;gap:12px;padding:11px 12px;border-radius:13px;border:1px solid color-mix(in srgb,var(--line) 82%,transparent);text-align:left;transition:border-color .16s ease,background .16s ease}
+@media(hover:hover){.result-card.has-thumb:hover:not(.selected){border-color:color-mix(in srgb,var(--green) 42%,var(--line));background:color-mix(in srgb,var(--surface) 92%,var(--green-soft))}}
+.result-card.has-thumb .card-thumb{position:relative;display:block;width:68px;height:68px;min-height:68px;border-radius:9px;overflow:hidden;background:var(--raised);border:1px solid color-mix(in srgb,var(--line) 68%,transparent);flex:none}
+.result-card.has-thumb .card-thumb img,
+.result-card.has-thumb .card-thumb svg{display:block;width:100%;height:100%;object-fit:cover;transition:transform .2s ease}
+@media(hover:hover){.result-card.has-thumb:hover .card-thumb img{transform:scale(1.04)}}
+.result-card.has-thumb .card-thumb.is-fallback{display:grid;place-items:center;color:var(--cat,var(--green-text));background:color-mix(in srgb,var(--cat,var(--green)) 10%,var(--raised));font-size:13px;font-weight:700;letter-spacing:.4px}
+.result-card.has-thumb .card-main{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.result-card.has-thumb .card-top{display:flex;align-items:center;gap:5px;margin:0;line-height:1.3;flex-wrap:nowrap}
+.result-card.has-thumb .card-category{font-size:11.5px;font-weight:650;letter-spacing:.1px;white-space:nowrap}
+.result-card.has-thumb .card-meta-sep{color:var(--muted);opacity:.55;font-size:11px}
+.result-card.has-thumb .card-top .code-tag{margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--muted);font:650 11.5px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.3px;min-width:0;white-space:nowrap}
+.result-card.has-thumb.selected .card-top .code-tag{color:var(--green-text)}
+.result-card.has-thumb .card-name{display:block;font-size:15px;font-weight:650;line-height:1.38;color:var(--text);overflow-wrap:anywhere}
+html[lang="en"] .result-card.has-thumb .card-name{font-size:14.5px;line-height:1.34}
+.card-summary{margin-top:2px;font-size:12.5px;line-height:1.45;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.card-meta-line{margin-top:1px;font-size:11.5px;line-height:1.4;font-variant-numeric:tabular-nums;color:var(--muted);opacity:.82;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.result-card.has-thumb .card-matches{margin-top:5px;gap:4px}
+.card-match-main{display:inline-flex;align-items:center;flex-wrap:wrap;gap:5px;min-width:0}
+.result-card.has-thumb .card-summary .match-reason{margin-right:5px;vertical-align:1px}
+.card-disclosure{display:inline-grid;place-items:center;color:var(--muted);opacity:.38;transition:transform .16s ease,opacity .16s ease,color .16s ease}
+@media(hover:hover){.result-card.has-thumb:hover .card-disclosure{opacity:.82;color:var(--green-text);transform:translateX(2px)}}
+.result-card.has-thumb.selected .card-disclosure{opacity:1;color:var(--green-text)}
+
+.intro-photo-progress{margin:10px 0 0;font-size:12px;color:var(--muted)}
+.intro-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.intro-chips button{min-height:32px;padding:0 12px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--green-text);font-size:12.5px;font-weight:600;cursor:pointer}
+@media(hover:hover){.intro-chips button:hover{background:var(--green-soft);border-color:var(--green)}}
+
+/* 校方單位圖示：搜尋建議、圖卡與詳情標頭行內對齊 */
+.suggest-kind,.card-category,.detail-category{display:inline-flex;align-items:center;gap:4px}
+.unit-inline-icon{flex:none;opacity:.86}
+
+@media(max-width:1100px){
+  .app-frame:not(.immersive) .find-row .categories .category-label{font-size:12.5px}
+  .app-frame:not(.immersive) .find-row .categories button{padding:0 11px}
 }
-.list-group h3 {
-  margin: 0 0 10px;
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-}
-.list-groups .result-grid {
-  max-height: none;
-  overflow: visible;
-}
-@media (max-width: 720px) {
-  .app-frame:not(.immersive) .find-row {
-    gap: 10px;
-  }
-  .app-frame:not(.immersive) .find-row > :first-child {
-    flex-basis: 100%;
-  }
+@media(max-width:720px){
+  .app-frame:not(.immersive){--gutter:14px}
+  .app-frame:not(.immersive) .find-section{padding:4px 0 8px}
+  .app-frame:not(.immersive) .workspace{padding-bottom:18px}
+  .app-frame:not(.immersive) .footer{padding:8px var(--gutter) calc(6px + env(safe-area-inset-bottom));gap:0 10px;line-height:1.5;font-size:12px}
   .list-groups .result-grid,
-  .app-frame:not(.immersive) .result-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-/* 手機清單：篩選鈕顯示文字（舊規則在窄螢幕把按鈕內文字藏起來，只剩圖示難以辨認） */
-
-/* 2026-11-11 清單模式頂部與地圖模式一致：拿掉標語（保留給螢幕閱讀器），校區只在標誌旁的切換鈕出現一次 */
-.campus-label {
-  display: none;
-}
-.app-frame:not(.immersive) .topbar {
-  height: 64px;
-  padding: 0 26px;
-}
-.app-frame:not(.immersive) .wordmark {
-  font-size: 25px;
-}
-.app-frame:not(.immersive) .section-intro {
-  position: absolute;
-  top: 10px;
-  left: 220px;
-  margin: 0;
-  z-index: 21;
-  display: block;
-}
-.app-frame:not(.immersive) .section-intro > div:first-child {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-.app-frame:not(.immersive) .app-shell {
-  padding-top: 8px;
-}
-/* footer 保持在畫面底部：內容不足一屏時貼底；左側讓出清單／地圖切換鈕 */
-.app-frame:not(.immersive) {
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-}
-.app-frame:not(.immersive) .app-shell {
-  flex: 1 0 auto;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-.app-frame:not(.immersive) .footer {
-  margin-top: auto;
-  padding: 16px 0 22px;
-}
-@media (max-width: 1100px) {
-  .app-frame:not(.immersive) .identity-text {
-    display: none;
-  }
-  .app-frame:not(.immersive) .section-intro {
-    left: 110px;
-  }
-}
-@media (max-width: 720px) {
-  .app-frame:not(.immersive) .topbar {
-    height: 56px;
-    padding: 0 16px;
-  }
-  .app-frame:not(.immersive) .section-intro {
-    top: 10px;
-    left: 98px;
-  }
-  .app-frame:not(.immersive) .app-shell {
-    padding: 8px 16px 0;
-  }
-  .app-frame:not(.immersive) .footer {
-    padding: 14px 0 calc(16px + env(safe-area-inset-bottom)) 0;
-  }
-}
-/* 手機清單：四個篩選鈕等寬排一列（不需橫向捲動），圖示省略 */
-
-/* 2026-11-11 校區切換改為頂部列中的「八甲 / 二坪」文字切換：目前校區綠色粗體＋底線，另一個淡色；排在校名後面（不再絕對定位，英文校名較長也不重疊） */
-.topbar-start {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  min-width: 0;
-  pointer-events: auto;
-}
-/* 原本放校區切換的區塊只剩給螢幕閱讀器的標題 */
-.section-intro {
-  position: absolute !important;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  margin: 0 !important;
-}
-@media (max-width: 720px) {
-  .topbar-start {
-    gap: 14px;
-  }
+  .app-frame:not(.immersive) .result-grid{grid-template-columns:minmax(0,1fr)}
+  .college-office-btn{min-height:32px;padding:0 10px}
 }
 
-/* 2026-11-11 清單／地圖切換改為頂部列的圖示鈕（取代左下角文字鈕）；移除原版風格 */
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.lang-short {
-  display: none;
-}
-@media (max-width: 720px) {
-  .header-actions {
-    gap: 6px;
-  }
-  .lang-long {
-    display: none;
-  }
-  .lang-short {
-    display: inline;
-  }
-}
-/* 地圖模式搜尋欄：右側讓出清單／地圖切換＋語言＋主題（約 220px） */
-@media (min-width: 721px) {
-  :is(.immersive, .list-mode) .search-form {
-    left: auto;
-    right: 244px;
-    width: min(520px, calc(100vw - 760px));
-    min-width: 0;
-  }
-}
-@media (min-width: 721px) and (max-width: 1100px) {
-  :is(.immersive, .list-mode) .search-form {
-    left: 236px;
-    right: 244px;
-    width: auto;
-  }
+/* ---------- 6. 現場 QR 碼抵達提示與模擬頁 ---------- */
+.arrival-hint{position:fixed;left:26px;top:124px;z-index:23;width:min(340px,calc(100vw - 52px));padding:14px 16px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 28px #20372a2e}
+.arrival-head{display:flex;align-items:flex-start;gap:10px}
+.arrival-head>div{flex:1;min-width:0}
+.arrival-pin{flex:none;width:14px;height:14px;margin-top:4px;border-radius:50%;background:#c8372d;box-shadow:0 0 0 4px #c8372d33}
+.arrival-eyebrow{margin:0;font-size:11.5px;color:var(--muted)}
+.arrival-hint h2{margin:2px 0 0;font-size:18px;line-height:1.3}
+.arrival-close{flex:none;display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer}
+@media(hover:hover){.arrival-close:hover{background:var(--green-soft);color:var(--text)}}
+.arrival-next{margin:10px 0 0;padding:7px 10px;border-radius:10px;background:var(--green-soft);font-size:13px;color:var(--text)}
+.arrival-nearby{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:12px;color:var(--muted)}
+.arrival-nearby button{display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:0 10px;border:1px solid var(--line);border-radius:15px;background:var(--surface);color:var(--text);font-size:12.5px;cursor:pointer}
+.arrival-nearby button small{color:var(--muted);font-size:10.5px}
+.arrival-view{margin-top:10px;padding:0;border:0;background:none;color:var(--green-text);font-size:13px;font-weight:600;cursor:pointer}
+.arrival-hint.is-collapsed{padding:6px 6px 6px 14px;width:auto;max-width:calc(100vw - 28px);border-radius:22px}
+.arrival-hint.is-collapsed .arrival-head{align-items:center}
+.arrival-hint.is-collapsed .arrival-pin{margin-top:0}
+.arrival-toggle{flex:1;min-width:0;display:flex;align-items:center;gap:6px;min-height:32px;padding:0;border:0;background:none;color:var(--text);font-size:14px;font-weight:700;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arrival-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.arrival-foot .arrival-view{margin-top:0}
+.arrival-collapse{padding:0;border:0;background:none;color:var(--muted);font-size:12.5px;cursor:pointer}
+@media(max-width:720px){
+  .arrival-hint{left:14px;right:14px;top:112px;width:auto;padding:12px 14px}
+  .arrival-hint.is-collapsed{right:auto}
 }
 
-/* 清單模式：頁首、查詢列、頁尾固定在畫面上，只有中間名錄捲動；查詢框與篩選按鈕同高、左右貼齊內容邊界 */
-.app-frame:not(.immersive) {
-  --gutter: max(36px, calc((100vw - 1528px) / 2));
-  height: 100dvh;
-  min-height: 0;
-  overflow: hidden;
-}
-.app-frame:not(.immersive) .topbar {
-  flex: none;
-}
-.app-frame:not(.immersive) .app-shell {
-  flex: 1 1 auto;
-  min-height: 0;
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-}
-.app-frame:not(.immersive) .find-section {
-  flex: none;
-  padding: 12px calc(var(--gutter) + var(--list-scrollbar, 0px)) 12px var(--gutter);
-  border-bottom: 1px solid var(--line);
-}
-.app-frame:not(.immersive) .find-row {
-  flex-wrap: nowrap;
-  gap: 10px;
-}
-.app-frame:not(.immersive) .workspace {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  padding: 0 var(--gutter) 24px;
-  container-type: size;
-}
-.app-frame:not(.immersive) .results-heading {
-  margin-top: 16px;
-}
-.app-frame:not(.immersive) .workspace > .detail-panel {
-  top: 16px;
-  margin-top: 16px;
-  max-height: calc(100cqh - 32px);
-}
-.app-frame:not(.immersive) .footer {
-  flex: none;
-  margin: 0;
-  padding: 10px calc(var(--gutter) + var(--list-scrollbar, 0px)) 10px var(--gutter);
-  background: var(--bg);
-}
-@media (max-width: 720px) {
-  .app-frame:not(.immersive) {
-    --gutter: 16px;
-  }
-  .app-frame:not(.immersive) .find-section {
-    padding: 10px var(--gutter);
-  }
-  .app-frame:not(.immersive) .find-row {
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .app-frame:not(.immersive) .workspace {
-    padding-bottom: 16px;
-  }
-  .app-frame:not(.immersive) .footer {
-    padding: 8px var(--gutter) calc(6px + env(safe-area-inset-bottom));
-    gap: 0 10px;
-  }
-}
-
-/* header 整合：清單模式與地圖模式共用同一套頂部列與查詢框位置（上方 :is(.immersive,.list-mode) .search-* 規則），
-   清單模式只在頂部列下方多一列篩選按鈕 */
-.app-frame.list-mode .topbar {
-  height: 64px;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
-  box-shadow: 0 2px 12px #263c270d;
-  position: relative;
-  z-index: 20;
-}
-.app-frame.list-mode .find-section {
-  padding: 10px calc(var(--gutter) + var(--list-scrollbar, 0px)) 10px var(--gutter);
-}
-.list-mode .find-row {
-  display: flex;
-  justify-content: flex-start;
-}
-@media (max-width: 720px) {
-  .app-frame.list-mode .topbar {
-    height: 108px;
-    align-items: flex-start;
-    padding-top: 10px;
-  }
-  .app-frame.list-mode .find-section {
-    padding: 8px var(--gutter);
-  }
-}
-@media (min-width: 721px) and (max-width: 1000px) {
-  .app-frame.list-mode .topbar {
-    padding: 0 20px;
-  }
-}
-/* 詳情：從清單點系所／教室卡進來時，標示該單位（樓層整列沿用 .floor-match 淡綠底） */
-/* 站牌詳情：表定發車（只呈現公告時刻表，標「表定」與版本） */
-.bus-times {
-  margin: 14px 0 4px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-}
-.bus-times h3 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 8px;
-  font-size: 14px;
-}
-.bus-empty,
-.bus-note,
-.bus-source {
-  margin: 8px 0 0;
-  font-size: 12px;
-  line-height: 1.55;
-  color: var(--muted);
-}
-.bus-full {
-  margin-top: 8px;
-  font-size: 12.5px;
-}
-.bus-notes {
-  margin: 8px 0 0;
-  padding-left: 18px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.55;
-}
-/* 站牌詳情：5815 即時動態（TDX），與表定分開一層 */
-.bus-live {
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px dashed var(--line);
-}
-.bus-live h3 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 8px;
-  font-size: 14px;
-}
-/* 站牌詳情收斂：下一班單行、5815 即時一行一方向；說明與完整時刻表移到「其他資訊」 */
-.bus-live {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin-top: 10px;
-  padding-top: 0;
-  border-top: 0;
-}
-.bus-live ul {
-  flex: 1;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 3px;
-  font-size: 12.5px;
-}
-.bus-live li {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  color: var(--muted);
-}
-.bus-live li strong {
-  font-weight: 600;
-  color: var(--muted);
-}
-.bus-live li strong.is-coming {
-  color: var(--green-text);
-}
-.bus-live-off {
-  font-size: 12.5px;
-  color: var(--muted);
-}
-.bus-more .bus-full {
-  margin: 6px 0;
-}
-.bus-more .place-note strong {
-  color: var(--text);
-  font-weight: 600;
-}
-/* 地圖模式左下聲明與右下縮放鈕貼角一致：桌機距邊 26px、底 20px；手機 14px */
-.immersive .map-credits {
-  left: 26px;
-  bottom: 20px;
-}
-.immersive .illustration-controls,
-.immersive.has-selection .illustration-controls {
-  right: 26px;
-  bottom: 20px;
-}
-@media (max-width: 720px) {
-  .immersive .map-credits {
-    left: 14px;
-    bottom: max(14px, env(safe-area-inset-bottom));
-  }
-  .immersive .illustration-controls {
-    right: 14px;
-    bottom: max(14px, env(safe-area-inset-bottom));
-  }
-  .immersive.has-selection .illustration-controls {
-    right: 14px;
-    bottom: calc(38dvh + 26px);
-  }
-}
-/* 手機站牌詳情：重點是下一班與即時，插畫縮小、抽屜加高，免捲動就看得到 */
-@media (max-width: 720px) {
-  .immersive .detail-panel:has(.bus-times) .place-hero {
-    height: 64px;
-  }
-  .immersive .detail-panel.is-compact:has(.bus-times) {
-    max-height: 56dvh;
-  }
-}
-/* 現場 QR 碼抵達提示：地圖左上，選取地點後讓位給詳情卡 */
-.arrival-hint {
-  position: fixed;
-  left: 26px;
-  top: 80px;
-  z-index: 23;
-  width: min(340px, calc(100vw - 52px));
-}
-.arrival-head {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-}
-.arrival-head > div {
-  flex: 1;
-  min-width: 0;
-}
-.arrival-pin {
-  flex: none;
-  width: 14px;
-  height: 14px;
-  margin-top: 4px;
-  border-radius: 50%;
-  background: #c8372d;
-  box-shadow: 0 0 0 4px #c8372d33;
-}
-.arrival-eyebrow {
-  margin: 0;
-  font-size: 11.5px;
-  color: var(--muted);
-}
-.arrival-hint h2 {
-  margin: 2px 0 0;
-  font-size: 18px;
-  line-height: 1.3;
-}
-.arrival-next {
-  margin: 10px 0 0;
-  padding: 7px 10px;
-  border-radius: 10px;
-  background: var(--green-soft);
-  font-size: 13px;
-  color: var(--text);
-}
-.arrival-nearby {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin-top: 10px;
-  font-size: 12px;
-  color: var(--muted);
-}
-@media (max-width: 720px) {
-  .arrival-hint {
-    left: 14px;
-    right: 14px;
-    top: 116px;
-    width: auto;
-  }
-}
-/* 開發用：現場 QR 牌面模擬頁（?simulate=qr） */
-.qr-sim {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 32px 24px 48px;
-  background: var(--bg);
-  min-height: 100dvh;
-}
-.qr-sim-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 18px;
-  margin-top: 20px;
-}
-.qr-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  text-align: center;
-}
-.qr-card h2 {
-  margin: 0;
-}
-.qr-card img,
-.qr-card-loading {
-  width: 180px;
-  height: 180px;
-  margin: 6px 0;
-}
-.qr-card-cta {
-  margin: 0;
-}
-.arrival-hint.is-collapsed {
-  width: auto;
-  max-width: calc(100vw - 28px);
-}
-.arrival-hint.is-collapsed .arrival-head {
-  align-items: center;
-}
-.arrival-hint.is-collapsed .arrival-pin {
-  margin-top: 0;
-}
-.arrival-foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 10px;
-}
-@media (max-width: 720px) {
-  .arrival-hint.is-collapsed {
-    right: auto;
-  }
-}
+.qr-sim{max-width:1100px;margin:0 auto;padding:32px 24px 48px;background:var(--bg);min-height:100dvh}
+.qr-sim h1{margin:0 0 6px;font-size:24px}
+.qr-sim header p{margin:4px 0;color:var(--muted);font-size:14px}
+.qr-sim-warn{padding:8px 12px;border-radius:10px;background:#fbefd9;color:#7a5410!important}
+.qr-sim-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-top:20px}
+.qr-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 16px;border-radius:16px;background:#fff;border:2px solid #3f715b;text-align:center}
+.qr-card-eyebrow{margin:0;font-size:11px;color:#506759;letter-spacing:.5px}
+.qr-card h2{margin:0;font-size:18px;color:#20372a}
+.qr-card img,.qr-card-loading{width:180px;height:180px;margin:6px 0}
+.qr-card-loading{background:#eef2ea;border-radius:8px}
+.qr-card-cta{margin:0;font-size:13px;font-weight:600;color:#3f715b}
+.qr-card code{font-size:11px;color:#8a9a90}
+.qr-card-sim{margin-top:4px;font-size:13px;font-weight:600;color:#2f5f9e}

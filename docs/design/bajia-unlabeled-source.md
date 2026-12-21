@@ -9,11 +9,12 @@
 
 ## 網站用圖（2026-11-11）
 
-- 網站載入 `app/public/assets/bajia-unlabeled.webp`（Pillow WebP，quality 88，method 6，約 196 KB），由母檔 `docs/design/bajia-unlabeled.png`（約 2.2 MB）轉出；PNG 是母檔，不可刪，也不放進 `app/public` 以免打包進網站。
+- 原始母檔 `app/public/assets/bajia-unlabeled.png`（1106×1422，約 2.2 MB）與原版 `bajia-unlabeled.webp` 保留於同目錄，不可刪。
 - `app/index.html` 以 `<link rel="preload">` 讓插畫與名錄資料同時下載；插畫載入前顯示骨架，載入後才顯示標籤。
-- 重新轉檔時保持同尺寸（1106×1422），否則 `data/illustration.json` 的比例座標仍可用，但 `width`/`height` 要同步更新。
 
-## 可視範圍（2026-11-11）
+## 擴邊出血驗證版（2026-12-04）
 
-- 插畫底部約 y≥1285 為紙張白邊。`data/illustration.json` 以 `bounds: [0, 0, 1106, 1365]` 標出可視範圍；取景、捲動界線與「看全圖」都以它為準，四邊羽化（底部 70px，其餘 18px）淡入延伸背景。
-- 下緣取 1365 而非 1285，是因為南大門地標在 y≈1333。重新轉檔或換圖時要重新量測白邊並更新 `bounds`。
+- 為驗證「不疊模糊延伸底圖與四邊羽化遮罩」的邊界寬容度，將原圖 `1106×1422` 置中於 `2600×2600` 畫布（偏移 `+747, +589`），以 AI 外繪四周丘陵林地、連外道路與填補底部／左下紙張白邊後，再將原始無損 `bajia-unlabeled.png` 透過有機羽化遮罩原尺寸合成回中心，確保所有既有建物像素零變形、零位移。
+- 產出 `app/public/assets/bajia-bleed.webp`（2600×2600，WebP quality 86 / method 6，約 325 KB）；最外 56px 柔和過渡至 `#e6ede0`，與 `.illustration-stage` 背景無縫銜接，即便 21:9 以上超寬螢幕也不會出現切邊。
+- `data/illustration.json` 以 `bounds: [747, 589, 1853, 1954]` 標出核心校區取景範圍，42 個熱區與 4 個地標座標以線性公式 `(x * 1106 + 747) / 2600`、`(y * 1422 + 589) / 2600` 精確換算；`IllustratedMapView` 移除 `.illustration-backdrop` 與雙層 SVG `<mask>`。
+

@@ -1,328 +1,408 @@
 {
   "schemaVersion": 1,
   "status": "concept",
-  "image": "assets/bajia-unlabeled.webp",
-  "width": 1106,
-  "height": 1422,
+  "image": "assets/bajia-bleed.webp",
+  "width": 2600,
+  "height": 2600,
   "bounds": [
-    0,
-    0,
-    1106,
-    1365
+    747,
+    589,
+    1853,
+    1954
   ],
-  "boundsNote": "可視範圍 [左, 上, 右, 下]（像素）：插畫底部約 y≥1285 為紙張白邊，取景與縮小看全圖都以此為界，底部再羽化淡入背景；南大門地標在 y≈1333，因此不裁到 1285。",
-  "note": "使用者提供的八甲校區插畫，經 AI 去除標註及局部補繪。熱區為插畫草稿位置，不供導航；2026-11-10 補齊其餘 15 棟，西側與宿舍依原型配置對照，東北建築群為推測。",
+  "boundsNote": "核心校區取景範圍 [左, 上, 右, 下]（像素）：原 1106×1422 校區置中於 2600×2600 含自然地景出血底圖（偏移 +747, +589）；桌機寬屏與手機直屏「看全圖」及靠邊選取置中皆落在實繪出血區內，不需疊加模糊延伸底圖。",
+  "note": "使用者提供的八甲校區插畫，經 AI 去除標註並外繪四周山林道路出血（原圖核心區原尺寸合成保留）。熱區為插畫草稿位置，不供導航；2026-11-10 補齊其餘 15 棟，西側與宿舍依原型配置對照，東北建築群為推測。",
   "provenance": {
     "promptFile": "docs/design/bajia-unlabeled-source.md"
   },
   "anchors": [
     {
       "ref": "BJ-L1",
-      "x": 0.4757,
-      "y": 0.59,
+      "x": 0.4932,
+      "y": 0.5559,
       "status": "draft",
       "source": "illustration-layout"
     },
     {
       "ref": "BJ-I1",
-      "x": 0.5358,
-      "y": 0.5403,
+      "x": 0.5152,
+      "y": 0.5176,
       "status": "draft",
       "source": "illustration-layout"
     },
     {
       "ref": "BJ-A1",
-      "x": 0.5332,
-      "y": 0.3039,
+      "x": 0.4972,
+      "y": 0.3861,
       "status": "draft",
       "source": "illustration-layout"
     },
     {
       "ref": "BJ-A2",
-      "x": 0.7137,
-      "y": 0.4086,
+      "x": 0.5971,
+      "y": 0.4513,
       "status": "draft",
       "source": "illustration-layout"
     },
     {
       "ref": "BJ-M6",
-      "x": 0.322,
-      "y": 0.8923,
+      "x": 0.4083,
+      "y": 0.7093,
       "status": "draft",
       "source": "illustration-layout"
     },
     {
       "ref": "BJ-B1",
-      "x": 0.113,
-      "y": 0.6712,
+      "x": 0.3354,
+      "y": 0.5909,
       "status": "draft",
       "source": "illustration-layout"
     },
     {
       "ref": "BJ-B2",
-      "x": 0.2567,
-      "y": 0.5363,
+      "x": 0.4036,
+      "y": 0.5146,
       "status": "draft",
       "source": "illustration-layout"
     },
     {
       "ref": "BJ-B3",
-      "x": 0.3621,
-      "y": 0.5518,
+      "x": 0.4386,
+      "y": 0.5349,
       "status": "draft",
       "source": "illustration-layout"
     },
     {
       "ref": "BJ-B4",
-      "x": 0.4172,
-      "y": 0.4935,
+      "x": 0.4648,
+      "y": 0.4937,
       "status": "draft",
       "source": "illustration-layout"
     },
     {
       "ref": "BJ-M10",
-      "x": 0.2577,
-      "y": 0.7985,
+      "x": 0.3973,
+      "y": 0.6584,
       "status": "draft",
       "source": "illustration-layout"
     },
     {
       "ref": "BJ-M11",
-      "x": 0.2863,
-      "y": 0.7485,
+      "x": 0.3981,
+      "y": 0.6297,
       "status": "draft",
       "source": "illustration-layout"
     },
     {
       "ref": "BJ-G1",
-      "x": 0.6444,
-      "y": 0.2078,
+      "x": 0.5614,
+      "y": 0.3402,
       "status": "draft",
       "source": "illustration-layout",
       "note": "東北建築群在插畫中畫成相連的一組，棟別對應依原型配置推測，待確認"
     },
     {
       "ref": "BJ-G2",
-      "x": 0.6054,
-      "y": 0.181,
+      "x": 0.5457,
+      "y": 0.3233,
       "status": "draft",
       "source": "illustration-layout",
       "note": "東北建築群在插畫中畫成相連的一組，棟別對應依原型配置推測，待確認"
     },
     {
       "ref": "BJ-G3",
-      "x": 0.6806,
-      "y": 0.1408,
+      "x": 0.5759,
+      "y": 0.3013,
       "status": "draft",
       "source": "illustration-layout",
       "note": "東北建築群在插畫中畫成相連的一組，棟別對應依原型配置推測，待確認"
     },
     {
       "ref": "BJ-E1",
-      "x": 0.8307,
-      "y": 0.1409,
+      "x": 0.6376,
+      "y": 0.2996,
       "status": "draft",
       "source": "illustration-layout",
       "note": "東北建築群在插畫中畫成相連的一組，棟別對應依原型配置推測，待確認"
     },
     {
       "ref": "BJ-E2",
-      "x": 0.7966,
-      "y": 0.1051,
+      "x": 0.6262,
+      "y": 0.2805,
       "status": "draft",
       "source": "illustration-layout",
       "note": "東北建築群在插畫中畫成相連的一組，棟別對應依原型配置推測，待確認"
     },
     {
       "ref": "BJ-E3",
-      "x": 0.7565,
-      "y": 0.0666,
+      "x": 0.6091,
+      "y": 0.2652,
       "status": "draft",
       "source": "illustration-layout",
       "note": "東北建築群在插畫中畫成相連的一組，棟別對應依原型配置推測，待確認"
     },
     {
       "ref": "BJ-D1",
-      "x": 0.7974,
-      "y": 0.224,
+      "x": 0.6278,
+      "y": 0.3481,
       "status": "draft",
       "source": "illustration-layout",
       "note": "東北建築群在插畫中畫成相連的一組，棟別對應依原型配置推測，待確認"
     },
     {
       "ref": "BJ-D2",
-      "x": 0.7958,
-      "y": 0.1848,
+      "x": 0.6289,
+      "y": 0.3276,
       "status": "draft",
       "source": "illustration-layout",
       "note": "東北建築群在插畫中畫成相連的一組，棟別對應依原型配置推測，待確認"
     },
     {
       "ref": "BJ-Q1",
-      "x": 0.7485,
-      "y": 0.2836,
+      "x": 0.6079,
+      "y": 0.3728,
       "status": "draft",
       "source": "illustration-layout",
       "note": "東北建築群在插畫中畫成相連的一組，棟別對應依原型配置推測，待確認"
     },
     {
       "ref": "BJ-STORE-1",
-      "x": 0.609,
-      "y": 0.3494,
+      "x": 0.5406,
+      "y": 0.4172,
       "status": "draft",
       "source": "illustration-layout"
     },
     {
       "ref": "BJ-BOOK-1",
-      "x": 0.7215,
-      "y": 0.1793,
+      "x": 0.592,
+      "y": 0.3268,
       "status": "draft",
       "source": "illustration-layout"
     },
     {
       "ref": "BJ-DINE-YT",
-      "x": 0.3457,
-      "y": 0.8407,
+      "x": 0.4357,
+      "y": 0.6867,
       "status": "draft",
       "source": "illustration-layout"
     },
     {
       "ref": "BJ-DINE-JG",
-      "x": 0.7261,
-      "y": 0.5317,
+      "x": 0.5962,
+      "y": 0.5173,
       "status": "draft",
       "source": "illustration-layout"
     },
     {
       "ref": "BJ-DINE-LT",
-      "x": 0.702,
-      "y": 0.1958,
+      "x": 0.5855,
+      "y": 0.3327,
       "status": "draft",
       "source": "illustration-layout"
     },
     {
       "ref": "BJ-BUS-1",
-      "x": 0.3889,
-      "y": 0.6772,
+      "x": 0.4562,
+      "y": 0.5934,
       "status": "draft",
       "source": "illustration-layout"
     },
     {
       "ref": "BJ-BUS-2",
-      "x": 0.4851,
-      "y": 0.5535,
+      "x": 0.495,
+      "y": 0.5253,
       "status": "draft",
       "source": "illustration-layout"
     },
     {
       "ref": "BJ-BUS-3",
-      "x": 0.6444,
-      "y": 0.3722,
+      "x": 0.5623,
+      "y": 0.4261,
       "status": "draft",
       "source": "illustration-layout"
     },
     {
       "ref": "BJ-HEALTH-1",
-      "x": 0.4661,
-      "y": 0.3184,
+      "x": 0.4887,
+      "y": 0.41,
       "status": "draft",
       "source": "illustration-layout",
       "note": "依健康中心官網「理工學院一館西側三樓」放在插畫 A1 西側翼（插畫左側為西，與超商在東側一致）；房號未核"
     },
     {
       "ref": "BJ-NURSE-1",
-      "x": 0.5273,
-      "y": 0.2759,
+      "x": 0.516,
+      "y": 0.3708,
       "status": "draft",
       "source": "illustration-layout"
     },
     {
       "ref": "BJ-ATM-A1c",
-      "x": 0.5865,
-      "y": 0.3358,
+      "x": 0.5452,
+      "y": 0.4102,
       "status": "draft",
       "source": "illustration-layout"
     },
     {
       "ref": "BJ-ATM-A1-CHB",
-      "x": 0.578,
-      "y": 0.3545,
+      "x": 0.5336,
+      "y": 0.4279,
       "status": "draft",
       "source": "illustration-layout"
     },
     {
       "ref": "BJ-ATM-L1",
-      "x": 0.4845,
-      "y": 0.6176,
+      "x": 0.4992,
+      "y": 0.5409,
       "status": "draft",
       "source": "illustration-layout",
       "note": "依校方公告「圖書館 3F 入口處」放在插畫所繪圖書館正門前；實際入口方位待現場核對"
     },
     {
       "ref": "BJ-AED-2",
-      "x": 0.2376,
-      "y": 0.7598,
+      "x": 0.3884,
+      "y": 0.6444,
       "status": "draft",
       "source": "illustration-layout"
     },
     {
       "ref": "BJ-AED-1",
-      "x": 0.8465,
-      "y": 0.4009,
+      "x": 0.6483,
+      "y": 0.4436,
       "status": "draft",
       "source": "illustration-layout"
     },
     {
       "ref": "BJ-ATM-YT",
-      "x": 0.3408,
-      "y": 0.8587,
+      "x": 0.4345,
+      "y": 0.6975,
       "status": "draft",
       "source": "illustration-layout"
     },
     {
       "ref": "BJ-BUS-6",
-      "x": 0.311,
-      "y": 0.7152,
+      "x": 0.4254,
+      "y": 0.6265,
       "status": "draft",
       "source": "illustration-layout"
     },
     {
       "ref": "BJ-BUS-4",
-      "x": 0.596,
-      "y": 0.371,
+      "x": 0.5448,
+      "y": 0.4276,
       "status": "draft",
       "source": "illustration-layout"
     },
     {
       "ref": "BJ-BUS-5",
-      "x": 0.4307,
-      "y": 0.5531,
+      "x": 0.4732,
+      "y": 0.5259,
       "status": "draft",
       "source": "illustration-layout"
     },
     {
       "ref": "BJ-PARK-1",
-      "x": 0.6414,
-      "y": 0.466,
+      "x": 0.5614,
+      "y": 0.4838,
       "status": "draft",
       "source": "illustration-layout",
-      "note": "插畫在理工二館中庭畫有停車格，位置待確認"
+      "note": "理工二館與資訊處間專屬停車場（B區），依 OSM way/501394405 投影對位，草稿位置可於後台微調"
     },
     {
       "ref": "BJ-PARK-2",
-      "x": 0.8722,
-      "y": 0.1148,
+      "x": 0.6223,
+      "y": 0.4905,
       "status": "draft",
       "source": "illustration-layout",
-      "note": "插畫在人文社會學院東側道路旁畫有停車格，位置待確認"
+      "note": "北大門・景觀餐廳旁機車停車場（太陽能光電棚），依 OSM way/1557521232 投影對位，草稿位置可於後台微調"
     },
     {
       "ref": "BJ-PARK-3",
-      "x": 0.7865,
-      "y": 0.7461,
+      "x": 0.6219,
+      "y": 0.6346,
       "status": "draft",
       "source": "illustration-layout",
-      "note": "插畫在體育館西側畫有一片空地，推測為停車場，位置待確認"
+      "note": "風雨球場西側機車停車場，依校方公告與插畫空地對位，草稿位置可於後台微調"
+    },
+    {
+      "ref": "BJ-PARK-4",
+      "x": 0.4881,
+      "y": 0.4349,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "理工一館與電資學院間專屬停車場（A區），依 OSM way/501394407 投影對位，草稿位置可於後台微調"
+    },
+    {
+      "ref": "BJ-PARK-5",
+      "x": 0.5149,
+      "y": 0.3251,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "共同教學會館（G2）後方機車停車場，依 OSM way/1557521233 投影對位，草稿位置可於後台微調"
+    },
+    {
+      "ref": "BJ-PARK-6",
+      "x": 0.4625,
+      "y": 0.6973,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "第六宿舍・圓廳旁停車場，依 OSM way/1557521231 與 way/1557521229 投影對位，草稿位置可於後台微調"
+    },
+    {
+      "ref": "BJ-PARK-7",
+      "x": 0.382,
+      "y": 0.67,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "第十・第十一宿舍西側停車場，依 OSM way/1557521230 投影對位，草稿位置可於後台微調"
+    },
+    {
+      "ref": "BJ-SPORT-TRACK",
+      "x": 0.6684,
+      "y": 0.5458,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "插畫東側標準 400 公尺田徑場位置，草稿對位待現場校正"
+    },
+    {
+      "ref": "BJ-SPORT-COURT",
+      "x": 0.6753,
+      "y": 0.6329,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "插畫東南側大學池旁有頂棚風雨球場位置，草稿對位待現場校正"
+    },
+    {
+      "ref": "BJ-BIKE-1",
+      "x": 0.4345,
+      "y": 0.6526,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "聯合大學八甲圓環站（YouBike 2.0），鄰近八甲圓環，草稿位置待現場校正"
+    },
+    {
+      "ref": "BJ-BIKE-2",
+      "x": 0.5534,
+      "y": 0.4139,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "聯合大學理工一館及二館站（YouBike 2.0），理工一、二館間，草稿位置待現場校正"
+    },
+    {
+      "ref": "BJ-BIKE-3",
+      "x": 0.6089,
+      "y": 0.3139,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "聯合大學華語文中心站（YouBike 2.0），人文與社會學院／客家研究學院旁，草稿位置待現場校正"
+    },
+    {
+      "ref": "BJ-BIKE-4",
+      "x": 0.602,
+      "y": 0.5054,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "聯合大學八甲景觀餐廳站（YouBike 2.0），八甲景觀餐廳旁，草稿位置待現場校正"
     }
   ],
   "landmarks": [
@@ -331,8 +411,8 @@
       "name": "北大門",
       "nameEn": "Northern School Gate",
       "kind": "gate",
-      "x": 0.854,
-      "y": 0.4342,
+      "x": 0.6506,
+      "y": 0.464,
       "status": "draft",
       "source": "illustration-layout",
       "note": "總務處八甲校區平面圖（約105學年）標北大門接聯大路、在理工二館旁；插畫中對應東側拱門。聯絡頁與校務會議文件稱「北門」。位置待校正。",
@@ -344,9 +424,10 @@
     {
       "id": "middle-gate",
       "name": "中門",
+      "nameEn": "Middle Gate",
       "kind": "gate",
-      "x": 0.7028,
-      "y": 0.6691,
+      "x": 0.5863,
+      "y": 0.5925,
       "status": "draft",
       "source": "illustration-layout",
       "note": "平面圖標中門在大學池東北角、田徑場西側；插畫中對應池畔小警衛亭。位置待校正。",
@@ -358,9 +439,10 @@
     {
       "id": "south-gate",
       "name": "南大門",
+      "nameEn": "Southern School Gate",
       "kind": "gate",
-      "x": 0.4221,
-      "y": 0.9371,
+      "x": 0.4669,
+      "y": 0.7391,
       "status": "draft",
       "source": "illustration-layout",
       "note": "平面圖標南大門在校區最南端、第五男生宿舍與圓廳附近；插畫中對應南側小警衛亭。平面圖早於第六宿舍啟用，現況待核。位置待校正。",
@@ -371,15 +453,61 @@
     {
       "id": "roundabout",
       "name": "圓環",
+      "nameEn": "Bajia Roundabout",
       "kind": "roundabout",
-      "x": 0.3503,
-      "y": 0.7235,
+      "x": 0.4363,
+      "y": 0.6222,
       "status": "draft",
       "source": "illustration-layout",
       "note": "平面圖在電資學院 B1、圖書館與大學池之間有一個未命名的圓形路口，插畫中對應雕塑圓環。校園班車時刻表以「八甲圓環站」為發車基準，但未說明站位；推定在此，待確認。",
       "evidence": [
         "https://ga.nuu.edu.tw/var/file/5/1005/img/226/497871897.pdf",
         "https://ppm.nuu.edu.tw/p/405-1045-72474,c7378.php"
+      ]
+    },
+    {
+      "id": "university-lake",
+      "name": "大學池（八甲湖）",
+      "nameEn": "University Lake",
+      "kind": "water",
+      "x": 0.5353,
+      "y": 0.6451,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "八甲校區南側中央景觀池（總務處平面圖標大學池，校方活動常稱八甲湖），鄰近中門與景觀餐廳。位置待校正。",
+      "evidence": [
+        "https://ga.nuu.edu.tw/var/file/5/1005/img/226/497871897.pdf",
+        "https://www.nuu.edu.tw/p/412-1000-403.php?Lang=zh-tw"
+      ]
+    },
+    {
+      "id": "lianda-road-east",
+      "name": "聯大路（往二坪山・市區）",
+      "nameEn": "Lianda Rd. (to Erping)",
+      "kind": "road",
+      "x": 0.735,
+      "y": 0.5,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "聯大路為串連八甲校區與二坪山校區及苗栗市區之主要聯外幹道，於北大門東側銜接校區。位置待校正。",
+      "evidence": [
+        "https://www.nuu.edu.tw/p/412-1000-3769.php?Lang=zh-tw",
+        "https://ga.nuu.edu.tw/var/file/5/1005/img/226/497871897.pdf"
+      ]
+    },
+    {
+      "id": "lianda-road-south",
+      "name": "聯大路（南側聯絡道）",
+      "nameEn": "Lianda Rd. (South)",
+      "kind": "road",
+      "x": 0.578,
+      "y": 0.728,
+      "status": "draft",
+      "source": "illustration-layout",
+      "note": "聯大路南段沿校區東南側延伸，銜接中門與南大門周邊聯外道路。位置待校正。",
+      "evidence": [
+        "https://www.nuu.edu.tw/p/412-1000-3769.php?Lang=zh-tw",
+        "https://ga.nuu.edu.tw/var/file/5/1005/img/226/497871897.pdf"
       ]
     }
   ]

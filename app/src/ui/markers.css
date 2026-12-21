@@ -1,224 +1,213 @@
-/* 插畫標記（建築氣泡、地標、設施圖示）：由 MapMarkers 載入，前台地圖與工作台共用同一份樣式。 */
-.illustration-anchor .anchor-bubble {
-  overflow: visible;
-  text-align: center;
-  pointer-events: none;
+/* 插畫標記（建築氣泡、地標、設施圖示）：靜止態改用輕量高對比描邊取代數十個 SVG 模糊陰影，縮放與平移更順滑不掉幀。 */
+.illustration-anchor .anchor-pill { fill: #fffef9; stroke: rgba(42, 72, 56, .24); stroke-width: 1.5; }
+.illustration-anchor .anchor-text { fill: #355341; font-weight: 700; pointer-events: none; }
+.illustration-anchor .anchor-unit-icon { color: #527462; opacity: .92; pointer-events: none; }
+@media (hover: hover) {
+  .illustration-anchor:hover:not(.is-selected) .anchor-pill { stroke: #3f715b99; stroke-width: 2; filter: drop-shadow(0 3px 8px rgba(32, 55, 42, .24)); }
+  .illustration-anchor:hover:not(.is-selected) .anchor-text { fill: #3f715b; }
 }
-.illustration-anchor:focus-visible {
-  outline: none;
+.illustration-anchor.is-hovered:not(.is-selected) .anchor-pill { stroke: #3f715b99; stroke-width: 2; filter: drop-shadow(0 3px 8px rgba(32, 55, 42, .24)); }
+.illustration-anchor.is-hovered:not(.is-selected) .anchor-text { fill: #3f715b; }
+.illustration-anchor:is(.is-selected, :focus-visible) .anchor-pill { fill: #3f715b; stroke: rgba(255, 254, 249, .96); stroke-width: 2; filter: drop-shadow(0 3px 10px rgba(32, 55, 42, .34)); }
+.illustration-anchor:is(.is-selected, :focus-visible) .anchor-text { fill: #fff; }
+.illustration-anchor:is(.is-selected, :focus-visible) .anchor-unit-icon { color: #fff; opacity: 1; }
+.illustration-anchor:focus-visible { outline: none; }
+
+/* 建築代碼角標：平常隱藏，滑過、聚焦、選取或放大時顯示 */
+.illustration-anchor .anchor-badge { transition: opacity .15s ease; pointer-events: none; }
+.illustration-anchor .anchor-badge-bg { fill: #eef3ea; stroke: #c9d6c6; stroke-width: 1; }
+.illustration-anchor .anchor-badge-text { fill: #4d6b58; font-weight: 700; letter-spacing: .02em; }
+.illustration-anchor:is(.is-selected, :focus-visible) .anchor-badge-bg { fill: #fff; stroke: #3f715b; stroke-width: 1.2; }
+.illustration-anchor:is(.is-selected, :focus-visible) .anchor-badge-text { fill: #3f715b; }
+.illustration-anchor.codes-quiet:not(.is-selected):not(.is-hovered):not(:focus-visible) .anchor-badge { opacity: 0; }
+@media (hover: hover) {
+  .illustration-anchor.codes-quiet:hover .anchor-badge { opacity: 1; }
 }
-.illustration-landmark .landmark-bubble {
-  overflow: visible;
-  text-align: center;
-  pointer-events: none;
+
+/* 地標氣泡與精簡圓點 */
+.illustration-landmark .landmark-pill { fill: #2f4a3ce6; stroke: rgba(255, 254, 249, .9); stroke-width: 1.5; }
+.illustration-landmark .landmark-text { fill: #fff; font-weight: 600; letter-spacing: .02em; pointer-events: none; }
+.illustration-landmark .landmark-mark { fill: #f2c46d; }
+.illustration-landmark .landmark-mark.is-ring { fill: none; stroke: #f2c46d; stroke-width: 1.8; }
+.illustration-landmark .landmark-leader { stroke: #2f4a3c; stroke-width: 1.4; stroke-opacity: .5; pointer-events: none; }
+.illustration-landmark .landmark-origin { fill: #f2c46d; stroke: #2f4a3c; stroke-width: 1.3; pointer-events: none; }
+.illustration-landmark.is-compact .landmark-dot { fill: #2f4a3ceb; stroke: rgba(255, 254, 249, .92); stroke-width: 1.6; }
+.illustration-landmark.is-compact .landmark-dot-mark { fill: #f2c46d; }
+.illustration-landmark.is-compact .landmark-dot-ring { fill: none; stroke: #f2c46d; stroke-width: 1.6; }
+.illustration-landmark.is-road .landmark-pill,
+.illustration-landmark.is-road.is-compact .landmark-dot { fill: #465864e6; }
+.illustration-landmark.is-road .landmark-mark,
+.illustration-landmark.is-road.is-compact .landmark-dot-mark { fill: #cfe0ec; }
+.illustration-landmark.is-water .landmark-pill,
+.illustration-landmark.is-water.is-compact .landmark-dot { fill: #2b5d74e6; }
+.illustration-landmark.is-water .landmark-mark,
+.illustration-landmark.is-water.is-compact .landmark-dot-mark { fill: #9ad8f4; }
+.illustration-landmark.is-sport .landmark-mark,
+.illustration-landmark.is-sport.is-compact .landmark-dot-mark { fill: #f4a472; }
+.illustration-landmark.is-interactive { cursor: pointer; }
+.illustration-landmark.is-interactive:focus-visible { outline: none; }
+.illustration-landmark.is-interactive:focus-visible .landmark-dot { stroke: #1d6fd8; stroke-width: 2.5; }
+.illustration-landmark.is-interactive:focus-visible .landmark-pill { stroke: #1d6fd8; stroke-width: 2.5; }
+.illustration-landmark.is-interactive.is-hovered .landmark-dot { fill: #3f715b; stroke: #fff; stroke-width: 2; }
+@media (hover: hover) {
+  .illustration-landmark.is-interactive:hover .landmark-dot { fill: #3f715b; stroke: #fff; stroke-width: 2; }
 }
-.facility-icon {
-  cursor: pointer;
-}
-.facility-icon .facility-dot {
-  fill: #fffef9;
-  stroke: #20372a33;
-  stroke-width: 1;
-  filter: drop-shadow(0 1px 2px #20372a55);
-}
-.facility-icon .facility-glyph {
-  color: #3f715b;
-}
-.facility-icon.is-aed .facility-glyph {
-  color: #c8372d;
-}
-.facility-icon.is-health .facility-glyph {
-  color: #c8372d;
-}
+.illustration-landmark.is-interactive.is-open .landmark-pill { fill: #243e31; stroke: rgba(255, 254, 249, .95); stroke-width: 2; filter: drop-shadow(0 3px 10px rgba(32, 55, 42, .34)); }
+
+/* 設施圖示 */
+.facility-icon { cursor: pointer; }
+.facility-icon .facility-dot { fill: #fffef9; stroke: rgba(42, 72, 56, .28); stroke-width: 1.6; }
+.facility-icon .facility-glyph { color: #3f715b; }
+.facility-icon.is-aed .facility-glyph,
+.facility-icon.is-health .facility-glyph { color: #c8372d; }
 .facility-icon.is-store .facility-glyph,
-.facility-icon.is-dining .facility-glyph {
-  color: #b26a12;
-}
-.facility-icon .facility-count {
-  fill: #3f715b;
-  stroke: #fff;
-  stroke-width: 1.5;
-}
-.facility-icon .facility-count-text {
-  fill: #fff;
-  font-weight: 800;
-}
+.facility-icon.is-dining .facility-glyph { color: #b26a12; }
+.facility-icon.is-bus .facility-glyph,
+.facility-icon.is-parking .facility-glyph { color: #2f5f9e; }
+.facility-icon.is-bike .facility-dot { fill: #fff8e1; stroke: rgba(154, 91, 0, .42); }
+.facility-icon.is-bike .facility-glyph { color: #9a5b00; }
+.facility-icon.is-cafe .facility-glyph { color: #7a4a2a; }
+.facility-icon.is-sport .facility-glyph { color: #c45d2c; }
+.facility-icon.is-mail .facility-glyph { color: #2b7a4b; }
+.facility-icon .facility-count { fill: #3f715b; stroke: #fff; stroke-width: 1.5; }
+.facility-icon .facility-count-text { fill: #fff; font-weight: 800; }
 @media (hover: hover) {
-  .facility-icon:hover .facility-dot {
-    stroke: #3f715b;
-    stroke-width: 2;
-  }
+  .facility-icon:hover .facility-dot { stroke: #3f715b; stroke-width: 2; }
 }
-.facility-icon:focus-visible {
-  outline: none;
-}
+.facility-icon:focus-visible { outline: none; }
 .facility-icon:focus-visible .facility-dot,
-.facility-icon:focus-visible .facility-pill {
-  stroke: #1d6fd8;
-  stroke-width: 3;
-}
-.facility-icon.is-open .facility-pill {
-  fill: #3f715b;
-  filter: drop-shadow(0 1px 4px #20372a66);
-}
-.facility-icon.is-open .facility-glyph {
-  color: #fff;
-}
-.facility-icon.is-open .facility-text {
-  fill: #fff;
-  font-weight: 700;
-}
-.facility-icon.is-bus .facility-glyph {
-  color: #2f5f9e;
-}
-.facility-icon.is-cafe .facility-glyph {
-  color: #7a4a2a;
-}
-/* 工作台：拖曳中的標記、前台會因重疊而隱藏的標記 */
-.is-editing .anchor-bubble span {
-  outline: 3px solid #e0a32e;
-  outline-offset: 1px;
-}
-.facility-icon.is-editing .facility-dot {
-  stroke: #e0a32e;
-  stroke-width: 3;
-}
-.is-hidden-preview {
-  opacity: 0.4;
-}
-[data-key] {
-  cursor: grab;
-}
-/* 合併氣泡展開後的代碼小標籤 */
-/* 多行系所名與代碼角標：代碼是輔助資訊，小而淡，放在氣泡右上角 */
-.illustration-anchor .anchor-line {
-  display: block;
-}
-.illustration-anchor .anchor-badge {
-  position: absolute;
-  top: -8px;
-  right: -9px;
-  min-width: 18px;
-  padding: 0 5px;
-  border-radius: 8px;
-  background: #eef3ea;
-  color: #4d6b58;
-  border: 1px solid #c9d6c6;
-  font-size: 10px;
-  line-height: 14px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-.illustration-anchor:is(.is-selected, :focus-visible) .anchor-badge {
-  background: #fff;
-  color: #3f715b;
-  border-color: #3f715b;
-}
-/* 內層的每一行不是獨立氣泡：取消外框樣式（需高於 .anchor-bubble span 的各狀態規則） */
-.illustration-anchor .anchor-bubble span.anchor-line,
-.illustration-anchor:is(:hover, .is-selected, :focus-visible) .anchor-bubble span.anchor-line {
-  display: block;
-  background: none;
-  padding: 0;
-  margin: 0;
-  box-shadow: none;
-  border-radius: 0;
-  color: inherit;
-}
-/* 多行氣泡（如 D2 系＋所）：精簡字級與行距，圓角略小 */
-.illustration-anchor .anchor-bubble span.anchor-line {
-  font-size: inherit;
-  line-height: inherit;
-  font-weight: inherit;
-}
+.facility-icon:focus-visible .facility-pill { stroke: #1d6fd8; stroke-width: 3; }
+.facility-icon.is-open .facility-pill { fill: #3f715b; stroke: rgba(255, 254, 249, .95); stroke-width: 1.8; filter: drop-shadow(0 2px 6px rgba(32, 55, 42, .34)); }
+.facility-icon.is-open .facility-glyph { color: #fff; }
+.facility-icon.is-open .facility-text { fill: #fff; font-weight: 700; }
+.facility-icon.is-minor-compact { opacity: .92; }
+.facility-icon.is-hovered .facility-dot { stroke: #3f715b; stroke-width: 2; filter: drop-shadow(0 3px 8px rgba(32, 55, 42, .32)); }
+.facility-icon.is-minor-compact.is-hovered { opacity: 1; }
 /* 可上車的站牌（有表定發車）藍底強調；只能下車的站牌維持白底 */
-.facility-icon.is-bus.is-boarding .facility-dot {
-  fill: #2f5f9e;
-  stroke: #fff;
-  stroke-width: 1.5;
-}
-.facility-icon.is-bus.is-boarding .facility-glyph {
-  color: #fff;
-}
+.facility-icon.is-bus.is-boarding .facility-dot { fill: #2f5f9e; stroke: #fff; stroke-width: 1.5; }
+.facility-icon.is-bus.is-boarding .facility-glyph { color: #fff; }
 @media (hover: hover) {
-  .facility-icon.is-bus.is-boarding:hover .facility-dot {
-    stroke: #fff;
-    stroke-width: 2.5;
-  }
+  .facility-icon.is-bus.is-boarding:hover .facility-dot { stroke: #fff; stroke-width: 2.5; }
 }
-/* 停車場（位置為插畫示意）：藍色 P */
-.facility-icon.is-parking .facility-glyph {
-  color: #2f5f9e;
-}
+
+/* 工作台：拖曳中的標記、前台會因重疊而隱藏的標記 */
+.is-editing .anchor-pill,
+.is-editing .landmark-pill { stroke: #e0a32e; stroke-width: 3; }
+.facility-icon.is-editing .facility-dot { stroke: #e0a32e; stroke-width: 3; }
+.markers-root.is-workbench :is(.illustration-anchor, .illustration-landmark, .facility-icon):focus { outline: none; }
+.is-hidden-preview { opacity: .4; }
+[data-key] { cursor: grab; }
+
 /* 現場 QR 碼的「你在這裡」：脈動圈＋標籤，不擋點選 */
-.here-marker .here-ring {
-  fill: none;
-  stroke: #c8372d;
-  stroke-width: 3;
+.here-marker .here-ring { fill: none; stroke: #c8372d; stroke-width: 3; }
+.here-marker .here-pulse { fill: #c8372d33; transform-origin: 0 0; animation: here-pulse 1.8s ease-out infinite; }
+@keyframes here-pulse { 0% { transform: scale(.7); opacity: .9; } 100% { transform: scale(1.9); opacity: 0; } }
+.here-marker .here-label-bg { fill: #c8372d; filter: drop-shadow(0 2px 6px rgba(32, 55, 42, .3)); }
+.here-marker .here-label-text { fill: #fff; font-weight: 700; }
+@media(prefers-reduced-motion:reduce) { .here-marker .here-pulse { animation: none; opacity: .5; } }
+
+/* 移位的氣泡與地標：短線與小圓點連回建築原點，淡入淡出銜接位移 */
+.illustration-anchor .anchor-leader { stroke: #355341; stroke-width: 1.5; stroke-opacity: .55; pointer-events: none; }
+.illustration-anchor .anchor-origin { fill: #fffef9; stroke: #355341; stroke-width: 1.5; pointer-events: none; }
+.anchor-leader-wrap,
+.landmark-leader-wrap { opacity: 0; transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none; }
+.anchor-leader-wrap.is-shown,
+.landmark-leader-wrap.is-shown { opacity: 1; }
+
+/* 縮放／平移重排時的平順位移與氣泡↔圖示簡化過渡（不影響外層鏡頭 60fps 縮放） */
+.illustration-anchor .anchor-shift,
+.illustration-landmark .landmark-shift,
+.facility-icon .facility-shift {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.here-marker .here-pulse {
-  fill: #c8372d33;
+.illustration-anchor .anchor-bubble-layer,
+.illustration-landmark .landmark-bubble-layer {
   transform-origin: 0 0;
-  animation: here-pulse 1.8s ease-out infinite;
+  opacity: 0;
+  transform: scale(0.42);
+  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), transform 230ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-@keyframes here-pulse {
-  0% {
-    transform: scale(0.7);
-    opacity: 0.9;
-  }
-  100% {
-    transform: scale(1.9);
-    opacity: 0;
-  }
+.illustration-anchor .anchor-bubble-layer.is-shown,
+.illustration-landmark .landmark-bubble-layer.is-shown {
+  opacity: 1;
+  transform: scale(1);
+}
+.illustration-anchor .anchor-pin-layer,
+.illustration-landmark .landmark-dot-layer {
+  transform-origin: 0 0;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 210ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.illustration-anchor .anchor-pin-layer.is-hidden,
+.illustration-landmark .landmark-dot-layer.is-hidden {
+  opacity: 0;
+  transform: scale(0.65);
+}
+.facility-icon .facility-dot-wrap {
+  transform-origin: 0 0;
+  transform: scale(1);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.facility-icon .facility-dot-wrap.is-compact-scale {
+  transform: scale(0.84);
+}
+@keyframes marker-bloom-in {
+  from { opacity: 0; transform: scale(0.74); }
+  to { opacity: 1; transform: scale(1); }
+}
+.illustration-anchor.is-pin.is-peek .anchor-bubble-layer.is-shown,
+.illustration-landmark.is-compact.is-open .landmark-bubble-layer.is-shown,
+.facility-icon.is-open .facility-pill-wrap {
+  transform-origin: 0 0;
+  animation: marker-bloom-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 推擠降噪建築：縮小為精簡圓形單位 ICON（基礎樣式不綁 .is-pin，讓展開淡出期間保持正確配色） */
+.illustration-anchor.is-pin { cursor: pointer; }
+.illustration-anchor .pin-body { fill: #fffef9; stroke: #3f715b99; stroke-width: 1.6; }
+.illustration-anchor .pin-glyph { color: #527462; }
+.illustration-anchor.is-pin.is-hovered .pin-body { stroke: #3f715b; stroke-width: 2; }
+.illustration-anchor.is-pin:focus-visible .pin-body { stroke: #1d6fd8; stroke-width: 3; }
+.illustration-anchor.is-pin.is-peek .anchor-pill { stroke: #3f715b99; stroke-width: 2; filter: drop-shadow(0 3px 10px rgba(32, 55, 42, .26)); }
+.illustration-anchor.is-pin.is-peek .anchor-text { fill: #3f715b; }
+.illustration-anchor.is-pin.is-hovered .pin-glyph { color: #3f715b; }
+@media (hover: hover) {
+  .illustration-anchor.is-pin:hover .pin-body { stroke: #3f715b; stroke-width: 2; }
+  .illustration-anchor.is-pin:hover .pin-glyph { color: #3f715b; }
+}
+
+/* 地圖快速聚焦篩選：零消失聚光燈模式（非符合項目淡化但仍可見、可點擊；符合項目加強外框） */
+.illustration-anchor, .facility-icon, .illustration-landmark { transition: opacity .16s ease; }
+.illustration-anchor.is-filter-dim, .facility-icon.is-filter-dim, .illustration-landmark.is-filter-dim { opacity: .3; }
+:is(.illustration-anchor, .facility-icon).is-filter-dim:is(.is-hovered, :focus-visible) { opacity: .94; }
+@media (hover: hover) { :is(.illustration-anchor, .facility-icon).is-filter-dim:hover { opacity: .94; } }
+.illustration-anchor.is-filter-match:not(.is-selected) .anchor-pill { stroke: #3f715bbb; stroke-width: 2; }
+.illustration-anchor.is-pin.is-filter-match .pin-body { stroke: #3f715b; stroke-width: 2.2; }
+.facility-icon.is-filter-match .facility-dot { stroke: #3f715b; stroke-width: 2.2; }
+
+/* 工作台拖曳與減少動態偏好：停用位移與變形過渡，確保零延遲與無障礙相容 */
+.markers-root.is-workbench :is(
+  .anchor-shift, .anchor-bubble-layer, .anchor-pin-layer, .anchor-leader-wrap,
+  .landmark-shift, .landmark-bubble-layer, .landmark-dot-layer, .landmark-leader-wrap,
+  .facility-shift, .facility-dot-wrap, .facility-pill-wrap
+) {
+  transition: none !important;
+  animation: none !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  .here-marker .here-pulse {
+  .illustration-anchor .anchor-shift,
+  .illustration-anchor .anchor-bubble-layer,
+  .illustration-anchor .anchor-pin-layer,
+  .anchor-leader-wrap,
+  .illustration-landmark .landmark-shift,
+  .illustration-landmark .landmark-bubble-layer,
+  .illustration-landmark .landmark-dot-layer,
+  .landmark-leader-wrap,
+  .facility-icon .facility-shift,
+  .facility-icon .facility-dot-wrap,
+  .facility-icon .facility-pill-wrap {
+    transition: none;
     animation: none;
-    opacity: 0.5;
   }
-}
-/* 移位的氣泡：短線與小圓點連回建築原點 */
-.illustration-anchor .anchor-leader {
-  stroke: #355341;
-  stroke-width: 1.5;
-  stroke-opacity: 0.55;
-  pointer-events: none;
-}
-.illustration-anchor .anchor-origin {
-  fill: #fffef9;
-  stroke: #355341;
-  stroke-width: 1.5;
-  pointer-events: none;
-}
-/* 放不下的建築縮成代碼小圖釘：仍可點（44px），點一下選取 */
-.illustration-anchor.is-pin {
-  cursor: pointer;
-}
-.illustration-anchor.is-pin .pin-body {
-  fill: #fffef9;
-  stroke: #20372a33;
-  stroke-width: 1;
-  filter: drop-shadow(0 1px 2px #20372a55);
-}
-.illustration-anchor.is-pin .pin-text {
-  fill: #355341;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-}
-@media (hover: hover) {
-  .illustration-anchor.is-pin:hover .pin-body {
-    stroke: #3f715b;
-    stroke-width: 2;
-  }
-}
-.illustration-anchor.is-pin:focus-visible .pin-body {
-  stroke: #1d6fd8;
-  stroke-width: 3;
-}
-/* 資料密度：代碼角標平常隱藏，滑過、聚焦、選取或放大時才出現（前台與工作台「前台樣貌」共用） */
-.illustration-anchor .anchor-badge {
-  transition: opacity 0.15s ease;
-}
-.illustration-anchor.codes-quiet:not(.is-selected):not(:hover):not(:focus-visible) .anchor-badge {
-  opacity: 0;
 }

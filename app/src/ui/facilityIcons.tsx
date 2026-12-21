@@ -1,35 +1,14 @@
 import type { ReactNode } from 'react';
 import type { CampusIllustration, FacilityType, POI } from '../data/types';
 
-// 次要資訊（設施）預設只顯示小圖示：同一棟同一類合併成一個圖示並標數量；被選取時才展開成完整氣泡。
-// 位置只確認到「哪一棟」，所以圖示貼在該棟的氣泡旁，不標比查證更精確的位置；
-// 若在工作台把設施本身放上插畫（anchors 有該設施 ref），就用那個點。
-export type IconKind =
-  'store' | 'dining' | 'cafe' | 'atm' | 'aed' | 'health' | 'nursing' | 'bookstore' | 'bus' | 'parking';
-const KIND: Partial<Record<FacilityType, IconKind>> = {
-  store: 'store',
-  dining: 'dining',
-  cafe: 'cafe',
-  atm: 'atm',
-  aed: 'aed',
-  health: 'health',
-  nursing: 'nursing',
-  bookstore: 'bookstore',
-  bus: 'bus',
-  parking: 'parking',
-};
+// 次要資訊（設施）常駐顯示小圖示：同一棟同一類合併成一個圖示並標數量；被選取時展開成完整氣泡。
+// 所有設施圖示統一採用 Bootstrap Icons（viewBox 16×16，與校方教職員名錄同源）。
+export type IconKind = 'store' | 'dining' | 'cafe' | 'atm' | 'aed' | 'health' | 'nursing' | 'bookstore' | 'bus' | 'bike' | 'parking' | 'sport' | 'mail';
+const KIND: Partial<Record<FacilityType, IconKind>> = { store: 'store', dining: 'dining', cafe: 'cafe', atm: 'atm', aed: 'aed', health: 'health', nursing: 'nursing', bookstore: 'bookstore', bus: 'bus', bike: 'bike', parking: 'parking', sport: 'sport', mail: 'mail' };
 // 圖示排列順序：急救優先，其次日常
-const ORDER: IconKind[] = ['aed', 'health', 'bus', 'parking', 'dining', 'cafe', 'store', 'atm', 'bookstore', 'nursing'];
+const ORDER: IconKind[] = ['aed', 'health', 'bus', 'bike', 'parking', 'sport', 'dining', 'cafe', 'store', 'atm', 'mail', 'bookstore', 'nursing'];
 
-export type IconGroup = {
-  key: string;
-  kind: IconKind;
-  anchorRef: string;
-  x: number;
-  y: number;
-  ownAnchor: boolean;
-  pois: POI[];
-};
+export type IconGroup = { key: string; kind: IconKind; anchorRef: string; x: number; y: number; ownAnchor: boolean; pois: POI[] };
 
 export function facilityGroups(illustration: CampusIllustration, facilities: POI[]): IconGroup[] {
   const groups = new Map<string, IconGroup>();
@@ -37,116 +16,64 @@ export function facilityGroups(illustration: CampusIllustration, facilities: POI
     const kind = poi.type ? KIND[poi.type] : undefined;
     if (!kind) continue;
     const own = illustration.anchors.find(a => a.ref === poi.ref);
-    // 公車站牌沒有可掛的建築，只有在工作台手動放上插畫的才顯示
-    if ((kind === 'bus' || kind === 'parking') && !own) continue;
+    // 公車站牌、YouBike 站點、停車場與獨立運動場沒有可掛的建築，只有在工作台放上插畫的才顯示
+    if ((kind === 'bus' || kind === 'bike' || kind === 'parking' || kind === 'sport') && !own) continue;
     const host = own ?? illustration.anchors.find(a => a.ref === poi.location?.buildingRef);
     if (!host) continue; // 位置未知：不放
     const key = own ? `own:${poi.ref}` : `${host.ref}:${kind}`;
-    const group = groups.get(key) ?? {
-      key,
-      kind,
-      anchorRef: host.ref,
-      x: host.x,
-      y: host.y,
-      ownAnchor: !!own,
-      pois: [],
-    };
+    const group = groups.get(key) ?? { key, kind, anchorRef: host.ref, x: host.x, y: host.y, ownAnchor: !!own, pois: [] };
     group.pois.push(poi);
     groups.set(key, group);
   }
   return [...groups.values()].sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind));
 }
 
-const stroke = {
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 2,
-  strokeLinecap: 'round' as const,
-  strokeLinejoin: 'round' as const,
-};
-/** 24×24 圖示，置中於 (0,0)。 */
+/** Bootstrap Icons（16×16 換算置中於 (0,0) 之 24×24 座標空間，維持既有 scale(.66) 比例一致）。 */
 export function IconGlyph({ kind }: { kind: IconKind }) {
-  const g = (children: ReactNode) => <g transform="translate(-12 -12)">{children}</g>;
+  const g = (children: ReactNode) => <g transform="scale(1.28) translate(-8 -8)" fill="currentColor">{children}</g>;
   switch (kind) {
-    case 'store':
-      return g(
-        <>
-          <path {...stroke} d="M3 5h2.5l2 9.5h9.5l2-7H7" />
-          <circle cx="9" cy="19" r="1.4" fill="currentColor" />
-          <circle cx="16.5" cy="19" r="1.4" fill="currentColor" />
-        </>,
-      );
-    // 餐廳：刀叉；咖啡廳：咖啡杯（學生多找餐廳、訪客多找咖啡，分開呈現）
-    case 'dining':
-      return g(<path {...stroke} d="M7 4v6a2 2 0 0 0 4 0V4M9 4v16M16.5 20V4c-2 1.2-3 3.5-3 6.5V13h3" />);
-    case 'cafe':
-      return g(
-        <>
-          <path {...stroke} d="M5 9h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z" />
-          <path {...stroke} d="M16 10.5h1.5a2 2 0 0 1 0 4H16M8.5 4.5v2M12 4.5v2" />
-        </>,
-      );
-    case 'atm':
-      return g(
-        <text x="12" y="17" textAnchor="middle" fontSize="15" fontWeight="800" fill="currentColor">
-          $
-        </text>,
-      );
-    case 'aed':
-      return g(
-        <>
-          <path
-            fill="currentColor"
-            d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"
-          />
-          <path
-            fill="none"
-            stroke="#fff"
-            strokeWidth="1.6"
-            strokeLinejoin="round"
-            d="M12.8 9.2l-2.2 3.6h2.4l-1.8 3.4"
-          />
-        </>,
-      );
-    case 'health':
-      return g(<path fill="currentColor" d="M9.5 4.5h5v5h5v5h-5v5h-5v-5h-5v-5h5z" />);
-    case 'nursing':
-      return g(<path {...stroke} d="M9.5 4h5M10.5 4v2.5L8.5 9.5V20h7V9.5l-2-3V4M8.5 13h7" />);
-    case 'bus':
-      return g(
-        <>
-          <rect {...stroke} x="5.5" y="4" width="13" height="13" rx="2.5" />
-          <path {...stroke} d="M5.5 11h13M8.5 20v-3M15.5 20v-3" />
-          <circle cx="9" cy="14" r="1" fill="currentColor" />
-          <circle cx="15" cy="14" r="1" fill="currentColor" />
-        </>,
-      );
-    // 停車場：圓框 P（公車站牌是方框圖形，用圓框區分，遠看不雷同）
-    case 'parking':
-      return g(
-        <>
-          <circle {...stroke} cx="12" cy="12" r="9" />
-          <text x="12" y="16.6" textAnchor="middle" fontSize="13" fontWeight="900" fill="currentColor">
-            P
-          </text>
-        </>,
-      );
-    case 'bookstore':
-      return g(<path {...stroke} d="M4 6.5c2.5-1 5-1 8 1 3-2 5.5-2 8-1V19c-2.5-1-5-1-8 1-3-2-5.5-2-8-1zM12 7.5V20" />);
+    case 'store': // bi-cart-fill
+      return g(<path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2" />);
+    case 'dining': // bi-fork-knife
+      return g(<path d="M13 .5c0-.276-.226-.506-.498-.465-1.703.257-2.94 2.012-3 8.462a.5.5 0 0 0 .498.5c.56.01 1 .13 1 1.003v5.5a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5zM4.25 0a.25.25 0 0 1 .25.25v5.122a.128.128 0 0 0 .256.006l.233-5.14A.25.25 0 0 1 5.24 0h.522a.25.25 0 0 1 .25.238l.233 5.14a.128.128 0 0 0 .256-.006V.25A.25.25 0 0 1 6.75 0h.29a.5.5 0 0 1 .498.458l.423 5.07a1.69 1.69 0 0 1-1.059 1.711l-.053.022a.92.92 0 0 0-.58.884L6.47 15a.971.971 0 1 1-1.942 0l.202-6.855a.92.92 0 0 0-.58-.884l-.053-.022a1.69 1.69 0 0 1-1.059-1.712L3.462.458A.5.5 0 0 1 3.96 0z" />);
+    case 'cafe': // bi-cup-hot-fill
+      return g(<>
+        <path fillRule="evenodd" d="M.5 6a.5.5 0 0 0-.488.608l1.652 7.434A2.5 2.5 0 0 0 4.104 16h5.792a2.5 2.5 0 0 0 2.44-1.958l.131-.59a3 3 0 0 0 1.3-5.854l.221-.99A.5.5 0 0 0 13.5 6zM13 12.5a2 2 0 0 1-.316-.025l.867-3.898A2.001 2.001 0 0 1 13 12.5" />
+        <path d="m4.4.8-.003.004-.014.019a4 4 0 0 0-.204.31 2 2 0 0 0-.141.267c-.026.06-.034.092-.037.103v.004a.6.6 0 0 0 .091.248c.075.133.178.272.308.445l.01.012c.118.158.26.347.37.543.112.2.22.455.22.745 0 .188-.065.368-.119.494a3 3 0 0 1-.202.388 5 5 0 0 1-.253.382l-.018.025-.005.008-.002.002A.5.5 0 0 1 3.6 4.2l.003-.004.014-.019a4 4 0 0 0 .204-.31 2 2 0 0 0 .141-.267c.026-.06.034-.092.037-.103a.6.6 0 0 0-.09-.252A4 4 0 0 0 3.6 2.8l-.01-.012a5 5 0 0 1-.37-.543A1.53 1.53 0 0 1 3 1.5c0-.188.065-.368.119-.494.059-.138.134-.274.202-.388a6 6 0 0 1 .253-.382l.025-.035A.5.5 0 0 1 4.4.8m3 0-.003.004-.014.019a4 4 0 0 0-.204.31 2 2 0 0 0-.141.267c-.026.06-.034.092-.037.103v.004a.6.6 0 0 0 .091.248c.075.133.178.272.308.445l.01.012c.118.158.26.347.37.543.112.2.22.455.22.745 0 .188-.065.368-.119.494a3 3 0 0 1-.202.388 5 5 0 0 1-.253.382l-.018.025-.005.008-.002.002A.5.5 0 0 1 6.6 4.2l.003-.004.014-.019a4 4 0 0 0 .204-.31 2 2 0 0 0 .141-.267c.026-.06.034-.092.037-.103a.6.6 0 0 0-.09-.252A4 4 0 0 0 6.6 2.8l-.01-.012a5 5 0 0 1-.37-.543A1.53 1.53 0 0 1 6 1.5c0-.188.065-.368.119-.494.059-.138.134-.274.202-.388a6 6 0 0 1 .253-.382l.025-.035A.5.5 0 0 1 7.4.8m3 0-.003.004-.014.019a4 4 0 0 0-.204.31 2 2 0 0 0-.141.267c-.026.06-.034.092-.037.103v.004a.6.6 0 0 0 .091.248c.075.133.178.272.308.445l.01.012c.118.158.26.347.37.543.112.2.22.455.22.745 0 .188-.065.368-.119.494a3 3 0 0 1-.202.388 5 5 0 0 1-.252.382l-.019.025-.005.008-.002.002A.5.5 0 0 1 9.6 4.2l.003-.004.014-.019a4 4 0 0 0 .204-.31 2 2 0 0 0 .141-.267c.026-.06.034-.092.037-.103a.6.6 0 0 0-.09-.252A4 4 0 0 0 9.6 2.8l-.01-.012a5 5 0 0 1-.37-.543A1.53 1.53 0 0 1 9 1.5c0-.188.065-.368.119-.494.059-.138.134-.274.202-.388a6 6 0 0 1 .253-.382l.025-.035A.5.5 0 0 1 10.4.8" />
+      </>);
+    case 'atm': // bi-currency-dollar
+      return g(<path d="M4 10.781c.148 1.667 1.513 2.85 3.591 3.003V15h1.043v-1.216c2.27-.179 3.678-1.438 3.678-3.3 0-1.59-.947-2.51-2.956-3.028l-.722-.187V3.467c1.122.11 1.879.714 2.07 1.616h1.47c-.166-1.6-1.54-2.748-3.54-2.875V1H7.591v1.233c-1.939.23-3.27 1.472-3.27 3.156 0 1.454.966 2.483 2.661 2.917l.61.162v4.031c-1.149-.17-1.94-.8-2.131-1.718zm3.391-3.836c-1.043-.263-1.6-.825-1.6-1.616 0-.944.704-1.641 1.8-1.828v3.495l-.2-.05zm1.591 1.872c1.287.323 1.852.859 1.852 1.769 0 1.097-.826 1.828-2.2 1.939V8.73z" />);
+    case 'aed': // bi-heart-pulse-fill
+      return g(<>
+        <path d="M1.475 9C2.702 10.84 4.779 12.871 8 15c3.221-2.129 5.298-4.16 6.525-6H12a.5.5 0 0 1-.464-.314l-1.457-3.642-1.598 5.593a.5.5 0 0 1-.945.049L5.889 6.568l-1.473 2.21A.5.5 0 0 1 4 9z" />
+        <path d="M.88 8C-2.427 1.68 4.41-2 7.823 1.143q.09.083.176.171a3 3 0 0 1 .176-.17C11.59-2 18.426 1.68 15.12 8h-2.783l-1.874-4.686a.5.5 0 0 0-.945.049L7.921 8.956 6.464 5.314a.5.5 0 0 0-.88-.091L3.732 8z" />
+      </>);
+    case 'health': // bi-plus-lg
+      return g(<path fillRule="evenodd" stroke="currentColor" strokeWidth=".9" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2" />);
+    case 'nursing': // bi-person-hearts
+      return g(<path fillRule="evenodd" d="M11.5 1.246c.832-.855 2.913.642 0 2.566-2.913-1.924-.832-3.421 0-2.566M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0m-9 8c0 1 1 1 1 1h10s1 0 1-1-1-4-6-4-6 3-6 4m13.5-8.09c1.387-1.425 4.855 1.07 0 4.277-4.854-3.207-1.387-5.702 0-4.276ZM15 2.165c.555-.57 1.942.428 0 1.711-1.942-1.283-.555-2.281 0-1.71Z" />);
+    case 'bus': // bi-bus-front-fill
+      return g(<path d="M16 7a1 1 0 0 1-1 1v3.5c0 .818-.393 1.544-1 2v2a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1-.5-.5V14H5v1.5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1-.5-.5v-2a2.5 2.5 0 0 1-1-2V8a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1V2.64C1 1.452 1.845.408 3.064.268A44 44 0 0 1 8 0c2.1 0 3.792.136 4.936.268C14.155.408 15 1.452 15 2.64V4a1 1 0 0 1 1 1zM3.552 3.22A43 43 0 0 1 8 3c1.837 0 3.353.107 4.448.22a.5.5 0 0 0 .104-.994A44 44 0 0 0 8 2c-1.876 0-3.426.109-4.552.226a.5.5 0 1 0 .104.994M8 4c-1.876 0-3.426.109-4.552.226A.5.5 0 0 0 3 4.723v3.554a.5.5 0 0 0 .448.497C4.574 8.891 6.124 9 8 9s3.426-.109 4.552-.226A.5.5 0 0 0 13 8.277V4.723a.5.5 0 0 0-.448-.497A44 44 0 0 0 8 4m-3 7a1 1 0 1 0-2 0 1 1 0 0 0 2 0m8 0a1 1 0 1 0-2 0 1 1 0 0 0 2 0m-7 0a1 1 0 0 0 1 1h2a1 1 0 1 0 0-2H7a1 1 0 0 0-1 1" />);
+    case 'bike': // bi-bicycle
+      return g(<path d="M4 4.5a.5.5 0 0 1 .5-.5H6a.5.5 0 0 1 0 1v.5h4.14l.386-1.158A.5.5 0 0 1 11 4h1a.5.5 0 0 1 0 1h-.64l-.311.935.807 1.29a3 3 0 1 1-.848.53l-.508-.812-2.076 3.322A.5.5 0 0 1 8 10.5H5.959a3 3 0 1 1-1.815-3.274L5 5.856V5h-.5a.5.5 0 0 1-.5-.5m1.5 2.443-.508.814c.5.444.85 1.054.967 1.743h1.139zM8 9.057 9.598 6.5H6.402zM4.937 9.5a2 2 0 0 0-.487-.877l-.548.877zM3.603 8.092A2 2 0 1 0 4.937 10.5H3a.5.5 0 0 1-.424-.765zm7.947.53a2 2 0 1 0 .848-.53l1.026 1.643a.5.5 0 1 1-.848.53z" />);
+    case 'parking': // bi-p-circle
+      return g(<path d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.5 4.002h2.962C10.045 4.002 11 5.104 11 6.586c0 1.494-.967 2.578-2.55 2.578H6.784V12H5.5zm2.77 4.072c.893 0 1.419-.545 1.419-1.488s-.526-1.482-1.42-1.482H6.778v2.97z" />);
+    case 'bookstore': // bi-book-fill
+      return g(<path d="M8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783" />);
+    case 'sport': // bi-dribbble
+      return g(<path fillRule="evenodd" d="M8 0C3.584 0 0 3.584 0 8s3.584 8 8 8c4.408 0 8-3.584 8-8s-3.592-8-8-8m5.284 3.688a6.8 6.8 0 0 1 1.545 4.251c-.226-.043-2.482-.503-4.755-.217-.052-.112-.096-.234-.148-.355-.139-.33-.295-.668-.451-.99 2.516-1.023 3.662-2.498 3.81-2.69zM8 1.18c1.735 0 3.323.65 4.53 1.718-.122.174-1.155 1.553-3.584 2.464-1.12-2.056-2.36-3.74-2.551-4A7 7 0 0 1 8 1.18m-2.907.642A43 43 0 0 1 7.627 5.77c-3.193.85-6.013.833-6.317.833a6.87 6.87 0 0 1 3.783-4.78zM1.163 8.01V7.8c.295.01 3.61.053 7.02-.971.199.381.381.772.555 1.162l-.27.078c-3.522 1.137-5.396 4.243-5.553 4.504a6.82 6.82 0 0 1-1.752-4.564zM8 14.837a6.8 6.8 0 0 1-4.19-1.44c.12-.252 1.509-2.924 5.361-4.269.018-.009.026-.009.044-.017a28.3 28.3 0 0 1 1.457 5.18A6.7 6.7 0 0 1 8 14.837m3.81-1.171c-.07-.417-.435-2.412-1.328-4.868 2.143-.338 4.017.217 4.251.295a6.77 6.77 0 0 1-2.924 4.573z" />);
+    case 'mail': // bi-mailbox2
+      return g(<>
+        <path d="M9 8.5h2.793l.853.854A.5.5 0 0 0 13 9.5h1a.5.5 0 0 0 .5-.5V8a.5.5 0 0 0-.5-.5H9z" />
+        <path d="M12 3H4a4 4 0 0 0-4 4v6a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V7a4 4 0 0 0-4-4M8 7a4 4 0 0 0-1.354-3H12a3 3 0 0 1 3 3v6H8zm-3.415.157C4.42 7.087 4.218 7 4 7s-.42.086-.585.157C3.164 7.264 3 7.334 3 7a1 1 0 0 1 2 0c0 .334-.164.264-.415.157" />
+      </>);
   }
 }
 
 export const iconLabel: Record<IconKind, [string, string]> = {
-  store: ['便利商店', 'Convenience store'],
-  dining: ['餐廳', 'Restaurant'],
-  cafe: ['咖啡廳', 'Café'],
-  atm: ['提款機', 'ATM'],
-  aed: ['AED', 'AED'],
-  health: ['健康中心', 'Health center'],
-  nursing: ['哺乳室', 'Nursing room'],
-  bookstore: ['書局', 'Bookstore'],
-  bus: ['公車站牌', 'Bus stop'],
-  parking: ['停車場', 'Parking'],
+  store: ['便利商店', 'Convenience store'], dining: ['餐廳', 'Restaurant'], cafe: ['咖啡廳', 'Café'], atm: ['提款機', 'ATM'], aed: ['AED', 'AED'],
+  health: ['健康中心', 'Health center'], nursing: ['哺乳室', 'Nursing room'], bookstore: ['書局', 'Bookstore'], bus: ['公車站牌', 'Bus stop'], bike: ['YouBike 站點', 'YouBike station'], parking: ['停車場', 'Parking'],
+  sport: ['運動場館', 'Sports'], mail: ['郵政・i郵箱', 'Postal / iBox'],
 };
 
 /** 設施顯示名。站牌已改用官方班車站名（八甲圓環站等），不必再附位置說明；保留此函式作為設施名稱的單一出口。 */
